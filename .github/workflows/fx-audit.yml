@@ -75,13 +75,13 @@ jobs:
         run: python scripts/check_history_integrity.py 2>&1 | grep -vE "^  \[yahoo\]|SPLIT WARN" || true
 
       - name: Rebuild dry run
-        run: python scripts/check_history_integrity.py --rebuild "SIE GR,JEN GR,WCH GR,2449 TT,AI FP,KLAC" 2>&1 | grep -vE "^  \[yahoo\]" || true
+        run: python scripts/check_history_integrity.py --rebuild "AI FP" 2>&1 | grep -vE "^  \[yahoo\]" || true
 
       - name: Rebuild applied to this runner's copy
         run: python scripts/check_history_integrity.py --rebuild "SIE GR,JEN GR,WCH GR,2449 TT,AI FP" --apply 2>&1 | grep -vE "^  \[yahoo\]" || true
 
       - name: History integrity after the rebuild
-        run: python scripts/check_history_integrity.py --tickers "SIE GR,JEN GR,WCH GR,2449 TT,AI FP,KLAC" 2>&1 | grep -vE "^  \[yahoo\]" || true
+        run: python scripts/check_history_integrity.py --tickers "SIE GR,JEN GR,WCH GR,2449 TT,AI FP,KLAC,012450 KS" 2>&1 | grep -vE "^  \[yahoo\]" || true
 
       - name: Index family after the rebuild
         env:
