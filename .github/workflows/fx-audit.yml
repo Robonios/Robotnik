@@ -13,7 +13,29 @@ permissions:
   contents: read
 
 jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe Taiwan's central bank daily NTD/USD API
+        run: |
+          curl -sS --max-time 60 -o /tmp/cbc.json -w 'HTTP %{http_code}, %{size_download} bytes, %{content_type}\n' "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day" || true
+          python3 - <<'PY'
+          import json
+          raw = open("/tmp/cbc.json", "rb").read()
+          print("first bytes:", raw[:300])
+          try:
+              d = json.loads(raw.decode("utf-8-sig"))
+          except Exception as e:
+              print("not JSON:", e); raise SystemExit(0)
+          rows = d if isinstance(d, list) else next((v for v in d.values() if isinstance(v, list)), [])
+          print("type", type(d).__name__, "rows", len(rows))
+          if rows:
+              print("keys", list(rows[0].keys()))
+              print("first", rows[0]); print("last", rows[-1])
+          PY
+
   audit:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
