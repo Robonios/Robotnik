@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""
+Weekly check of every index member's stored price history against its sources.
+==============================================================================
+The daily refresh only ever rewrites the last 45 days, so anything wrong further back
+stays wrong: a split or bonus issue merged in a short window (KLA, Air Liquide), closes
+from another venue (Siemens, Jenoptik, Wacker Chemie), a conversion at a stale rate. The
+daily checks see none of it: E12 looks back 200 days and only for split-like steps.
+
+For each index member this fetches the full native history from the member's own source
+(MarketStack, or Yahoo for override and corporate-action names) and, where there is one,
+from the other vendor, and compares the stored history with it:
+
+  H1 seam          the stored history shifts against the source by more than 2% on one
+                   day and stays shifted for at least five bars on both sides.
+  H2 disagreement  more than 10% of stored bars sit more than 50 bp from the source while
+                   the two vendors agree with each other on at least 80% of those days.
+
+One-day blips (a bad bar in either series) are counted, not failed. A member listed in
+data/registries/history_integrity_acks.json is reported, not failed, until its date.
+
+The comparison uses the stored native close where a bar has one, so no exchange rate
+enters it; otherwise the stored USD close at the reference rate.
+
+Exit 1 on an unacknowledged H1 or H2, which fails the workflow and opens its alert.
+Public-log safe: tickers, dates, percentages and shares only, never a price.
+
+  python scripts/check_history_integrity.py                    # all index members
+  python scripts/check_history_integrity.py --tickers "KLAC,AI FP"
+  python scripts/check_history_integrity.py --rebuild "SIE GR" [--apply]
+
+--rebuild re-fetches a member's full history from its own source, converts it at the
+reference rates with native closes, and replaces the stored series, provided the rebuilt
+series has no split-like one-day step and, where a second vendor exists, agrees with it
+on at least 90% of days. Without --apply it reports what would change and writes nothing.
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import currency_convert as cc            # noqa: E402
+from fetch_fx import fetch_fx_daily      # noqa: E402
+
+HIST = ROOT / "data" / "prices" / "history"
+ACKS = ROOT / "data" / "registries" / "history_integrity_acks.json"
+SHIFT_PCT, HOLD = 2.0, 5
+FAR_BP, FAR_SHARE, VENDOR_AGREE = 50.0, 0.10, 0.80
+REBUILD_AGREE = 0.90
+SPLITLIKE = (0.55, 1.8)
+YAHOO_SHORT = {"DE", "F", "PA", "AS", "MI", "SW", "TW", "TWO", "T", "KS", "KQ", "HK", "SS",
+               "SZ", "AX", "TO", "ST", "OL", "HE", "VI", "L", "TA", "BR", "KL", "NS", "BO"}
+
+
+def say(msg, level=None):
+    print("  " + msg, flush=True)
+    if level and os.environ.get("GITHUB_ACTIONS") == "true":
+        print("::{}::{}".format(level, " ".join(msg.split())), flush=True)
+
+
+def members():
+    w = json.loads((ROOT / "data" / "index" / "weights.json").read_text())
+    rows = w.get("constituents") or w.get("weights") or w
+    return [r.get("ticker") for r in rows] if isinstance(rows, list) else list(rows)
+
+
+def hist_path(t):
+    return HIST / (t.replace(" ", "_").replace("/", "_") + ".json")
+
+
+def _ms(h):
+    from marketstack_client import route_for_ticker
+    sym, ver = h.get("marketstack_symbol"), h.get("marketstack_version")
+    if not sym:
+        sym, ver, ok = route_for_ticker(h.get("ticker"), h.get("country"))
+        if not ok:
+            return None, None
+    return sym, ver
+
+
+def _yahoo_symbol(h):
+    if h.get("yahoo_symbol"):
+        return h["yahoo_symbol"]
+    ms = h.get("marketstack_symbol") or ""
+    if "." in ms and ms.rsplit(".", 1)[1] in YAHOO_SHORT:
+        return ms
+    if ms and "." not in ms:
+        return ms                                   # a US listing
+    return None
+
+
+def fetch_ms(h):
+    from marketstack_client import fetch_eod_historical, apply_split_adjustment
+    sym, ver = _ms(h)
+    if not sym:
+        return None
+    rows = fetch_eod_historical(sym, "2020-01-01", date.today().isoformat(), throttle=False, version=ver)
+    rows = [r for r in rows if r.get("close") is not None and float(r["close"]) > 0]
+    return {str(r["date"]).split("T", 1)[0]: r for r in apply_split_adjustment(rows, sym) if r.get("close")}
+
+
+def fetch_yahoo(h):
+    from fetch_yahoo import fetch_yahoo_daily
+    ys = _yahoo_symbol(h)
+    if not ys:
+        return None
+    return {d: b for d, b in fetch_yahoo_daily(ys, output_size="5y")["series"].items() if b.get("close")}
+
+
+def sources(h):
+    """(primary name, primary bars, secondary name, secondary bars): the member's own
+    route first, the other vendor second."""
+    own_yahoo = bool(h.get("yahoo_symbol")) or "Yahoo" in (h.get("source") or "")
+    order = [("Yahoo", fetch_yahoo), ("MarketStack", fetch_ms)] if own_yahoo else \
+            [("MarketStack", fetch_ms), ("Yahoo", fetch_yahoo)]
+    got = []
+    for name, fn in order:
+        try:
+            got.append((name, fn(h)))
+        except Exception:
+            got.append((name, None))
+    (pn, pb), (sn, sb) = got
+    return pn, pb, sn, sb
+
+
+def native_of_stored(bar, ccy):
+    """The stored bar's native close: its own, or the USD close at the reference rate."""
+    if bar.get("native_close") is not None:
+        return float(bar["native_close"])
+    u = bar.get("close")
+    if not u:
+        return None
+    if ccy == "USD":
+        return float(u)
+    major, div = cc.MINOR_UNIT.get(ccy, (ccy, 1.0))
+    try:
+        return u / cc.fx_rate(major, bar["date"]) * div
+    except cc.CurrencyError:
+        return None
+
+
+def compare(h, prim, sec):
+    ccy = h.get("native_currency") or "USD"
+    q, far, far_agree, blips = {}, 0, 0, 0
+    for bar in h.get("series", []):
+        d = bar.get("date")
+        s = native_of_stored(bar, ccy)
+        p = prim.get(d) if prim else None
+        if not (s and p):
+            continue
+        q[d] = math.log(s / float(p["close"]))
+    ds = sorted(q)
+    for d in ds:
+        if abs(q[d]) * 1e4 > FAR_BP:
+            far += 1
+            o = sec.get(d) if sec else None
+            if o and abs(math.log(float(o["close"]) / float(prim[d]["close"]))) * 1e4 <= FAR_BP:
+                far_agree += 1
+    shifts = []
+    for i in range(HOLD, len(ds) - HOLD + 1):
+        jump = (q[ds[i]] - q[ds[i - 1]]) * 100
+        if abs(jump) <= SHIFT_PCT:
+            continue
+        before = sorted(q[x] for x in ds[i - HOLD:i])[HOLD // 2]
+        after = sorted(q[x] for x in ds[i:i + HOLD])[HOLD // 2]
+        if abs((after - before) * 100) > SHIFT_PCT and \
+                all(abs(q[x] - after) * 100 <= 1.0 for x in ds[i:i + HOLD]) and \
+                all(abs(q[x] - before) * 100 <= 1.0 for x in ds[i - HOLD:i]):
+            shifts.append((ds[i], (after - before) * 100))
+        else:
+            blips += 1
+    return {"n": len(ds), "far": far, "far_agree": far_agree, "shifts": shifts, "blips": blips}
+
+
+def load_acks():
+    try:
+        a = json.loads(ACKS.read_text())
+        today = date.today().isoformat()
+        return {k: v for k, v in a.items() if not k.startswith("_")
+                and isinstance(v, dict) and v.get("until", "9999") >= today}
+    except Exception:
+        return {}
+
+
+def check(tickers):
+    acks = load_acks()
+    failed = []
+    for t in tickers:
+        p = hist_path(t)
+        if not p.exists():
+            say("{}: no stored history".format(t))
+            continue
+        h = json.loads(p.read_text())
+        pn, pb, sn, sb = sources(h)
+        if not pb:
+            say("{}: {} returned nothing; not checked".format(t, pn), "warning")
+            continue
+        r = compare(h, pb, sb)
+        findings = []
+        for d, pct in r["shifts"]:
+            findings.append("H1 seam on {} ({:+.1f}%)".format(d, pct))
+        share = r["far"] / r["n"] if r["n"] else 0
+        corro = (r["far_agree"] / r["far"]) if r["far"] else 0
+        if share > FAR_SHARE and sb and corro >= VENDOR_AGREE:
+            findings.append("H2 {:.0%} of {} bars more than {:.0f} bp from {}, which {} confirms on {:.0%} "
+                            "of them".format(share, r["n"], FAR_BP, pn, sn, corro))
+        elif share > FAR_SHARE:
+            say("{}: {:.0%} of bars more than {:.0f} bp from {}, not confirmed by a second vendor "
+                "(vendors disagree or one is missing)".format(t, share, FAR_BP, pn), "warning")
+        if findings:
+            if t in acks:
+                say("{}: acknowledged until {} ({}): {}".format(
+                    t, acks[t].get("until"), acks[t].get("reason", ""), "; ".join(findings)))
+            else:
+                say("{}: {}".format(t, "; ".join(findings)), "error")
+                failed.append(t)
+        elif r["blips"]:
+            say("{}: {} one-day differences against {} (not failed)".format(t, r["blips"], pn))
+        time.sleep(0.4)
+    return failed
+
+
+def rebuild(tickers, apply):
+    """Replace a member's stored series with its source's full history at reference rates."""
+    ok_all = True
+    for t in tickers:
+        p = hist_path(t)
+        if not p.exists():
+            say("{}: no stored history".format(t), "error")
+            ok_all = False
+            continue
+        h = json.loads(p.read_text())
+        ccy = h.get("native_currency") or "USD"
+        pn, pb, sn, sb = sources(h)
+        if not pb:
+            say("{}: {} returned nothing; not rebuilt".format(t, pn), "error")
+            ok_all = False
+            continue
+        old = {b["date"]: b for b in h.get("series", [])}
+        new = []
+        for d in sorted(pb):
+            b = pb[d]
+            row = {"date": d, "volume": b.get("volume")}
+            for f in ("open", "high", "low", "close"):
+                v = b.get(f)
+                row[f] = cc.to_usd(float(v), ccy, d) if v else None
+            row["native_close"] = float(b["close"])
+            new.append(row)
+        new = [r for r in new if r["date"] >= min(old)] if old else new
+        steps = [(new[i]["date"], new[i]["native_close"] / new[i - 1]["native_close"])
+                 for i in range(1, len(new))]
+        splitlike = [d for d, s in steps if not SPLITLIKE[0] <= s <= SPLITLIKE[1]]
+        agree = None
+        if sb:
+            common = [r["date"] for r in new if r["date"] in sb]
+            k = sum(abs(math.log(float(sb[d]["close"]) / float(pb[d]["close"]))) * 1e4 <= FAR_BP
+                    for d in common)
+            agree = k / len(common) if common else None
+        changed = sum(1 for r in new if r["date"] in old and old[r["date"]].get("close")
+                      and abs(math.log(r["close"] / old[r["date"]]["close"])) * 1e4 > FAR_BP)
+        dropped = len(set(old) - {r["date"] for r in new})
+        good = not splitlike and (agree is None or agree >= REBUILD_AGREE) and len(new) >= 0.95 * len(old)
+        say("{}: rebuilt from {}: {} bars ({} stored), {} change by more than {:.0f} bp, {} stored dates "
+            "not in the source; split-like steps {}; agreement with {} {}; {}".format(
+                t, pn, len(new), len(old), changed, FAR_BP, dropped, splitlike[:5] or "none",
+                sn, "{:.0%}".format(agree) if agree is not None else "n/a",
+                ("written" if apply else "dry run") if good else "NOT written"),
+            None if good else "error")
+        if good and apply:
+            h["series"] = new
+            h["rebuilt"] = {"date": date.today().isoformat(), "source": pn}
+            p.write_text(json.dumps(h, indent=2))
+        ok_all = ok_all and good
+        time.sleep(0.4)
+    return ok_all
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tickers", default="")
+    ap.add_argument("--rebuild", default="")
+    ap.add_argument("--apply", action="store_true")
+    a = ap.parse_args()
+    cc.refresh_all(fetcher=fetch_fx_daily)
+    if a.rebuild:
+        ok = rebuild([t.strip() for t in a.rebuild.split(",") if t.strip()], a.apply)
+        sys.exit(0 if ok else 1)
+    tickers = [t.strip() for t in a.tickers.split(",") if t.strip()] or members()
+    print("History integrity: {} members".format(len(tickers)))
+    failed = check(tickers)
+    print("History integrity: {} of {} members failed{}".format(
+        len(failed), len(tickers), (": " + ", ".join(failed)) if failed else ""))
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
