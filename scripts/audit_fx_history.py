@@ -186,6 +186,55 @@ def native_series(h):
     return {}, "none"
 
 
+YAHOO_SUFFIX = {"XETR": ".DE", "XETRA": ".DE", "XFRA": ".F", "XPAR": ".PA", "XAMS": ".AS",
+                "XMIL": ".MI", "XSWX": ".SW", "XTAI": ".TW", "XTKS": ".T", "T": ".T",
+                "XKRX": ".KS", "XKOS": ".KQ", "XHKG": ".HK", "XSHG": ".SS", "XSHE": ".SZ",
+                "XASX": ".AX", "XTSE": ".TO", "XSTO": ".ST", "XOSL": ".OL", "XHEL": ".HE",
+                "XWBO": ".VI", "XLON": ".L", "XTAE": ".TA", "XBRU": ".BR", "XNAS": "", "XNYS": ""}
+
+
+def yahoo_symbol(h):
+    if h.get("yahoo_symbol"):
+        return h["yahoo_symbol"]
+    ms = h.get("marketstack_symbol") or ""
+    if "." in ms:
+        base, suf = ms.rsplit(".", 1)
+        return base + YAHOO_SUFFIX[suf] if suf in YAHOO_SUFFIX else None
+    return ms or None
+
+
+def yahoo_events(sym):
+    url = YAHOO_CHART_URL.format(symbol=sym) + "?interval=1d&range=10y&events=div%2Csplit"
+    r0 = _http_get_json(url)["chart"]["result"][0]
+    ev = r0.get("events") or {}
+    divs = sorted(datetime.fromtimestamp(int(v.get("date", k)), tz=timezone.utc).strftime("%Y-%m-%d")
+                  for k, v in (ev.get("dividends") or {}).items())
+    spl = sorted((datetime.fromtimestamp(int(v.get("date", k)), tz=timezone.utc).strftime("%Y-%m-%d"),
+                  "{}:{}".format(v.get("numerator"), v.get("denominator")))
+                 for k, v in (ev.get("splits") or {}).items())
+    return divs, spl
+
+
+def near(d, dates, days=3):
+    t = datetime.strptime(d, "%Y-%m-%d")
+    return any(abs((datetime.strptime(x, "%Y-%m-%d") - t).days) <= days for x in dates)
+
+
+def steps_of(q, threshold):
+    ds = sorted(q)
+    return [(b, math.log(q[b] / q[a]) * 100) for a, b in zip(ds, ds[1:])
+            if abs(math.log(q[b] / q[a]) * 100) > threshold]
+
+
+def members():
+    try:
+        w = json.loads((ROOT / "data" / "index" / "weights.json").read_text())
+        rows = w.get("constituents") or w.get("weights") or w
+        return {r.get("ticker") for r in rows} if isinstance(rows, list) else set(rows)
+    except Exception:
+        return set()
+
+
 def part2(refs, yahoo_fx, reconvert_dir):
     print("\n## Part 2: stored history\n")
     classes = ("ecb_same_day", "ecb_prev_day", "ecb_next_day", "yahoo_keyed",
@@ -194,20 +243,18 @@ def part2(refs, yahoo_fx, reconvert_dir):
     per_ticker = []
     twd_week = defaultdict(Counter)
     files = sorted(HIST.glob("*.json"))
-    diag = []
+    diag, big = [], []
+    mem = members()
     n_rewritten = 0
     for f in files:
         try:
             h = json.loads(f.read_text())
         except Exception:
             continue
+        tk = h.get("ticker") or f.stem
         ccy = h.get("native_currency") or "USD"
-        if ccy == "USD":
-            if reconvert_dir:
-                (reconvert_dir / f.name).write_text(f.read_text())
-            continue
         major, div = MINOR.get(ccy, (ccy, 1.0))
-        ref = refs.get(major)
+        ref = refs.get(major) if major != "USD" else Ref({})
         try:
             native, src = native_series(h)
         except Exception as e:
@@ -220,6 +267,11 @@ def part2(refs, yahoo_fx, reconvert_dir):
             d, u = bar.get("date"), bar.get("close")
             n = native.get(d)
             y = d[:4] if d else "?"
+            if major == "USD":
+                if u and n:
+                    q[d] = u / n
+                new_series.append(bar)
+                continue
             if not (u and n and ref):
                 cnt["no_native"] += 1
                 by_ccy_year[(major, y)]["no_native"] += 1
@@ -255,18 +307,19 @@ def part2(refs, yahoo_fx, reconvert_dir):
             else:
                 new_series.append(bar)
         if reconvert_dir:
-            out = dict(h, series=new_series)
-            (reconvert_dir / f.name).write_text(json.dumps(out))
+            (reconvert_dir / f.name).write_text(json.dumps(dict(h, series=new_series)))
             n_rewritten += 1
-        tot = sum(cnt.values())
-        if tot and (cnt["other"] + cnt["basis_mismatch"]) > 0.10 * tot:
-            diag.append((h, major, div, src, q))
-        per_ticker.append((h.get("ticker") or f.stem, major, src, tot,
-                           {c: cnt[c] for c in classes if cnt[c]}))
+        st = steps_of(q, 2.0)
+        if st:
+            big.append((tk, major, src, tk in mem, st, h))
+        if major != "USD":
+            tot = sum(cnt.values())
+            if tot and (cnt["other"] + cnt["basis_mismatch"]) > 0.10 * tot:
+                diag.append((tk, major, div, src, q, h, tk in mem))
+            per_ticker.append((tk, major, src, tot, {c: cnt[c] for c in classes if cnt[c]}))
         time.sleep(0.6)
-    print("Per currency and year, stored closes by the rate they imply:")
-    hdr = "  {:5} {:4} ".format("ccy", "year") + " ".join("{:>14}".format(c) for c in classes)
-    print(hdr)
+    print("Per currency and year, stored closes by the rate they imply (TWD reference: H.10):")
+    print("  {:5} {:4} ".format("ccy", "year") + " ".join("{:>14}".format(c) for c in classes))
     for (c, y) in sorted(by_ccy_year):
         row = by_ccy_year[(c, y)]
         print("  {:5} {:4} ".format(c, y) + " ".join("{:>14}".format(row[k]) for k in classes))
@@ -279,65 +332,58 @@ def part2(refs, yahoo_fx, reconvert_dir):
     print("\nPer ticker (counts of stored closes by class):")
     for tk, c, src, tot, cl in per_ticker:
         print("  {:14} {:4} {:12} n={:5} {}".format(tk, c, src[:12], tot, cl))
-    part2b(diag, refs)
-    if reconvert_dir:
-        print("\nReconverted copy written: {} non-USD files into {}".format(n_rewritten, reconvert_dir))
 
-
-def yahoo_events(sym):
-    url = YAHOO_CHART_URL.format(symbol=sym) + "?interval=1d&range=10y&events=div%2Csplit"
-    r0 = _http_get_json(url)["chart"]["result"][0]
-    ev = r0.get("events") or {}
-    divs = sorted(datetime.fromtimestamp(int(v.get("date", k)), tz=timezone.utc).strftime("%Y-%m-%d")
-                  for k, v in (ev.get("dividends") or {}).items())
-    spl = sorted((datetime.fromtimestamp(int(v.get("date", k)), tz=timezone.utc).strftime("%Y-%m-%d"),
-                  "{}:{}".format(v.get("numerator"), v.get("denominator")))
-                 for k, v in (ev.get("splits") or {}).items())
-    return divs, spl
-
-
-YAHOO_SUFFIX = {"XETRA": ".DE", "XFRA": ".F", "XPAR": ".PA", "T": ".T", "XAMS": ".AS",
-                "XMIL": ".MI", "XSWX": ".SW"}
-
-
-def near(d, dates, days=3):
-    t = datetime.strptime(d, "%Y-%m-%d")
-    return any(abs((datetime.strptime(x, "%Y-%m-%d") - t).days) <= days for x in dates)
-
-
-def part2b(diag, refs):
-    """Where stored closes disagree with today's native fetch: when the ratio steps,
-    and whether the steps fall on dividend or split dates."""
-    if not diag:
-        return
-    print("\n## Part 2b: stored history against today's native fetch\n")
-    print("For each name, dates where stored / (native x reference) changes by more than 0.5%,")
-    print("and whether the date is within 3 days of a Yahoo dividend or split event.")
-    for h, major, div, src, q in diag:
-        tk = h.get("ticker")
-        ysym = h.get("yahoo_symbol")
-        if not ysym and h.get("marketstack_symbol") and "." in h["marketstack_symbol"]:
-            base, suf = h["marketstack_symbol"].rsplit(".", 1)
-            ysym = base + YAHOO_SUFFIX.get(suf, "")
+    print("\n## Part 2b: steps of more than 2% between the stored history and today's native fetch\n")
+    print("All currencies. A step means one of the two series jumps where the other does not:")
+    print("a corporate-action seam, a venue change, or a one-day bad bar. Tagged with Yahoo events.")
+    for tk, major, src, is_mem, st, h in big:
+        ys = yahoo_symbol(h)
         try:
-            divs, spl = yahoo_events(ysym) if ysym else ([], [])
+            divs, spl = yahoo_events(ys) if ys else ([], [])
         except Exception:
             divs, spl = [], []
-        ds = sorted(q)
-        steps = []
-        for a, b in zip(ds, ds[1:]):
-            ch = math.log(q[b] / q[a]) * 100
-            if abs(ch) > 0.5:
-                steps.append((b, ch))
-        lvl = math.log(q[ds[-1]]) * 100 if ds else 0
-        on_div = sum(1 for d, _ in steps if near(d, divs))
-        on_spl = sum(1 for d, _ in steps if near(d, [x for x, _ in spl]))
-        print("  {} ({}, {}): {} steps; {} on dividend dates, {} on split dates; "
-              "ratio at latest {:+.2f}%; Yahoo splits {}".format(
-                  tk, src, ysym, len(steps), on_div, on_spl, lvl, spl[-3:]))
-        for d, ch in steps[:12]:
-            tag = "div" if near(d, divs) else ("split" if near(d, [x for x, _ in spl]) else "")
+        print("  {} {} ({}, Yahoo {}, {}): {} steps".format(
+            tk, major, src, ys, "index member" if is_mem else "not a member", len(st)))
+        for d, ch in st[:10]:
+            tag = ("split " + ",".join(r for x, r in spl if near(d, [x]))) if near(d, [x for x, _ in spl]) \
+                else ("dividend" if near(d, divs) else "")
             print("      {} {:+.2f}% {}".format(d, ch, tag))
+
+    print("\n## Part 2c: names whose stored closes disagree with today's native fetch on more than 10%")
+    print("of days: which source does the stored history agree with?\n")
+    for tk, major, div, src, q, h, is_mem in diag:
+        ys = yahoo_symbol(h)
+        if src != "MarketStack" or not ys:
+            print("  {} ({}): no alternative source checked".format(tk, src))
+            continue
+        try:
+            alt = {d: float(b["close"]) for d, b in fetch_yahoo_daily(ys, "5y")["series"].items()
+                   if b.get("close")}
+        except Exception as e:
+            print("  {}: Yahoo {} unavailable".format(tk, ys))
+            continue
+        ref = refs.get(major)
+        ms_native, _ = native_series(h)
+        s_in = s_n = m_in = m_n = 0
+        for bar in h.get("series", []):
+            d, u = bar.get("date"), bar.get("close")
+            a, m = alt.get(d), ms_native.get(d)
+            r0 = ref.at(d, 0, fill=True) if ref else None
+            if not (u and a and r0):
+                continue
+            s_n += 1
+            s_in += bp(u, a / div * r0) <= 50
+            if m:
+                m_n += 1
+                m_in += bp(m, a) <= 50
+        print("  {} ({}): stored within 50 bp of Yahoo x reference on {}% of {} days; "
+              "today's MarketStack native within 50 bp of Yahoo native on {}% of {} days".format(
+                  tk, "index member" if is_mem else "not a member",
+                  round(100 * s_in / s_n) if s_n else "-", s_n,
+                  round(100 * m_in / m_n) if m_n else "-", m_n))
+        time.sleep(0.6)
+    if reconvert_dir:
+        print("\nReconverted copy written: {} files into {}".format(n_rewritten, reconvert_dir))
 
 
 def main():
