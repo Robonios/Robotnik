@@ -122,3 +122,9 @@ jobs:
       # history; the Yahoo arm runs out-of-band (local / manual dispatch).
       - name: Entity-lifecycle check (E2 route / E4 frozen+exit / E10 graduation)
         run: python scripts/check_entity_lifecycle.py
+      # F1-F5: reference-rate freshness and agreement with the Federal Reserve's H.10,
+      # no weekend-dated rates, every member bar at the reference rate, and every routed
+      # listing taking its currency from its exchange. Exit 1 => the workflow goes red.
+      - name: Exchange-rate and conversion check
+        if: success() || failure()
+        run: python scripts/check_fx_sources.py

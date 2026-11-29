@@ -18,6 +18,10 @@ on:
         description: 'One-time / post-eviction: rebuild data/prices/history from git and prime the cache (bypasses the fail-closed guard for this run).'
         type: boolean
         default: false
+      backfill_native_closes:
+        description: 'One-off: record native closes for stored bars that predate them (fetches each non-US history once), then convert at reference rates.'
+        type: boolean
+        default: false
 
 jobs:
   # (live-prices intraday job removed at MarketStack cutover — EODHD, not displayed)
@@ -166,6 +170,13 @@ jobs:
       # alone, so the step is a no-op once each listed seam is gone.
       - name: Repair listed split seams in the price history
         run: python scripts/run_step.py -- python scripts/repair_history_seams.py --apply
+
+      # Each stored bar carries its native close; this re-derives the USD bars from it at
+      # the reference rates of fetch_fx.py (ECB; for TWD the Taipei close published by
+      # Taiwan's central bank), so a corrected or late rate reaches the whole history.
+      # Counts only in the log.
+      - name: Convert stored history at reference rates
+        run: python scripts/run_step.py -- python scripts/convert_history_fx.py ${{ (github.event_name == 'workflow_dispatch' && inputs.backfill_native_closes) && '--backfill-native' || '' }}
 
       # Persist the refreshed + backfilled history (and market_caps kept-stale carry-
       # over) for the next run. Runs before calculate_index, so a later index failure

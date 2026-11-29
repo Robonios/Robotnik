@@ -66,7 +66,7 @@ def rebase_stored(stored_rows, new_rows):
     for r in stored_rows:
         if boundary is None or _day(r) < boundary:
             r = dict(r)
-            for k in ("open", "high", "low", "close"):
+            for k in ("open", "high", "low", "close", "native_close"):
                 if _num(r.get(k)):
                     r[k] = r[k] / f
             if _num(r.get("volume")):

@@ -209,7 +209,8 @@ def process(ticker, weight):
                 return round(cc.to_usd(v, nccy, d) * scale, 6) if v else None
             fb = {"date": d, "open": cv("open"), "high": cv("high"),
                   "low": cv("low"), "close": round(yusd[d] * scale, 6),
-                  "volume": bar.get("volume"), "_source": "yahoo-gapfill"}
+                  "volume": bar.get("volume"), "_source": "yahoo-gapfill",
+                  "native_close": round(bar["close"] * scale, 6)}
             if d in series:   # convergence-anchor overwrite of a noisy resume bar (audited)
                 fb["_overwrite"] = True
                 fb["_orig_ms_close"] = series[d].get("close")
