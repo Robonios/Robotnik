@@ -1,9 +1,10 @@
 name: FX audit (temporary)
 
-# Temporary, on branch claude/fx-audit-20261129 only; never merged. Restores the daily
-# pipeline's caches, audits how the stored non-US histories were converted to US
-# dollars, and recomputes the index family once as stored and once at reference rates.
-# Public-log safe: counts, dates, basis points and index levels only.
+# Temporary, on branch claude/fx-audit-20261129 only; never merged. Dry run of the
+# reference-rate change (branch claude/fx-reference-rates-20261129) on a runner copy of
+# the pipeline's caches: the one-off native-close backfill, the conversion, the index
+# family before and after, and the new exchange-rate guard. Nothing is saved or pushed.
+# Public-log safe: counts, basis points and index levels only.
 
 on:
   push:
@@ -13,29 +14,7 @@ permissions:
   contents: read
 
 jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Probe Taiwan's central bank daily NTD/USD API
-        run: |
-          curl -sS --max-time 60 -o /tmp/cbc.json -w 'HTTP %{http_code}, %{size_download} bytes, %{content_type}\n' "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Day" || true
-          python3 - <<'PY'
-          import json
-          raw = open("/tmp/cbc.json", "rb").read()
-          print("first bytes:", raw[:300])
-          try:
-              d = json.loads(raw.decode("utf-8-sig"))
-          except Exception as e:
-              print("not JSON:", e); raise SystemExit(0)
-          rows = d if isinstance(d, list) else next((v for v in d.values() if isinstance(v, list)), [])
-          print("type", type(d).__name__, "rows", len(rows))
-          if rows:
-              print("keys", list(rows[0].keys()))
-              print("first", rows[0]); print("last", rows[-1])
-          PY
-
-  audit:
-    if: ${{ false }}
+  dry-run:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -43,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: claude/fx-reference-rates-20261129
           persist-credentials: false
 
       - name: Restore the price history and market caps
@@ -51,7 +31,7 @@ jobs:
           path: |
             data/prices/history
             data/index/market_caps.json
-          key: robotnik-price-history-v1-fxaudit-${{ github.run_id }}
+          key: robotnik-price-history-v1-fxdry-${{ github.run_id }}
           restore-keys: |
             robotnik-price-history-v1-
 
@@ -59,7 +39,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: data/prices/all_prices.json
-          key: robotnik-all-prices-v1-fxaudit-${{ github.run_id }}
+          key: robotnik-all-prices-v1-fxdry-${{ github.run_id }}
           restore-keys: |
             robotnik-all-prices-v1-
 
@@ -80,36 +60,28 @@ jobs:
       - name: Repair listed split seams (as the pipeline does)
         run: python scripts/repair_history_seams.py --apply > /dev/null
 
-      - name: Index family as stored
+      - name: Index family as main publishes it
         env:
           ROBOTNIK_INDEX_OUT: data/private/dryrun_base
         run: |
           python scripts/calculate_index.py > /tmp/base.log 2>&1 || { tail -5 /tmp/base.log; exit 1; }
           python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
 
-      - name: Audit and write a reference-rate copy
-        run: python scripts/audit_fx_history.py --reconvert /tmp/reconv --rebuild-dir /tmp/rebuild --rebuild "KLAC,AI FP,JEN GR,WCH GR,SIE GR,2449 TT" 2>&1 | grep -v "^  \[yahoo\]"
+      - name: The daily conversion before any backfill
+        run: python scripts/convert_history_fx.py --check
+
+      - name: One-off native-close backfill and conversion
+        run: python scripts/convert_history_fx.py --backfill-native 2>&1 | grep -v "^  \[yahoo\]"
+
+      - name: A second pass changes nothing
+        run: python scripts/convert_history_fx.py --check
 
       - name: Index family at reference rates
         env:
           ROBOTNIK_INDEX_OUT: data/private/dryrun_fx
         run: |
-          rm -rf data/prices/history && mkdir -p data/prices/history && cp /tmp/reconv/*.json data/prices/history/
           python scripts/calculate_index.py > /tmp/fx.log 2>&1 || { tail -5 /tmp/fx.log; exit 1; }
           python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
-
-      - name: Index family with six members rebuilt from source
-        env:
-          ROBOTNIK_INDEX_OUT: data/private/dryrun_rebuild
-        run: |
-          rm -rf data/prices/history && mkdir -p data/prices/history && cp /tmp/rebuild/*.json data/prices/history/
-          python scripts/calculate_index.py > /tmp/rb.log 2>&1 || { tail -5 /tmp/rb.log; exit 1; }
-          grep -E "chain-link CA" /tmp/base.log | sed -E 's/ratio [0-9.]+/ratio (hidden)/' | head -20 || true
-          echo "---- after rebuild"
-          grep -E "chain-link CA" /tmp/rb.log | sed -E 's/ratio [0-9.]+/ratio (hidden)/' | head -20 || true
-
-      - name: Compare rebuild with stored
-        run: python scripts/compare_index_dry_run.py --base data/private/dryrun_fx --dry data/private/dryrun_rebuild || true
 
       - name: Compare
         run: |
@@ -117,30 +89,23 @@ jobs:
           python - <<'EOF'
           import json, math
           from collections import defaultdict
-          def ser(p, key=None):
-              d = json.load(open(p)); n = d[key] if key else d
-              return {x["date"]: x["value"] for x in n.get("series") or []}
+          def ser(p):
+              return {x["date"]: x["value"] for x in json.load(open(p)).get("series") or []}
           a = ser("data/private/dryrun_base/robotnik_index.json")
           b = ser("data/private/dryrun_fx/robotnik_index.json")
           ds = sorted(set(a) & set(b))
-          by = defaultdict(list); rd = []; wk = defaultdict(list)
+          by = defaultdict(list); rd = []
           for i, d in enumerate(ds):
               by[d[:4]].append(abs(b[d] / a[d] - 1) * 100)
               if i:
                   p = ds[i - 1]
-                  ra, rb = math.log(a[d] / a[p]), math.log(b[d] / b[p])
-                  rd.append(abs(rb - ra) * 1e4)
-                  import datetime as _dt
-                  wk[_dt.date.fromisoformat(d).strftime("%a")].append(abs(rb - ra) * 1e4)
-          print("Public Equities level, max |difference| % by year:",
-                {y: round(max(v), 3) for y, v in sorted(by.items())})
+                  rd.append(abs(math.log(b[d] / b[p]) - math.log(a[d] / a[p])) * 1e4)
           rd.sort()
-          print("Daily return difference, bp: median %.1f, 95th %.1f, max %.1f (n=%d)" % (
+          print("Public Equities level, max |difference| % by year:", {y: round(max(v), 3) for y, v in sorted(by.items())})
+          print("Daily return difference, bp: median {:.1f}, 95th {:.1f}, max {:.1f} (n={})".format(
               rd[len(rd)//2], rd[int(len(rd)*.95)], rd[-1], len(rd)))
-          print("Mean |daily return difference| bp by weekday:",
-                {k: round(sum(v)/len(v), 1) for k, v in wk.items()})
-          last = ds[-1]
-          for k in ("1Y", "3Y"):
-              pass
-          print("Latest level change: {:.3f}% on {}".format((b[last] / a[last] - 1) * 100, last))
+          print("Latest level change: {:.3f}% on {}".format((b[ds[-1]] / a[ds[-1]] - 1) * 100, ds[-1]))
           EOF
+
+      - name: Exchange-rate and conversion check
+        run: python scripts/check_fx_sources.py || true
