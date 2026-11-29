@@ -107,5 +107,5 @@ jobs:
           last = ds[-1]
           for k in ("1Y", "3Y"):
               pass
-          print("Latest level change %: %.3f on %s" % ((b[last] / a[last] - 1) * 100, last))
+          print("Latest level change: {:.3f}% on {}".format((b[last] / a[last] - 1) * 100, last))
           EOF

@@ -46,6 +46,9 @@ MINOR = {"GBp": ("GBP", 100.0), "GBX": ("GBP", 100.0), "ILA": ("ILS", 100.0)}
 FRED = {"TWD": ("DEXTAUS", True), "JPY": ("DEXJPUS", True), "KRW": ("DEXKOUS", True),
         "EUR": ("DEXUSEU", False)}          # True: series is units per USD
 TOL_BP = 5.0
+# Only closes whose native basis agrees with today's fetch but whose rate is off are
+# rewritten, so the index comparison isolates the exchange-rate effect.
+FX_FIX_CLASSES = ("ecb_prev_day", "ecb_next_day", "yahoo_keyed")
 
 
 def bp(a, b):
@@ -191,6 +194,7 @@ def part2(refs, yahoo_fx, reconvert_dir):
     per_ticker = []
     twd_week = defaultdict(Counter)
     files = sorted(HIST.glob("*.json"))
+    diag = []
     n_rewritten = 0
     for f in files:
         try:
@@ -210,6 +214,7 @@ def part2(refs, yahoo_fx, reconvert_dir):
             native, src = {}, "error: " + str(e)[:60]
         yk = yahoo_fx.get(major) or {}
         cnt = Counter()
+        q = {}
         new_series = []
         for bar in h.get("series", []):
             d, u = bar.get("date"), bar.get("close")
@@ -222,6 +227,8 @@ def part2(refs, yahoo_fx, reconvert_dir):
                 continue
             implied = u / (n / div)
             r0 = ref.at(d, 0, fill=True)
+            if r0:
+                q[d] = implied / r0
             cls = "other"
             if r0 and bp(implied, r0) <= TOL_BP:
                 cls = "ecb_same_day"
@@ -238,7 +245,7 @@ def part2(refs, yahoo_fx, reconvert_dir):
             if major == "TWD" and r0:
                 twd_week[datetime.strptime(d, "%Y-%m-%d").strftime("%a")][
                     "over_50bp" if bp(implied, r0) > 50 else "within_50bp"] += 1
-            if reconvert_dir and r0 and cls != "basis_mismatch":
+            if reconvert_dir and r0 and cls in FX_FIX_CLASSES:
                 k = (n / div) * r0 / u
                 nb = dict(bar)
                 for fld in ("open", "high", "low", "close"):
@@ -252,6 +259,8 @@ def part2(refs, yahoo_fx, reconvert_dir):
             (reconvert_dir / f.name).write_text(json.dumps(out))
             n_rewritten += 1
         tot = sum(cnt.values())
+        if tot and (cnt["other"] + cnt["basis_mismatch"]) > 0.10 * tot:
+            diag.append((h, major, div, src, q))
         per_ticker.append((h.get("ticker") or f.stem, major, src, tot,
                            {c: cnt[c] for c in classes if cnt[c]}))
         time.sleep(0.6)
@@ -270,8 +279,65 @@ def part2(refs, yahoo_fx, reconvert_dir):
     print("\nPer ticker (counts of stored closes by class):")
     for tk, c, src, tot, cl in per_ticker:
         print("  {:14} {:4} {:12} n={:5} {}".format(tk, c, src[:12], tot, cl))
+    part2b(diag, refs)
     if reconvert_dir:
         print("\nReconverted copy written: {} non-USD files into {}".format(n_rewritten, reconvert_dir))
+
+
+def yahoo_events(sym):
+    url = YAHOO_CHART_URL.format(symbol=sym) + "?interval=1d&range=10y&events=div%2Csplit"
+    r0 = _http_get_json(url)["chart"]["result"][0]
+    ev = r0.get("events") or {}
+    divs = sorted(datetime.fromtimestamp(int(v.get("date", k)), tz=timezone.utc).strftime("%Y-%m-%d")
+                  for k, v in (ev.get("dividends") or {}).items())
+    spl = sorted((datetime.fromtimestamp(int(v.get("date", k)), tz=timezone.utc).strftime("%Y-%m-%d"),
+                  "{}:{}".format(v.get("numerator"), v.get("denominator")))
+                 for k, v in (ev.get("splits") or {}).items())
+    return divs, spl
+
+
+YAHOO_SUFFIX = {"XETRA": ".DE", "XFRA": ".F", "XPAR": ".PA", "T": ".T", "XAMS": ".AS",
+                "XMIL": ".MI", "XSWX": ".SW"}
+
+
+def near(d, dates, days=3):
+    t = datetime.strptime(d, "%Y-%m-%d")
+    return any(abs((datetime.strptime(x, "%Y-%m-%d") - t).days) <= days for x in dates)
+
+
+def part2b(diag, refs):
+    """Where stored closes disagree with today's native fetch: when the ratio steps,
+    and whether the steps fall on dividend or split dates."""
+    if not diag:
+        return
+    print("\n## Part 2b: stored history against today's native fetch\n")
+    print("For each name, dates where stored / (native x reference) changes by more than 0.5%,")
+    print("and whether the date is within 3 days of a Yahoo dividend or split event.")
+    for h, major, div, src, q in diag:
+        tk = h.get("ticker")
+        ysym = h.get("yahoo_symbol")
+        if not ysym and h.get("marketstack_symbol") and "." in h["marketstack_symbol"]:
+            base, suf = h["marketstack_symbol"].rsplit(".", 1)
+            ysym = base + YAHOO_SUFFIX.get(suf, "")
+        try:
+            divs, spl = yahoo_events(ysym) if ysym else ([], [])
+        except Exception:
+            divs, spl = [], []
+        ds = sorted(q)
+        steps = []
+        for a, b in zip(ds, ds[1:]):
+            ch = math.log(q[b] / q[a]) * 100
+            if abs(ch) > 0.5:
+                steps.append((b, ch))
+        lvl = math.log(q[ds[-1]]) * 100 if ds else 0
+        on_div = sum(1 for d, _ in steps if near(d, divs))
+        on_spl = sum(1 for d, _ in steps if near(d, [x for x, _ in spl]))
+        print("  {} ({}, {}): {} steps; {} on dividend dates, {} on split dates; "
+              "ratio at latest {:+.2f}%; Yahoo splits {}".format(
+                  tk, src, ysym, len(steps), on_div, on_spl, lvl, spl[-3:]))
+        for d, ch in steps[:12]:
+            tag = "div" if near(d, divs) else ("split" if near(d, [x for x, _ in spl]) else "")
+            print("      {} {:+.2f}% {}".format(d, ch, tag))
 
 
 def main():
