@@ -1,0 +1,55 @@
+name: History integrity
+
+# Weekly: every index member's stored price history against its own source and the other
+# vendor (scripts/check_history_integrity.py). The daily refresh rewrites only the last
+# 45 days, so a seam or a bad stretch further back stays until something looks for it.
+# Read-only: restores the pipeline's cache and saves nothing. A failure opens the
+# "Failed: History integrity" issue (failure-alert.yml). Tickers, dates, percentages
+# and shares only in the log.
+
+on:
+  schedule:
+    - cron: '43 8 * * 6'   # Saturdays 08:43 UTC, after Friday's data run
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Restore the price-history cache (read-only)
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/prices/history
+            data/index/market_caps.json
+          key: robotnik-price-history-v1-integrity-${{ github.run_id }}
+          restore-keys: |
+            robotnik-price-history-v1-
+
+      - name: Stop unless the cache restored
+        run: |
+          N=$(find data/prices/history -maxdepth 1 -name '*.json' 2>/dev/null | wc -l | tr -d ' ')
+          if [ "$N" -lt 300 ]; then
+            echo "::error::Price history holds ${N} files, expected >= 300: the cache did not restore."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r requirements.txt
+
+      - name: Check every member's stored history
+        run: python scripts/check_history_integrity.py 2>&1 | grep -vE "^  \[yahoo\]"; exit ${PIPESTATUS[0]}
+        shell: bash

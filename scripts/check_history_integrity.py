@@ -12,7 +12,9 @@ For each index member this fetches the full native history from the member's own
 from the other vendor, and compares the stored history with it:
 
   H1 seam          the stored history shifts against the source by more than 2% on one
-                   day and stays shifted for at least five bars on both sides.
+                   day and stays shifted for at least five bars on both sides, and does
+                   not agree with the second vendor across the shift (if it does, the
+                   primary source moved, and the shift is reported as a vendor anomaly).
   H2 disagreement  more than 10% of stored bars sit more than 50 bp from the source while
                    the two vendors agree with each other on at least 80% of those days.
 
@@ -111,7 +113,7 @@ def fetch_yahoo(h):
     ys = _yahoo_symbol(h)
     if not ys:
         return None
-    return {d: b for d, b in fetch_yahoo_daily(ys, output_size="5y")["series"].items() if b.get("close")}
+    return {d: b for d, b in fetch_yahoo_daily(ys, output_size="full")["series"].items() if b.get("close")}
 
 
 def sources(h):
@@ -148,7 +150,7 @@ def native_of_stored(bar, ccy):
 
 def compare(h, prim, sec):
     ccy = h.get("native_currency") or "USD"
-    q, far, far_agree, blips = {}, 0, 0, 0
+    q, q2, far, far_agree, blips = {}, {}, 0, 0, 0
     for bar in h.get("series", []):
         d = bar.get("date")
         s = native_of_stored(bar, ccy)
@@ -156,6 +158,9 @@ def compare(h, prim, sec):
         if not (s and p):
             continue
         q[d] = math.log(s / float(p["close"]))
+        o = sec.get(d) if sec else None
+        if o:
+            q2[d] = math.log(s / float(o["close"]))
     ds = sorted(q)
     for d in ds:
         if abs(q[d]) * 1e4 > FAR_BP:
@@ -173,7 +178,12 @@ def compare(h, prim, sec):
         if abs((after - before) * 100) > SHIFT_PCT and \
                 all(abs(q[x] - after) * 100 <= 1.0 for x in ds[i:i + HOLD]) and \
                 all(abs(q[x] - before) * 100 <= 1.0 for x in ds[i - HOLD:i]):
-            shifts.append((ds[i], (after - before) * 100))
+            # The stored history agreeing with the second vendor across the shift means
+            # the primary source moved, not the stored history.
+            window = [x for x in ds[i - HOLD:i + HOLD] if x in q2]
+            vendor = len(window) >= HOLD and \
+                sum(abs(q2[x]) * 1e4 <= FAR_BP for x in window) >= 0.8 * len(window)
+            shifts.append((ds[i], (after - before) * 100, vendor))
         else:
             blips += 1
     return {"n": len(ds), "far": far, "far_agree": far_agree, "shifts": shifts, "blips": blips}
@@ -204,8 +214,12 @@ def check(tickers):
             continue
         r = compare(h, pb, sb)
         findings = []
-        for d, pct in r["shifts"]:
-            findings.append("H1 seam on {} ({:+.1f}%)".format(d, pct))
+        for d, pct, vendor in r["shifts"]:
+            if vendor:
+                say("{}: {} shifts by {:+.1f}% on {} where the stored history agrees with {}; "
+                    "a vendor anomaly, not failed".format(t, pn, pct, d, sn), "warning")
+            else:
+                findings.append("H1 seam on {} ({:+.1f}%)".format(d, pct))
         share = r["far"] / r["n"] if r["n"] else 0
         corro = (r["far_agree"] / r["far"]) if r["far"] else 0
         if share > FAR_SHARE and sb and corro >= VENDOR_AGREE:
