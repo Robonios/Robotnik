@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: claude/fx-reference-rates-20261129
+          ref: claude/history-integrity-20261129
           persist-credentials: false
 
       - name: Restore the price history and market caps
@@ -57,31 +57,39 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Repair listed split seams (as the pipeline does)
-        run: python scripts/repair_history_seams.py --apply > /dev/null
+      - name: Repair listed split seams (KLA added)
+        run: python scripts/repair_history_seams.py --apply | grep -E "KLAC|repaired|candidate" || true
 
-      - name: Index family as main publishes it
+      - name: Native-close backfill and conversion (the state after pull request 51)
+        run: python scripts/convert_history_fx.py --backfill-native 2>&1 | grep -E "^convert_history_fx|backfill:" || true
+
+      - name: Index family before the rebuild
         env:
           ROBOTNIK_INDEX_OUT: data/private/dryrun_base
         run: |
           python scripts/calculate_index.py > /tmp/base.log 2>&1 || { tail -5 /tmp/base.log; exit 1; }
           python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
+          grep -E "chain-link CA" /tmp/base.log | sed -E 's/ratio [0-9.]+/ratio (hidden)/' || true
 
-      - name: The daily conversion before any backfill
-        run: python scripts/convert_history_fx.py --check
+      - name: History integrity, all members
+        run: python scripts/check_history_integrity.py 2>&1 | grep -vE "^  \[yahoo\]|SPLIT WARN" || true
 
-      - name: One-off native-close backfill and conversion
-        run: python scripts/convert_history_fx.py --backfill-native 2>&1 | grep -v "^  \[yahoo\]"
+      - name: Rebuild dry run
+        run: python scripts/check_history_integrity.py --rebuild "SIE GR,JEN GR,WCH GR,2449 TT,AI FP,KLAC" 2>&1 | grep -vE "^  \[yahoo\]" || true
 
-      - name: A second pass changes nothing
-        run: python scripts/convert_history_fx.py --check
+      - name: Rebuild applied to this runner's copy
+        run: python scripts/check_history_integrity.py --rebuild "SIE GR,JEN GR,WCH GR,2449 TT,AI FP" --apply 2>&1 | grep -vE "^  \[yahoo\]" || true
 
-      - name: Index family at reference rates
+      - name: History integrity after the rebuild
+        run: python scripts/check_history_integrity.py --tickers "SIE GR,JEN GR,WCH GR,2449 TT,AI FP,KLAC" 2>&1 | grep -vE "^  \[yahoo\]" || true
+
+      - name: Index family after the rebuild
         env:
           ROBOTNIK_INDEX_OUT: data/private/dryrun_fx
         run: |
           python scripts/calculate_index.py > /tmp/fx.log 2>&1 || { tail -5 /tmp/fx.log; exit 1; }
           python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
+          grep -E "chain-link CA" /tmp/fx.log | sed -E 's/ratio [0-9.]+/ratio (hidden)/' || true
 
       - name: Compare
         run: |
@@ -107,5 +115,3 @@ jobs:
           print("Latest level change: {:.3f}% on {}".format((b[ds[-1]] / a[ds[-1]] - 1) * 100, ds[-1]))
           EOF
 
-      - name: Exchange-rate and conversion check
-        run: python scripts/check_fx_sources.py || true
