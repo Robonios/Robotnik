@@ -61,8 +61,9 @@ def main():
 
     floor = business_days_ago(4)
     for c in ("EUR", "JPY", "TWD"):
-        if c in refs and max(refs[c]) < floor:
-            fails.append("F1 {} reference rate last dated {}, before {}".format(c, max(refs[c]), floor))
+        if c in refs:
+            (fails if max(refs[c]) < floor else notes).append(
+                "F1 {} reference rate last dated {} (floor {})".format(c, max(refs[c]), floor))
 
     for c in PAIRS:
         if c not in refs:
@@ -86,6 +87,7 @@ def main():
         # TWD is left out: Taipei trades on its make-up Saturdays, and the close is published.
         if wk and c in ("EUR", "JPY", "KRW", "GBP"):
             fails.append("F3 {} has {} weekend-dated rates, latest {}".format(c, len(wk), max(wk)))
+    notes.append("F3 calendar checked for EUR, JPY, KRW and GBP")
 
     # F4: stored conversion of index members (needs the restored history cache)
     hist = ROOT / "data" / "prices" / "history"

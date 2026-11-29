@@ -19,7 +19,8 @@ fetches the native closes once from the file's own source (MarketStack, or Yahoo
 override and corporate-action names) and records `native_close` on every stored bar
 the fetch explains: the stored USD close equals the fetched native close at the
 reference rate of that day, the day before or after, or at Yahoo's rate as the
-pipeline used to key it, within 5 basis points. A bar the fetch does not explain
+pipeline used to key it, within 5 basis points (1 bp and same-day only in a history
+where more than a tenth of the bars match nothing). A bar the fetch does not explain
 (another venue, an unrepaired corporate action) keeps no native close and is left as
 it is; the weekly history check reports those.
 
@@ -114,14 +115,34 @@ def _yahoo_fx_utc(ccy):
 
 
 def backfill_native(h, path):
-    """Record native_close on the stored bars a fresh native fetch explains."""
+    """Record native_close on the stored bars a fresh native fetch explains.
+
+    A bar is explained when its stored USD close equals the fetched native close at a
+    candidate rate: the reference rate of that day, the day before or after, or Yahoo's
+    rate as the pipeline used to key it. In a history where more than a tenth of the
+    bars match no candidate, the stored closes came from another venue or carry an
+    unrepaired corporate action; there a loose match can be chance, so only an exact
+    same-day reference match (1 bp) counts, and the rest is left for a rebuild."""
     ccy = h.get("native_currency")
     major, div = cc.MINOR_UNIT.get(ccy, (ccy, 1.0))
     try:
         native = _native_closes(h)
-    except Exception as e:
+    except Exception:
         return Counter({"fetch_failed": 1})
     yfx = _yahoo_fx_utc(major)
+
+    def candidates(d):
+        out = []
+        for off in (0, -1, 1):
+            try:
+                out.append(cc.fx_rate(major, _shift(d, off)))
+            except cc.CurrencyError:
+                pass
+            if yfx.get(_shift(d, off)):
+                out.append(yfx[_shift(d, off)])
+        return [r for r in out if r]
+
+    todo = []
     out = Counter()
     for bar in h.get("series", []):
         if bar.get("native_close") is not None:
@@ -131,19 +152,24 @@ def backfill_native(h, path):
         if not (d and u and n):
             out["no_fetch"] += 1
             continue
-        cands = []
-        for off in (0, -1, 1):
+        todo.append((bar, d, u, n))
+    loose = [any(_bp(u, (n / div) * r) <= TOL_BP for r in candidates(d)) for bar, d, u, n in todo]
+    noisy = todo and (loose.count(False) > 0.10 * len(todo))
+    for (bar, d, u, n), ok in zip(todo, loose):
+        if noisy:
             try:
-                cands.append(cc.fx_rate(major, _shift(d, off)))
+                ok = _bp(u, (n / div) * cc.fx_rate(major, d)) <= 1.0
             except cc.CurrencyError:
-                pass
-            if yfx.get(_shift(d, off)):
-                cands.append(yfx[_shift(d, off)])
-        if any(_bp(u, (n / div) * r) <= TOL_BP for r in cands if r):
+                ok = False
+        if ok:
             bar["native_close"] = n
             out["recorded"] += 1
         else:
             out["unexplained"] += 1
+    if noisy:
+        out["noisy_files"] += 1
+        print("  {}: stored closes disagree with today's fetch on more than 10% of days; "
+              "only exact same-day matches recorded".format(h.get("ticker") or path.stem))
     return out
 
 
@@ -190,9 +216,10 @@ def main():
               totals["bars_without_native"]))
     if a.backfill_native:
         print("  backfill: {} recorded, {} unexplained (left as stored), {} with no fetched "
-              "native close, {} files whose fetch failed".format(
+              "native close, {} files whose fetch failed, {} files matched strictly".format(
                   totals["backfill_recorded"], totals["backfill_unexplained"],
-                  totals["backfill_no_fetch"], totals["backfill_fetch_failed"]))
+                  totals["backfill_no_fetch"], totals["backfill_fetch_failed"],
+                  totals["backfill_noisy_files"]))
     ccys = sorted({c for c, _ in per_ccy})
     print("  by currency, rewritten / without a native close: " + ", ".join(
         "{} {}/{}".format(c, per_ccy[(c, "changed")], per_ccy[(c, "without")]) for c in ccys))
