@@ -66,7 +66,7 @@ jobs:
           python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
 
       - name: Audit and write a reference-rate copy
-        run: python scripts/audit_fx_history.py --reconvert /tmp/reconv 2>&1 | grep -v "^  \[yahoo\]"
+        run: python scripts/audit_fx_history.py --reconvert /tmp/reconv --rebuild-dir /tmp/rebuild --rebuild "KLAC,AI FP,JEN GR,WCH GR,SIE GR,2449 TT" 2>&1 | grep -v "^  \[yahoo\]"
 
       - name: Index family at reference rates
         env:
@@ -75,6 +75,19 @@ jobs:
           rm -rf data/prices/history && mkdir -p data/prices/history && cp /tmp/reconv/*.json data/prices/history/
           python scripts/calculate_index.py > /tmp/fx.log 2>&1 || { tail -5 /tmp/fx.log; exit 1; }
           python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
+
+      - name: Index family with six members rebuilt from source
+        env:
+          ROBOTNIK_INDEX_OUT: data/private/dryrun_rebuild
+        run: |
+          rm -rf data/prices/history && mkdir -p data/prices/history && cp /tmp/rebuild/*.json data/prices/history/
+          python scripts/calculate_index.py > /tmp/rb.log 2>&1 || { tail -5 /tmp/rb.log; exit 1; }
+          grep -E "chain-link CA" /tmp/base.log | sed -E 's/ratio [0-9.]+/ratio (hidden)/' | head -20 || true
+          echo "---- after rebuild"
+          grep -E "chain-link CA" /tmp/rb.log | sed -E 's/ratio [0-9.]+/ratio (hidden)/' | head -20 || true
+
+      - name: Compare rebuild with stored
+        run: python scripts/compare_index_dry_run.py --base data/private/dryrun_fx --dry data/private/dryrun_rebuild || true
 
       - name: Compare
         run: |

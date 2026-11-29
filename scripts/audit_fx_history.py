@@ -247,6 +247,10 @@ def members():
         return set()
 
 
+REBUILD = set()
+REBUILD_DIR = None
+
+
 def part2(refs, yahoo_fx, reconvert_dir):
     print("\n## Part 2: stored history\n")
     classes = ("ecb_same_day", "ecb_prev_day", "ecb_next_day", "yahoo_keyed",
@@ -321,6 +325,19 @@ def part2(refs, yahoo_fx, reconvert_dir):
         if reconvert_dir:
             (reconvert_dir / f.name).write_text(json.dumps(dict(h, series=new_series)))
             n_rewritten += 1
+        if REBUILD_DIR:
+            rb = new_series
+            if tk in REBUILD:
+                rb = []
+                for bar in h.get("series", []):
+                    d, u, n = bar.get("date"), bar.get("close"), native.get(bar.get("date"))
+                    r0 = 1.0 if major == "USD" else (ref.at(d, 0, fill=True) if ref else None)
+                    if u and n and r0:
+                        k = (n / div) * r0 / u
+                        bar = dict(bar, **{fld: round(bar[fld] * k, 6) for fld in ("open", "high", "low", "close") if bar.get(fld)})
+                    rb.append(bar)
+                print("  rebuilt {} from today's {} fetch".format(tk, src))
+            (REBUILD_DIR / f.name).write_text(json.dumps(dict(h, series=rb)))
         st = steps_of(q, 2.0)
         if st:
             big.append((tk, major, src, tk in mem, st, h))
@@ -414,6 +431,8 @@ def part2(refs, yahoo_fx, reconvert_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reconvert", help="write a reference-rate copy of the history here")
+    ap.add_argument("--rebuild-dir", help="also write a copy with --rebuild names rebuilt from source")
+    ap.add_argument("--rebuild", default="", help="comma-separated tickers")
     a = ap.parse_args()
     refs = {}
     ecb = fetch_fx._fetch_ecb_table("hist")
@@ -437,6 +456,10 @@ def main():
                              for t, c in zip(ts, cl) if c is not None}
         except Exception:
             pass
+    global REBUILD, REBUILD_DIR
+    REBUILD = {t.strip() for t in a.rebuild.split(",") if t.strip()}
+    if a.rebuild_dir:
+        REBUILD_DIR = Path(a.rebuild_dir); REBUILD_DIR.mkdir(parents=True, exist_ok=True)
     rd = Path(a.reconvert) if a.reconvert else None
     if rd:
         rd.mkdir(parents=True, exist_ok=True)
