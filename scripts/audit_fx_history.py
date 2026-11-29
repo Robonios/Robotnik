@@ -193,14 +193,26 @@ YAHOO_SUFFIX = {"XETR": ".DE", "XETRA": ".DE", "XFRA": ".F", "XPAR": ".PA", "XAM
                 "XWBO": ".VI", "XLON": ".L", "XTAE": ".TA", "XBRU": ".BR", "XNAS": "", "XNYS": ""}
 
 
+YAHOO_SHORT = {"DE", "F", "PA", "AS", "MI", "SW", "TW", "TWO", "T", "KS", "KQ", "HK", "SS",
+               "SZ", "AX", "TO", "ST", "OL", "HE", "VI", "L", "TA", "BR", "KL", "NS", "BO"}
+
+
 def yahoo_symbol(h):
     if h.get("yahoo_symbol"):
         return h["yahoo_symbol"]
     ms = h.get("marketstack_symbol") or ""
     if "." in ms:
         base, suf = ms.rsplit(".", 1)
+        if suf in YAHOO_SHORT:
+            return ms
         return base + YAHOO_SUFFIX[suf] if suf in YAHOO_SUFFIX else None
     return ms or None
+
+
+def ms_route(h):
+    from marketstack_client import route_for_ticker
+    sym, ver, ok = route_for_ticker(h.get("ticker"), h.get("country"))
+    return (sym, ver) if ok else (None, None)
 
 
 def yahoo_events(sym):
@@ -349,38 +361,51 @@ def part2(refs, yahoo_fx, reconvert_dir):
                 else ("dividend" if near(d, divs) else "")
             print("      {} {:+.2f}% {}".format(d, ch, tag))
 
-    print("\n## Part 2c: names whose stored closes disagree with today's native fetch on more than 10%")
-    print("of days: which source does the stored history agree with?\n")
-    for tk, major, div, src, q, h, is_mem in diag:
+    print("\n## Part 2c: index members with seams or disagreements: which source does the stored")
+    print("history agree with? Share of days within 50 bp, in US dollars at the reference rate.\n")
+    targets = {tk: (major, div, src, h) for tk, major, div, src, q, h, m in diag if m}
+    for tk, major, src, m, st, h in big:
+        if m:
+            targets.setdefault(tk, (major, MINOR.get(h.get("native_currency"), (major, 1.0))[1], src, h))
+    from marketstack_client import fetch_eod_historical, apply_split_adjustment
+    for tk, (major, div, src, h) in sorted(targets.items()):
+        ref = refs.get(major) if major != "USD" else Ref({})
+        series = {}
         ys = yahoo_symbol(h)
-        if src != "MarketStack" or not ys:
-            print("  {} ({}): no alternative source checked".format(tk, src))
-            continue
         try:
-            alt = {d: float(b["close"]) for d, b in fetch_yahoo_daily(ys, "5y")["series"].items()
-                   if b.get("close")}
-        except Exception as e:
-            print("  {}: Yahoo {} unavailable".format(tk, ys))
-            continue
-        ref = refs.get(major)
-        ms_native, _ = native_series(h)
-        s_in = s_n = m_in = m_n = 0
-        for bar in h.get("series", []):
-            d, u = bar.get("date"), bar.get("close")
-            a, m = alt.get(d), ms_native.get(d)
-            r0 = ref.at(d, 0, fill=True) if ref else None
-            if not (u and a and r0):
-                continue
-            s_n += 1
-            s_in += bp(u, a / div * r0) <= 50
-            if m:
-                m_n += 1
-                m_in += bp(m, a) <= 50
-        print("  {} ({}): stored within 50 bp of Yahoo x reference on {}% of {} days; "
-              "today's MarketStack native within 50 bp of Yahoo native on {}% of {} days".format(
-                  tk, "index member" if is_mem else "not a member",
-                  round(100 * s_in / s_n) if s_n else "-", s_n,
-                  round(100 * m_in / m_n) if m_n else "-", m_n))
+            if ys:
+                series["Yahoo"] = {d: float(b["close"]) for d, b in fetch_yahoo_daily(ys, "5y")["series"].items()
+                                   if b.get("close")}
+        except Exception:
+            pass
+        try:
+            sym, ver = ms_route(h)
+            if sym:
+                rows = fetch_eod_historical(sym, "2021-01-01", date.today().isoformat(),
+                                            throttle=False, version=ver)
+                rows = [r for r in rows if r.get("close") is not None and float(r["close"]) > 0]
+                series["MarketStack"] = {str(r["date"]).split("T", 1)[0]: float(r["close"])
+                                         for r in apply_split_adjustment(rows, sym) if r.get("close")}
+        except Exception:
+            pass
+        out = []
+        for name, nat in series.items():
+            k = n = 0
+            for bar in h.get("series", []):
+                d, u = bar.get("date"), bar.get("close")
+                r0 = 1.0 if major == "USD" else (ref.at(d, 0, fill=True) if ref else None)
+                if not (u and nat.get(d) and r0):
+                    continue
+                n += 1
+                k += bp(u, nat[d] / div * r0) <= 50
+            out.append("{} {}% of {}".format(name, round(100 * k / n) if n else "-", n))
+        if len(series) == 2:
+            y, m_ = series["Yahoo"], series["MarketStack"]
+            common = [d for d in y if d in m_]
+            agree = sum(bp(y[d], m_[d]) <= 50 for d in common)
+            out.append("Yahoo vs MarketStack native {}% of {}".format(
+                round(100 * agree / len(common)) if common else "-", len(common)))
+        print("  {:12} {:4} stored from {:11}: {}".format(tk, major, src, "; ".join(out)))
         time.sleep(0.6)
     if reconvert_dir:
         print("\nReconverted copy written: {} files into {}".format(n_rewritten, reconvert_dir))
