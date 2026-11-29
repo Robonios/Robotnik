@@ -1,0 +1,111 @@
+name: FX audit (temporary)
+
+# Temporary, on branch claude/fx-audit-20261129 only; never merged. Restores the daily
+# pipeline's caches, audits how the stored non-US histories were converted to US
+# dollars, and recomputes the index family once as stored and once at reference rates.
+# Public-log safe: counts, dates, basis points and index levels only.
+
+on:
+  push:
+    branches: [claude/fx-audit-20261129]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Restore the price history and market caps
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/prices/history
+            data/index/market_caps.json
+          key: robotnik-price-history-v1-fxaudit-${{ github.run_id }}
+          restore-keys: |
+            robotnik-price-history-v1-
+
+      - name: Restore the assembled prices
+        uses: actions/cache/restore@v5
+        with:
+          path: data/prices/all_prices.json
+          key: robotnik-all-prices-v1-fxaudit-${{ github.run_id }}
+          restore-keys: |
+            robotnik-all-prices-v1-
+
+      - name: Stop unless the caches restored
+        run: |
+          N=$(find data/prices/history -maxdepth 1 -name '*.json' 2>/dev/null | wc -l | tr -d ' ')
+          echo "history files: $N"
+          if [ "$N" -lt 300 ] || [ ! -f data/index/market_caps.json ] || [ ! -f data/prices/all_prices.json ]; then
+            echo "::error::caches did not restore"; exit 1
+          fi
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r requirements.txt
+
+      - name: Repair listed split seams (as the pipeline does)
+        run: python scripts/repair_history_seams.py --apply > /dev/null
+
+      - name: Index family as stored
+        env:
+          ROBOTNIK_INDEX_OUT: data/private/dryrun_base
+        run: |
+          python scripts/calculate_index.py > /tmp/base.log 2>&1 || { tail -5 /tmp/base.log; exit 1; }
+          python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
+
+      - name: Audit and write a reference-rate copy
+        run: python scripts/audit_fx_history.py --reconvert /tmp/reconv 2>&1 | grep -v "^  \[yahoo\]"
+
+      - name: Index family at reference rates
+        env:
+          ROBOTNIK_INDEX_OUT: data/private/dryrun_fx
+        run: |
+          rm -rf data/prices/history && mkdir -p data/prices/history && cp /tmp/reconv/*.json data/prices/history/
+          python scripts/calculate_index.py > /tmp/fx.log 2>&1 || { tail -5 /tmp/fx.log; exit 1; }
+          python scripts/calculate_bottleneck_composite.py > /dev/null 2>&1 || true
+
+      - name: Compare
+        run: |
+          python scripts/compare_index_dry_run.py --base data/private/dryrun_base --dry data/private/dryrun_fx || true
+          python - <<'EOF'
+          import json, math
+          from collections import defaultdict
+          def ser(p, key=None):
+              d = json.load(open(p)); n = d[key] if key else d
+              return {x["date"]: x["value"] for x in n.get("series") or []}
+          a = ser("data/private/dryrun_base/robotnik_index.json")
+          b = ser("data/private/dryrun_fx/robotnik_index.json")
+          ds = sorted(set(a) & set(b))
+          by = defaultdict(list); rd = []; wk = defaultdict(list)
+          for i, d in enumerate(ds):
+              by[d[:4]].append(abs(b[d] / a[d] - 1) * 100)
+              if i:
+                  p = ds[i - 1]
+                  ra, rb = math.log(a[d] / a[p]), math.log(b[d] / b[p])
+                  rd.append(abs(rb - ra) * 1e4)
+                  import datetime as _dt
+                  wk[_dt.date.fromisoformat(d).strftime("%a")].append(abs(rb - ra) * 1e4)
+          print("Public Equities level, max |difference| % by year:",
+                {y: round(max(v), 3) for y, v in sorted(by.items())})
+          rd.sort()
+          print("Daily return difference, bp: median %.1f, 95th %.1f, max %.1f (n=%d)" % (
+              rd[len(rd)//2], rd[int(len(rd)*.95)], rd[-1], len(rd)))
+          print("Mean |daily return difference| bp by weekday:",
+                {k: round(sum(v)/len(v), 1) for k, v in wk.items()})
+          last = ds[-1]
+          for k in ("1Y", "3Y"):
+              pass
+          print("Latest level change %: %.3f on %s" % ((b[last] / a[last] - 1) * 100, last))
+          EOF
