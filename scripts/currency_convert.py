@@ -16,8 +16,13 @@ Design / guarantees:
   - GBp (London pence) handled per ACTUAL quote convention: only when the
     source currency is GBp/GBX is the price divided by 100 (then the GBP rate
     applied). Pounds-quoted London listings are NOT divided.
-  - Daily FX history sourced from Yahoo `<CCY>USD=X` (USD per 1 local unit),
-    cached to data/prices/fx/<CCY>.json.
+  - Daily FX history at REFERENCE rates (fetch_fx.py: ECB; for TWD, the Taipei
+    interbank close published by Taiwan's central bank; Federal Reserve H.10 as a
+    backup; Yahoo only as a last resort), USD per 1 local unit, cached to
+    data/prices/fx/<CCY>.json with its source.
+  - The history fetchers store each bar's split-adjusted native close as
+    `native_close`, and convert_history_fx.py re-derives the USD bars from it on
+    every run, so a corrected or late-published rate reaches the stored history.
   - fx_rate(): exact date → most-recent-prior (weekend/holiday fill) →, only if
     the target predates FX coverage, the earliest rate WITH a one-time
     staleness warning. It NEVER returns 1.0 for a non-USD currency, and raises
@@ -160,10 +165,26 @@ def ensure_fx(ccy, backfill=False, fetcher=None):
         except Exception:
             rates = {}
 
-    if fetcher is not None and (backfill or not rates):
-        size = "5y" if backfill else "1y"
+    if fetcher is not None:
+        # A cache filled from another source (the Yahoo era) is replaced, not merged,
+        # so no Yahoo-dated rate survives beside the reference rates. Otherwise the
+        # compact tail is merged in: until November 2026 an existing cache was never
+        # refreshed at all, and every later date fell back to its last rate.
+        cached_source = None
+        if p.exists():
+            try:
+                cached_source = json.loads(p.read_text()).get("source")
+            except Exception:
+                cached_source = None
         try:
+            size = "5y" if (backfill or not rates) else "compact"
             data = fetcher("{}USD=X".format(ccy), output_size=size)
+            source = data.get("source", "Yahoo")
+            if rates and source != cached_source:
+                rates = {}
+                if size == "compact":
+                    data = fetcher("{}USD=X".format(ccy), output_size="5y")
+                    source = data.get("source", "Yahoo")
             for d, bar in data.get("series", {}).items():
                 c = bar.get("close")
                 if c:
@@ -171,6 +192,7 @@ def ensure_fx(ccy, backfill=False, fetcher=None):
             p.write_text(json.dumps({
                 "currency": ccy, "quote": "{}USD=X".format(ccy),
                 "meaning": "USD per 1 {}".format(ccy),
+                "source": source,
                 "rates": rates,
             }, indent=2))
         except Exception as e:

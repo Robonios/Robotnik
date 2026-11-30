@@ -15,6 +15,7 @@ import json
 import time
 import urllib.request
 import urllib.error
+from datetime import datetime, timezone
 
 
 YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
@@ -70,12 +71,17 @@ def _http_get_json(url, timeout=30, max_retries=3):
     raise YahooFetchError(f"Yahoo request failed after {max_retries} retries: {last_err!r}")
 
 
-def fetch_yahoo_daily(symbol, output_size="full"):
+def fetch_yahoo_daily(symbol, output_size="full", local_dates=False):
     """Fetch daily OHLCV for one Yahoo symbol in native currency.
 
     Args:
         symbol: Yahoo-format symbol, e.g. "012450.KS" for Hanwha Aerospace.
         output_size: "full" (10y), "compact" (100d), or any raw Yahoo range token.
+        local_dates: key each bar by its date in the exchange's own time zone
+            (meta.exchangeTimezoneName). Currency bars are stamped at London midnight,
+            which is 23:00 UTC in summer, so the default UTC keying moves them to the
+            previous day; fetch_fx.py's Yahoo fallback passes True. Equity callers keep
+            the default, which their stored histories are keyed by.
 
     Returns:
         {
@@ -122,12 +128,17 @@ def fetch_yahoo_daily(symbol, output_size="full"):
 
     currency = meta.get("currency") or "USD"
     exchange = meta.get("exchangeName") or ""
+    tz = timezone.utc
+    if local_dates and meta.get("exchangeTimezoneName"):
+        try:
+            from zoneinfo import ZoneInfo
+            tz = ZoneInfo(meta["exchangeTimezoneName"])
+        except Exception:
+            tz = timezone.utc
 
     # Build date-keyed series. Yahoo returns the current (possibly in-progress)
     # bar with null close if market has not yet settled; skip those rows so
     # downstream never sees a null close.
-    from datetime import datetime, timezone
-
     series = {}
     skipped_null = 0
     for i, ts in enumerate(timestamps):
@@ -135,8 +146,8 @@ def fetch_yahoo_daily(symbol, output_size="full"):
         if close is None:
             skipped_null += 1
             continue
-        # Yahoo timestamps are exchange-local midnight in UTC seconds.
-        d = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+        # UTC by default (see local_dates); the exchange's zone when asked.
+        d = datetime.fromtimestamp(ts, tz=tz).strftime("%Y-%m-%d")
         series[d] = {
             "open":   opens[i] if i < len(opens) else None,
             "high":   highs[i] if i < len(highs) else None,

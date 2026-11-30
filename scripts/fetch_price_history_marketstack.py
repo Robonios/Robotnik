@@ -66,6 +66,8 @@ def merge_series(existing, new_rows):
             "close": r.get("close"),
             "volume": r.get("volume"),
         }
+        if r.get("native_close") is not None:
+            by_date[d]["native_close"] = r.get("native_close")
     return [by_date[d] for d in sorted(by_date)]
 
 
@@ -203,6 +205,9 @@ def main():
                 "low":   cc.to_usd(r.get("low"), native_ccy, d),
                 "close": cc.to_usd(r.get("close"), native_ccy, d),
                 "volume": r.get("volume"),
+                # The split-adjusted native close, kept so convert_history_fx.py can
+                # re-derive the USD bar when a reference rate is corrected or late.
+                "native_close": r.get("close"),
             })
 
         # A split inside the refreshed window: bring the older stored bars onto the

@@ -199,6 +199,7 @@ def cmd_history_overrides(backfill=False):
                     "low":    cc.to_usd(pt.get("low"), native_ccy, d),
                     "close":  cc.to_usd(pt.get("close"), native_ccy, d),
                     "volume": pt.get("volume"),
+                    "native_close": pt.get("close"),
                 })
             # Merge with existing if compact refresh
             if not backfill and hpath.exists():

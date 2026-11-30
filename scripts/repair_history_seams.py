@@ -77,7 +77,7 @@ def repair(series, index, factor):
     for i, r in enumerate(series):
         if i < index:
             r = dict(r)
-            for k in ("open", "high", "low", "close"):
+            for k in ("open", "high", "low", "close", "native_close"):
                 v = r.get(k)
                 if isinstance(v, (int, float)) and not isinstance(v, bool):
                     r[k] = v / factor

@@ -24,6 +24,9 @@ on:
       - 'data/markets/enrichment_data.json'
       - 'data/registries/history_seam_repairs.json'
       - 'scripts/repair_history_seams.py'
+      - 'scripts/convert_history_fx.py'
+      - 'scripts/currency_convert.py'
+      - 'scripts/fetch_fx.py'
       - '.github/workflows/index-dry-run.yml'
 
 permissions:
@@ -84,6 +87,8 @@ jobs:
 
       - name: Repair listed split seams in this runner's copy of the history
         run: python scripts/run_step.py -- python scripts/repair_history_seams.py --apply
+      - name: Convert this runner's copy at reference rates
+        run: python scripts/run_step.py -- python scripts/convert_history_fx.py
       - name: Recompute the index family into data/private/dryrun
         env:
           ROBOTNIK_INDEX_OUT: data/private/dryrun
