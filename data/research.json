@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23 17:33",
+  "updated": "2026-11-30 18:34",
   "source": "OpenAlex",
   "count": 200,
   "papers": [
@@ -82,7 +82,7 @@
       "journal": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
       "abstract_snippet": "Modern ML kernels evolve rapidly with new optimizations and hardware features. ML compiler abstractions must accommodate richer memory hierarchies, more forms of thread cooperation, and increasingly heterogeneous backends while retaining the control required for peak performance. We present TIRx,...",
       "doi_url": "https://doi.org/10.1145/3845814.3850059",
-      "citation_count": 4,
+      "citation_count": 5,
       "open_access": true,
       "category": "semi",
       "topics": [
@@ -149,7 +149,7 @@
       "journal": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
       "abstract_snippet": "Artifact for Vortex: Bridging Extreme Compression and Efficient LLM Inference.",
       "doi_url": "https://doi.org/10.1145/3845814.3850063",
-      "citation_count": 0,
+      "citation_count": 1,
       "open_access": true,
       "category": "semi",
       "topics": [
@@ -273,6 +273,29 @@
       ]
     },
     {
+      "id": "https://openalex.org/W7225227834",
+      "title": "RAVEN-3.5D: Rapid Architecture Validation Enabling NoC-based 3.5D Multi-CPU/GPU Chiplet Systems",
+      "authors": [
+        "Davy Million",
+        "Alireza Monemi",
+        "Adrian Evans",
+        "C\u00e9sar Fuguet",
+        "Lluc Alvarez"
+      ],
+      "date": "2027-04-10",
+      "journal": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+      "abstract_snippet": "Advanced processors leverage 3.5D Integration to deploy stacks of 3D chiplets on an interposer. The architecture of such processors is complex as the chiplets need to be dimensioned, taking into account area and power, while ensuring that they can be assembled to make modular systems, such as the...",
+      "doi_url": "https://doi.org/10.1145/3845814.3850037",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Interconnection Networks and Systems",
+        "3D IC and TSV technologies",
+        "Embedded Systems Design Techniques"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7214337583",
       "title": "Natural sinkholes of Abruzzo (central Italy): expansion of ISPRA National Database and susceptibility analysis",
       "authors": [
@@ -381,6 +404,29 @@
       ]
     },
     {
+      "id": "https://openalex.org/W4415110218",
+      "title": "A Survey of Generative Categories and Techniques in Multimodal Generative Models",
+      "authors": [
+        "Longzhen Han",
+        "Awes Mubarak",
+        "Almas Baimagambetov",
+        "Nikolaos Polatidis",
+        "Thar Baker"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "Multimodal generative models (MGMs) have rapidly expanded beyond text generation to encompass images, music, video, human motion, and 3D objects. This survey categorises six primary text-conditioned generative modalities and examines how four techniques, namely self-supervised learning, mixture of...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.091637",
+      "citation_count": 15,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Multimodal Machine Learning Applications",
+        "Topic Modeling"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7172321539",
       "title": "Examination of the Operational Capacities and Challenges of Integrating Artificial Intelligence Technology into Different Stages of Criminal Proceedings",
       "authors": [
@@ -417,6 +463,87 @@
         "Diverse Legal and Medical Studies",
         "Digitalization, Law, and Regulation",
         "European and International Contract Law"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7221657219",
+      "title": "Intelligent Large-Scale IoT: A Survey on Architectures, Learning, and Autonomous Decision-Making",
+      "authors": [
+        "Ateeq Ur Rehman",
+        "Gayathre Vaidyanathan",
+        "Kirubavathi Ganapathiyappan"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "The rapid emergence of large-scale Internet of Things (IoT) systems leads to massive heterogeneous data generation, which raises significant challenges in scalability, semantic interoperability, security, and autonomous decision-making. Existing state-of-the-art surveys primarily focus on...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.088027",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "IoT and Edge/Fog Computing",
+        "Internet of Things and AI",
+        "IoT Networks and Protocols"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7222262981",
+      "title": "Secure Generative Digital Twin-Enabled UAV Autonomy with Privacy-Preserving Obstacle Avoidance and Adaptive Mission Replanning in Dynamic Environments",
+      "authors": [
+        "Abdullah Alharbi"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "The increasing deployment of unmanned Aerial Vehicles (UAVs) in dynamic environments requires reliable, secure, and adaptive autonomous operation. Existing UAV navigation methods primarily rely on reactive perception and decision-making mechanisms, which are insufficient for handling unpredictable...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.089129",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Robotic Path Planning Algorithms",
+        "UAV Applications and Optimization",
+        "Aerospace Engineering and Control Systems"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7222482852",
+      "title": "Transformer-Enhanced Actor-Critic Reinforcement Learning for Simulation-Based Autonomous Spot-Welding Control of Robotic Manipulators",
+      "authors": [
+        "\u0410mandyk Tuleshov",
+        "Balnur Kenjayeva",
+        "Akniyet Shaimardanov"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "This study presents a Transformer-Enhanced Actor-Critic Reinforcement Learning framework for simulation-based control of sequential robotic spot-welding tasks. The method couples a shared temporal encoder with deterministic actor-critic learning, auxiliary safety and process-quality outputs, and a...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.088246",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Robot Manipulation and Learning",
+        "Adaptive Dynamic Programming Control"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7223082516",
+      "title": "Guest Editorial Special Issue on Development and Application of Deep Learning and Image Processing",
+      "authors": [
+        "Kuei-Hu Chang",
+        "Ching-Lung Fan"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.093573",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Advanced Neural Network Applications",
+        "Computer Science and Engineering",
+        "Image Processing Techniques and Applications"
       ]
     },
     {
@@ -483,6 +610,29 @@
       ]
     },
     {
+      "id": "https://openalex.org/W7225164378",
+      "title": "GenAI-Nav: Large-Multimodal-Model-Assisted Autonomous Navigation and Mission Reasoning for UAVs",
+      "authors": [
+        "Akmalbek Abdusalomov",
+        "Jasur Usmonovich Sevinov",
+        "Mukhriddin Mukhiddinov",
+        "Zarina NARZULLAYEVA",
+        "Alpamis Kutlimuratov"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "Unlike conventional Unmanned Aerial Vehicle (UAV) systems with static operations, long-horizon understanding, multimodal fusion, and safe decision-making can no longer be handled by conventional control and Reinforcement Learning (RL) methods. This study proposes GenAI-Nav, a Large Language Model...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.088573",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "ai",
+      "topics": [
+        "Aerospace Engineering and Control Systems",
+        "AI-based Problem Solving and Planning",
+        "Reinforcement Learning in Robotics"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7163872222",
       "title": "Bibliometric analysis of the intersection of circular economy and Internet of Things: A systematic review of high-impact research (2016-2025)",
       "authors": [
@@ -508,7 +658,7 @@
       "authors": [
         "Mst. Nowshin Tabassum",
         "Fahim Hossain",
-        "S. M. Ashraful Alam",
+        "S Alam",
         "Md. Mehedi Hasan Mredul",
         "Ahona Talukder"
       ],
@@ -552,7 +702,7 @@
       "authors": [
         "Ali Izadi",
         "Farzad Hatami",
-        "A. Dabbaghi",
+        "Azadeh Dabbaghi",
         "Alireza Daneshvaran"
       ],
       "date": "2027-01-01",
@@ -676,6 +826,29 @@
       ]
     },
     {
+      "id": "https://openalex.org/W7225812062",
+      "title": "HBMO-RAS: A Hybrid Bio-Inspired and ML-Augmented Optimization Framework for URLLC-Grade Resource Allocation in 6G Digital Twin-Enabled IIoT",
+      "authors": [
+        "Kurunandan Jain",
+        "Prabu Pachiyannan",
+        "Prabhakar Krishnan",
+        "Ramesh Chandra Poonia",
+        "Ahmed Zohair Ibrahim"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "Digital Twin-enabled Industrial Internet of Things (IIoT) systems require reliable and low-latency resource allocation under changing network conditions. However, existing Deep Reinforcement Learning-based schedulers often involve slow convergence, high runtime cost, and repeated online training....",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.086903",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "IoT and Edge/Fog Computing",
+        "Advanced Wireless Network Optimization",
+        "Software-Defined Networks and 5G"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7204749295",
       "title": "An Experimental Vision-Based Predictive Framework for Lane Detection and Vehicle Localization Under Low Visibility Conditions During Driving",
       "authors": [
@@ -699,8 +872,93 @@
       ]
     },
     {
+      "id": "https://openalex.org/W7221784135",
+      "title": "Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving",
+      "authors": [
+        "Lin Shih-Lin"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "Mixed-traffic driving requires coherent perception and decision-making under sensor degradation, temporal variation, complex agent interactions, and multimodal futures. This paper presents Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive), an explainable driving framework that integrates...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.089282",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Autonomous Vehicle Technology and Safety",
+        "Traffic and Road Safety",
+        "Human-Automation Interaction and Safety"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7221983786",
+      "title": "From neural circuits to behavior: Cross-scale integration and computational neuroscience",
+      "authors": [
+        "Xiao Han",
+        "Han Xu",
+        "Qiufang Fu",
+        "Chong Liu",
+        "Haiteng Jiang"
+      ],
+      "date": "2027-01-01",
+      "journal": "The Innovation Life",
+      "abstract_snippet": "",
+      "doi_url": "https://doi.org/10.59717/j.xinn-life.2026.100263",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Neural dynamics and brain function",
+        "Undergraduate Neuroscience Education and Research",
+        "Memory and Neural Mechanisms"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7223787579",
+      "title": "Research on Multimodal UAV Object Tracking Based on a Dual-Branch Interactive Fusion Encoder",
+      "authors": [
+        "Weilin Zhou",
+        "Hongshan Kong"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "Unmanned Aerial Vehicle (UAV) target tracking is essential for security surveillance and search-and-rescue missions. However, existing methods primarily rely on single-modal visible light imagery, leading to high missed-detection rates and poor robustness in complex environments such as nighttime,...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.091099",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Video Surveillance and Tracking Methods",
+        "Advanced Neural Network Applications",
+        "Autonomous Vehicle Technology and Safety"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7224088953",
+      "title": "Harsh Event Detection in Sensor Fusion Systems with Improved Event Filtering and Noise Removal Techniques",
+      "authors": [
+        "Abdul Rafey",
+        "Muhammad Adnan",
+        "Ayesha Kashif",
+        "Khan Muhammad Adnan",
+        "Muhammad Nadeem Ali"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "Accident detection and prevention has been one of the key areas of research in the domain of Advanced Driving Assistance Systems and self-driving cars, as it is directly associated with loss of life and property. Most crashes occur due to harsh braking at high speeds, unsafe lane changes, turns,...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.089773",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "IoT and GPS-based Vehicle Safety Systems",
+        "Autonomous Vehicle Technology and Safety",
+        "Traffic and Road Safety"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7225102515",
-      "title": "Evaluation of photocatalytic properties of Bi 0.5 Na 0.5 Ca(TiO 3 ) 2 perovskites by a mechanochemical method",
+      "title": "Evaluation of photocatalytic properties of Bi 0.5 Na 0.5 Ca(TiO 3) 2 perovskites by a mechanochemical method",
       "authors": [
         "F. P. da Silva",
         "Fagner Ferreira da Costa",
@@ -710,7 +968,7 @@
       ],
       "date": "2027-01-01",
       "journal": "RSC Mechanochemistry",
-      "abstract_snippet": "Bi 0 . 5 Na 0 . 5 Ca(TiO 3 ) 2 (BNCT) perovskites were prepared by high-energy ball milling for 2 h followed by heat treatment at 400, 500, 600, and 700 \u00b0C for 1 h, yielding the BNCT4, BNCT5, BNCT6, and BNCT7 samples, respectively.",
+      "abstract_snippet": "Bi 0. 5 Na 0. 5 Ca(TiO 3) 2 (BNCT) perovskites were prepared by high-energy ball milling for 2 h followed by heat treatment at 400, 500, 600, and 700 \u00b0C for 1 h, yielding the BNCT4, BNCT5, BNCT6, and BNCT7 samples, respectively.",
       "doi_url": "https://doi.org/10.1039/d6mr00051g",
       "citation_count": 0,
       "open_access": true,
@@ -727,7 +985,7 @@
       "authors": [
         "\u041c\u0443\u0440\u0430\u0442 \u0413\u0430\u0437\u0438\u0437\u043e\u0432\u0438\u0447 \u041c\u0443\u0441\u0442\u0430\u0444\u0438\u043d",
         "A. Jalloul",
-        "M. Abboud"
+        "Mohammad Abboud"
       ],
       "date": "2027-01-01",
       "journal": "International Journal of Engineering",
@@ -786,6 +1044,27 @@
         "Land Use and Ecosystem Services",
         "Remote Sensing and Land Use",
         "Remote Sensing in Agriculture"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7224905404",
+      "title": "Wind-Aware Multi-UAV Task Allocation for Heterogeneous Offshore Targets: A Hybrid Memetic NSGA-II Approach",
+      "authors": [
+        "Zhaolin Qi",
+        "Lun Zhang",
+        "Jian Huang"
+      ],
+      "date": "2027-01-01",
+      "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+      "abstract_snippet": "In offshore marine monitoring, heterogeneous Unmanned Aerial Vehicle (UAV) fleets are required to cooperatively perform reconnaissance against three types of targets\u2014point, line, and area\u2014while the spatially non-uniform offshore wind field exerts a first-order influence on the flight time and fuel...",
+      "doi_url": "https://doi.org/10.32604/cmc.2026.090695",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "space",
+      "topics": [
+        "Metaheuristic Optimization Algorithms Research",
+        "Military Defense Systems Analysis",
+        "UAV Applications and Optimization"
       ]
     },
     {
@@ -922,7 +1201,7 @@
       "open_access": true,
       "category": "robo",
       "topics": [
-        "Military Strategy and Technology",
+        "Military Command and Control and Network-Centric Warfare",
         "International Relations and Foreign Policy",
         "COVID-19, Geopolitics, Technology, Migration"
       ]
@@ -1077,7 +1356,7 @@
       "title": "DELINEATION OF AGRICULTURAL FIELD BOUNDARIES USING MACHINE LEARNING: BASED ON THE CASE OF THE ZHETYSAI DISTRICT, KAZAKHSTAN",
       "authors": [
         "Gulbanu Alimbekova",
-        "Kulyash KAIMULDINOVA",
+        "Kulyash Duisenbaevna KAIMULDINOVA",
         "Zhanerke M. SHARAPKHANOVA"
       ],
       "date": "2026-12-31",
@@ -1125,7 +1404,7 @@
       ],
       "date": "2026-12-31",
       "journal": "International journal of intelligent engineering and systems",
-      "abstract_snippet": "Rapid and accurate flood early warning is essential for disaster risk reduction in Indonesia, where recurring floods are driven by meteorological extremes and land-cover change.This paper presents RT-FEWS, deployed in Simpang Empat, Asahan, a high-risk area identified by prior MM-FGAG spatial...",
+      "abstract_snippet": "Rapid and accurate flood early warning is essential for disaster risk reduction in Indonesia, where recurring floods are driven by meteorological extremes and land-cover change. This paper presents RT-FEWS, deployed in Simpang Empat, Asahan, a high-risk area identified by prior MM-FGAG spatial...",
       "doi_url": "https://doi.org/10.22266/ijies2026.1231.31",
       "citation_count": 0,
       "open_access": true,
@@ -1145,7 +1424,7 @@
       ],
       "date": "2026-12-31",
       "journal": "International journal of intelligent engineering and systems",
-      "abstract_snippet": "Disaster image classification emerged as an important research area for supporting rapid disaster assessment, situational awareness, and emergency response operations.Nevertheless, accurately distinguishing among different disaster categories remains challenging due to large intra-class variations,...",
+      "abstract_snippet": "Disaster image classification emerged as an important research area for supporting rapid disaster assessment, situational awareness, and emergency response operations. Nevertheless, accurately distinguishing among different disaster categories remains challenging due to large intra-class...",
       "doi_url": "https://doi.org/10.22266/ijies2026.1231.40",
       "citation_count": 0,
       "open_access": true,
@@ -1281,7 +1560,7 @@
       "topics": [
         "Defense, Military, and Policy Studies",
         "Military and Defense Studies",
-        "Military Technology and Strategies"
+        "Military Weapons and Equipment"
       ]
     },
     {
@@ -1434,6 +1713,26 @@
       ]
     },
     {
+      "id": "https://openalex.org/W7234087504",
+      "title": "Assessing the Contribution of Floating Vegetation Mats to Habitat Formation in Tropical Marshlands",
+      "authors": [
+        "Faisal Al-Harbi",
+        "Nora Al-Qahtani"
+      ],
+      "date": "2026-12-30",
+      "journal": "Aquatic Ecosystems and Environmental Frontiers",
+      "abstract_snippet": "Mats of floating vegetation are characteristic structural habitats within tropical marsh systems, where floating stems and leaves, along with submerged roots and entangled organic matter, give rise to a complex of microhabitats. The floating mats can serve as a refuge and source of food and...",
+      "doi_url": "https://doi.org/10.70102/aeef/v4i4/af260407",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "space",
+      "topics": [
+        "Freshwater macroinvertebrate diversity and ecology",
+        "Ecology and biodiversity studies",
+        "Peatlands and Wetlands Ecology"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7160445144",
       "title": "Converging Futures: Library 5.0 as a Reflection of Society 5.0 Paradigms toward Intelligent, Inclusive, and Human-Driven Knowledge Environments",
       "authors": [
@@ -1449,7 +1748,7 @@
       "open_access": true,
       "category": "ai",
       "topics": [
-        "Library Science and Information",
+        "Library Services and Librarianship",
         "Web and Library Services",
         "Library Science and Administration"
       ]
@@ -1499,7 +1798,7 @@
       "title": "THE INTEGRATION OF TECHNOLOGIES OF NUCLEAR INDUSTRY INTO HEALTH CARE: THE ORGANIZATIONAL ECONOMICAL MECHANISM",
       "authors": [
         "T. Yu. Dzholdosheva",
-        "A. B. Mottaeva",
+        "Angela B. Mottaeva",
         "O. V. Suzeva",
         "V. D. Petelina"
       ],
@@ -1628,9 +1927,32 @@
       "open_access": true,
       "category": "robo",
       "topics": [
-        "Military Technology and Strategies",
-        "Military Strategy and Technology",
+        "Military Weapons and Equipment",
+        "Military Command and Control and Network-Centric Warfare",
         "Military Defense Systems Analysis"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240332497",
+      "title": "\u041c\u0435\u0442\u043e\u0434 \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u044f \u0433\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u0430\u043b\u044c\u043d\u044b\u0445 \u0441\u043c\u0435\u0449\u0435\u043d\u0438\u0439 \u0437\u0435\u043c\u043d\u043e\u0439 \u043f\u043e\u0432\u0435\u0440\u0445\u043d\u043e\u0441\u0442\u0438 \u043d\u0430 \u043e\u0441\u043d\u043e\u0432\u0435 \u0430\u043d\u0430\u043b\u0438\u0437\u0430 \u0440\u0430\u0437\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0445 \u043e\u0440\u0442\u043e\u0444\u043e\u0442\u043e\u043f\u043b\u0430\u043d\u043e\u0432",
+      "authors": [
+        "\u0423. \u0410. \u041a\u0443\u0431\u0430\u0439\u0434\u0443\u043b\u043b\u0438\u043d\u0430",
+        "\u0420. \u041a. \u0411\u0430\u0439\u0433\u0430\u043b\u0438",
+        "\u0414. \u0421. \u041e\u0436\u0438\u0433\u0438\u043d",
+        "\u0424. \u041a. \u041d\u0438\u0437\u0430\u043c\u0435\u0442\u0434\u0438\u043d\u043e\u0432",
+        "\u0412. \u041d. \u0414\u043e\u043b\u0433\u043e\u043d\u043e\u0441\u043e\u0432"
+      ],
+      "date": "2026-12-15",
+      "journal": "Journal of Mining Institute",
+      "abstract_snippet": "Combined open-pit and underground mining involves extracting deeper horizons by underground methods, often using caving systems, which can lead to active deformation processes. Such undermined areas constitute hazardous zones where the presence of machinery and workers is strictly prohibited....",
+      "doi_url": "",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "space",
+      "topics": [
+        "Geotechnical and Mining Engineering",
+        "Geodetic Measurements and Engineering Structures",
+        "3D Surveying and Cultural Heritage"
       ]
     },
     {
@@ -1800,23 +2122,49 @@
       ]
     },
     {
-      "id": "https://openalex.org/W7222702452",
-      "title": "An Integrated XAI-RL Architecture for Ethical Decision-Making in Autonomous Robots",
+      "id": "https://openalex.org/W7225625467",
+      "title": "CrowdDirector: Runtime Orchestration of Crowd Simulation through Natural-Language Directives",
       "authors": [
-        "Elshaimaa Nada",
-        "Ahmed Ahmed"
+        "Xiaohan Sun",
+        "Vuk Radovanovic",
+        "Merce Alvarez",
+        "Carol O\u2019Sullivan",
+        "Yiorgos Chrysanthou"
       ],
-      "date": "2026-12-04",
-      "journal": "International Journal of Automation and Digital Transformation",
-      "abstract_snippet": "Can a robot's ethical reasoning be transparent without slowing it down? That is the question we set out to answer. Autonomous robots now make decisions that affect people's lives, and if we cannot understand how they decide, trust becomes a serious problem. We built a unified architecture that...",
-      "doi_url": "https://doi.org/10.54878/h0csbb74",
+      "date": "2026-12-10",
+      "journal": "ACM SIGGRAPH Conference on Motion, Interaction and Games (MIG)",
+      "abstract_snippet": "Natural language offers an intuitive way to direct a virtual crowd while a simulation is running. Handwritten rules execute efficiently but cannot respond flexibly to varied instructions, whereas asking a large language model (LLM) to control the crowd at every update introduces repeated latency,...",
+      "doi_url": "https://doi.org/10.1145/3828647.3857300",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "ai",
+      "topics": [
+        "Evacuation and Crowd Dynamics",
+        "Artificial Intelligence in Games",
+        "Simulation and Modeling Applications"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7223452911",
+      "title": "Handling Uncertainty in Robotic Construction: An Adaptive Framework for Single- and Dual-Robot Dry-Stack Assembly",
+      "authors": [
+        "Jingwen Wang",
+        "Johannes Kirschner",
+        "Paul Rolland",
+        "Luis Salamanca Mi\u00f1o",
+        "Stefana Parascho"
+      ],
+      "date": "2026-12-06",
+      "journal": "ACM Symposium on Computational Fabrication (SCF)",
+      "abstract_snippet": "Unlike manufacturing, robotic assembly in construction operates under uncertainty arising from machines, materials, site conditions, and assembly processes. This paper reviews existing uncertainty-handling approaches and organizes them into four complementary strategies: prevention, accommodation,...",
+      "doi_url": "https://doi.org/10.1145/3828611.3845640",
       "citation_count": 0,
       "open_access": true,
       "category": "robo",
       "topics": [
-        "Explainable Artificial Intelligence (XAI)",
-        "Ethics and Social Impacts of AI",
-        "Safety Systems Engineering in Autonomy"
+        "Robot Manipulation and Learning",
+        "BIM and Construction Integration",
+        "Reinforcement Learning in Robotics"
       ]
     },
     {
@@ -1839,87 +2187,105 @@
       ]
     },
     {
-      "id": "https://openalex.org/W7112178875",
-      "title": "A digital twin system for retail inventory & sales management : From conceptual architecture to a functional AI-enhanced prototype",
+      "id": "https://openalex.org/W7238567331",
+      "title": "The Best Way to Fill Time is to Waste It Because:Class, Conflict, Humiliation, Retreat",
       "authors": [
-        "Isuru Indrajith Kaldera Hollupathirage"
+        "Maria Fusco"
       ],
-      "date": "2026-12-01",
-      "journal": "LUTPub (LUT University)",
-      "abstract_snippet": "Effective inventory and sales management is crucial in the physical retail stores, directly impacting operational efficiency, customer satisfaction and cost. Integration of Digital Twin technology along with AI and RFID offers significant potential for optimise these functions. While a considerable...",
-      "doi_url": "https://doi.org/10.5281/zenodo.20236598",
-      "citation_count": 1,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Digital Transformation in Industry",
-        "Digital Innovation in Industries",
-        "Supply Chain and Inventory Management"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7224765360",
-      "title": "Interactive tax learning for secondary students using SmartTax (CukaiPintar)",
-      "authors": [
-        "Fatma Alifah Mohd Jaaffar",
-        "Nor Hafizah Adnan"
-      ],
-      "date": "2026-12-01",
-      "journal": "International Journal of Informatics and Communication Technology (IJ-ICT)",
-      "abstract_snippet": "Tax literacy remains an essential yet underrepresented component of financial education in secondary schools. However, traditional teaching approaches and the lack of engaging digital tools have made it challenging for students to understand abstract taxation concepts. While mobile learning is...",
-      "doi_url": "https://doi.org/10.11591/ijict.v15i4.pp1546-1560",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Mobile Learning in Education",
-        "Technology Adoption and User Behaviour",
-        "Multimedia Learning Systems"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7226045663",
-      "title": "Bidirectional human-AI collaboration in brain tumour assessment improves both expert human and AI agent performance",
-      "authors": [
-        "James Ruffle",
-        "Samia Mohinta",
-        "Guilherme Pombo",
-        "Asthik Biswas",
-        "Alan D. Campbell"
-      ],
-      "date": "2026-12-01",
-      "journal": "UCL Discovery (University College London)",
-      "abstract_snippet": "Artificial intelligence (AI) is increasingly evaluated for its capacity to enhance expert human performance, yet the inverse paradigm, an AI agent supported by a human expert, is rarely studied.Here we investigate both directions of human-AI collaboration in brain tumour imaging assessment.Eleven...",
+      "date": "2026-12-03",
+      "journal": "Discovery Research Portal (University of Dundee)",
+      "abstract_snippet": "Coinciding with the exhibition Technologies of Peace: Art and Transition in Contemporary Europe, 1989-2026, this international symposium brings together artists, historians, scholars, cultural policymakers, activists and peacebuilders to examine peace as a living practice. Through perspectives...",
       "doi_url": "",
       "citation_count": 0,
       "open_access": true,
-      "category": "robo",
+      "category": "ai",
       "topics": [
-        "Artificial Intelligence in Healthcare and Education",
-        "Brain Tumor Detection and Classification",
-        "Radiology practices and education"
+        "Peacebuilding and International Security",
+        "Art, Politics, and Modernism",
+        "Contemporary art, education, critique"
       ]
     },
     {
-      "id": "https://openalex.org/W7236721854",
-      "title": "Spatial measurement based threshold determination for polygon simplification using the Douglas-Peucker algorithm",
+      "id": "https://openalex.org/W7240932113",
+      "title": "Humanoid Robot Navigation and Object Transportation: from Simulation to Hardware",
       "authors": [
-        "Rahmadi Wijaya",
-        "Imas Sukaesih Sitanggang",
-        "Irman Hermadi",
-        "Annisa Annisa"
+        "J. J. Rakun Kokalj",
+        "Z. Breznikar",
+        "M. Brezo\u010dnik"
       ],
       "date": "2026-12-01",
-      "journal": "Bulletin of Electrical Engineering and Informatics",
-      "abstract_snippet": "Forest and land fires occur almost annually in Indonesia, with hotspots serving as key indicators. Identifying high-risk areas requires visualizing hotspot distribution using polygons at the village level, covering 83,971 villages according to the Statistics Indonesia (BPS) in 2023. To enhance...",
-      "doi_url": "https://doi.org/10.11591/eei.v15i6.10300",
+      "journal": "International Journal of Simulation Modelling",
+      "abstract_snippet": "Commercial humanoid robots provide walking controllers, SLAM and goal-based navigation, but the challenges of integrating these modules into complete tasks are rarely documented. This paper presents an operator-supervised system for the MagicBot Gen1 humanoid that maps an indoor environment,...",
+      "doi_url": "https://doi.org/10.2507/ijsimm25-4-782",
       "citation_count": 0,
       "open_access": true,
       "category": "robo",
       "topics": [
-        "Geographic Information Systems Studies",
-        "3D Modeling in Geospatial Applications",
-        "Data Management and Algorithms"
+        "Robotics and Sensor-Based Localization",
+        "Robotic Locomotion and Control",
+        "Robotics and Automated Systems"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7236733185",
+      "title": "Hardware-software co-design for image convolution on the Kria KV260",
+      "authors": [
+        "Kamal Sehairi",
+        "Ibtissam Mama Boucherit",
+        "Antonio\u2010Javier Gallego",
+        "Fatima Chouireb"
+      ],
+      "date": "2026-12-01",
+      "journal": "Bulletin of Electrical Engineering and Informatics",
+      "abstract_snippet": "Image convolution is a computationally intensive operation in embedded computer vision systems. This study aims to develop and evaluate a streaming field-programmable gate array (FPGA)\u2013CPU hardware\u2013software co-design for accelerating two-dimensional image convolution on the AMD Xilinx Kria KV260...",
+      "doi_url": "https://doi.org/10.11591/eei.v15i6.12700",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Embedded Systems Design Techniques",
+        "Embedded Systems and FPGA Applications",
+        "Embedded Systems and FPGA Design"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7239952462",
+      "title": "Viability of FOSS FPGA Toolchains for Educational Environments",
+      "authors": [
+        "Dylan J Sandall"
+      ],
+      "date": "2026-12-01",
+      "journal": "DigitalCommons - CalPoly (California State Polytechnic University)",
+      "abstract_snippet": "Xilinx 7-series field-programmable gate arrays (FPGAs) are widely used in undergraduate digital design and computer architecture courses, but historically required vendor-provided tools to generate working bitstreams. Project X-Ray and related open-source projects have made it possible to build...",
+      "doi_url": "",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Embedded Systems Design Techniques",
+        "Embedded Systems and FPGA Applications",
+        "VLSI and FPGA Design Techniques"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240557104",
+      "title": "Hybrid edge-cloud framework with generative models for automated phytopathology",
+      "authors": [
+        "Aman Bhardwaj",
+        "Jeet Bhardwaj",
+        "Sumit Dhariwal"
+      ],
+      "date": "2026-12-01",
+      "journal": "IAES International Journal of Artificial Intelligence",
+      "abstract_snippet": "Diagnosing plant diseases accurately and on time is a major factor that keeps the agricultural sector productive and the world fed. Visual inspection by the traditional methods has low scalability and consistency as their main drawbacks. To address these, an edge-cloud diagnostic hybrid...",
+      "doi_url": "https://doi.org/10.11591/ijai.v15.i6.pp5176-5189",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Smart Agriculture and AI",
+        "IoT and Edge/Fog Computing",
+        "Advanced Neural Network Applications"
       ]
     },
     {
@@ -1946,67 +2312,25 @@
       ]
     },
     {
-      "id": "https://openalex.org/W4414249642",
-      "title": "Generalized Functioning Algorithm and Conceptual Description of the Main Models of a Synergetic System Based on a Collaborative Robot",
+      "id": "https://openalex.org/W7239378942",
+      "title": "Responsible adoption of AI in clinical reasoning education: balancing benefits and ethical risks",
       "authors": [
-        "Mikhail A. Gorkavyy",
-        "Y. S. Ivanov",
-        "\u041c.\u0410. \u041c\u0435\u043b\u044c\u043d\u0438\u0447\u0435\u043d\u043a\u043e",
-        "Denis B. Solovev"
+        "Hamza Abu Owida",
+        "Yazeed Alsarhan",
+        "Ayoub Alsarhan",
+        "Areen M. Arabiat"
       ],
       "date": "2026-12-01",
-      "journal": "",
-      "abstract_snippet": "The paper considers a typical collaborative technological process of electric arc welding of steel parts, supplemented by a sensor-effector system to achieve a synergistic effect in the joint work of a robot and person. In order to increase the efficiency of the process under consideration and form...",
-      "doi_url": "https://doi.org/10.64592/cpssg.2026.3",
+      "journal": "International Journal of Evaluation and Research in Education (IJERE)",
+      "abstract_snippet": "Clinical reasoning is central to safe medical practice, yet traditional approaches to teaching and evaluating this competency remain resource-intensive, variably standardized, and often limited in the immediacy of feedback they provide. This scoping review synthesizes literature on the use of...",
+      "doi_url": "https://doi.org/10.11591/ijere.v15i6.38766",
       "citation_count": 0,
       "open_access": true,
-      "category": "robo",
+      "category": "ai",
       "topics": [
-        "Robot Manipulation and Learning",
-        "Robotics and Automated Systems",
-        "Teleoperation and Haptic Systems"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7202179321",
-      "title": "Safety Climate Perception Gaps Across Job Roles in Multinational Construction Workforces: Evidence from Saudi Arabia",
-      "authors": [
-        "Wael M. Alruqi"
-      ],
-      "date": "2026-12-01",
-      "journal": "Islamic University Journal of Applied Sciences",
-      "abstract_snippet": "Safety performance in construction is strongly influenced by how workers understand and respond to safety practices, particularly in complex and multicultural work environments. Although safety climate has been widely studied, limited attention has been given to how these perceptions differ across...",
-      "doi_url": "https://doi.org/10.63070/jesc.2026.038",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Occupational Health and Safety Research",
-        "Occupational Health and Safety in Workplaces",
-        "Occupational Health and Safety Management"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7224152444",
-      "title": "Scalability analysis and performance evaluation of WebRTC systems using the Infrastructure as Code paradigm and containerized traffic generators",
-      "authors": [
-        "Patryk Organi\u015bciak",
-        "Mateusz Salach",
-        "Alicja Gerka",
-        "Krzysztof Demidowski",
-        "Pawe\u0142 Kura\u015b"
-      ],
-      "date": "2026-12-01",
-      "journal": "Advances in Science and Technology \u2013 Research Journal",
-      "abstract_snippet": "The dynamic development of remote education and distributed work has driven the demand for reliable real-time communication platforms. Ensuring the stability of such systems under massive load is a standard engineering challenge, necessitating robust methodologies for scalability assessment and...",
-      "doi_url": "https://doi.org/10.12913/22998624/230876",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Software System Performance and Reliability",
-        "Mobile and Web Applications",
-        "Cloud Computing and Resource Management"
+        "Artificial Intelligence in Healthcare and Education",
+        "Clinical Reasoning and Diagnostic Skills",
+        "Innovations in Medical Education"
       ]
     },
     {
@@ -2096,14 +2420,166 @@
       ]
     },
     {
+      "id": "https://openalex.org/W7236634350",
+      "title": "Hybrid features for RGB-D object tracking using deep learning",
+      "authors": [
+        "Sari Awwad",
+        "Yousef Elsheikh",
+        "Ahmad Al-Rababa\u2019a"
+      ],
+      "date": "2026-12-01",
+      "journal": "Bulletin of Electrical Engineering and Informatics",
+      "abstract_snippet": "Tracking objects in red, green, blue, and depth (RGB-D) video remains challenging because visual appearance can change under occlusion, illumination variation, and motion blur, while depth frames may contain missing or noisy values. This study proposes a hybrid RGB-D object-tracking framework that...",
+      "doi_url": "https://doi.org/10.11591/eei.v15i6.12903",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Video Surveillance and Tracking Methods",
+        "Advanced Neural Network Applications",
+        "Autonomous Vehicle Technology and Safety"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7239594117",
+      "title": "Lightweight Frontend\u2013Backend Adaptation for Frozen 3D Foundation Models Under Low-Light Robotic Imagery",
+      "authors": [
+        "Navya Mishra"
+      ],
+      "date": "2026-12-01",
+      "journal": "DigitalCommons - CalPoly (California State Polytechnic University)",
+      "abstract_snippet": "Small vision-based systems increasingly rely on camera input to estimate motion and reconstruct surrounding three-dimensional (3D) environments. While modern reconstruction pipelines perform well under normal illumination, practical deployments often occur in dim corridors, nighttime environments,...",
+      "doi_url": "",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Robotics and Sensor-Based Localization",
+        "Advanced Vision and Imaging",
+        "3D Surveying and Cultural Heritage"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240531282",
+      "title": "Influence of distorted speech features on smart wheelchair control",
+      "authors": [
+        "Fitri Utaminingrum",
+        "Eldad Vikorian",
+        "Anindya Zulva Larasati",
+        "Corina Karim"
+      ],
+      "date": "2026-12-01",
+      "journal": "IAES International Journal of Artificial Intelligence",
+      "abstract_snippet": "The growing number of individuals with severe physical disabilities highlights the need for more inclusive and intelligent mobility aids. While voice-controlled wheelchairs offer a hands-free solution for users with limited motor abilities, prior studies often failed to address the impact of...",
+      "doi_url": "https://doi.org/10.11591/ijai.v15.i6.pp5678-5691",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Speech Recognition and Synthesis",
+        "Speech and Audio Processing",
+        "Assistive Technology in Communication and Mobility"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240538585",
+      "title": "Deep learning approaches for lip movement and gesture recognition in dialog generation: a comprehensive review",
+      "authors": [
+        "Mohan Aradhya",
+        "Prashanth Keshavamurthy",
+        "Preethika Preethika"
+      ],
+      "date": "2026-12-01",
+      "journal": "IAES International Journal of Artificial Intelligence",
+      "abstract_snippet": "This literature review explores recent advancements in lip movement and gesture recognition systems aimed at enhancing human-computer interaction (HCI) and dialog generation. Unlike existing surveys that focus on isolated modalities, this review systematically analyzes multimodal frameworks,...",
+      "doi_url": "https://doi.org/10.11591/ijai.v15.i6.pp5031-5039",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Hand Gesture Recognition Systems",
+        "Speech and Audio Processing",
+        "Speech and dialogue systems"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240559138",
+      "title": "Evaluating value approximation and Q-routing for intelligent network on chip performance and efficiency",
+      "authors": [
+        "Smriti Srivastava",
+        "Minal Moharir",
+        "Prabu Jayant",
+        "Bandaru Jnyanadeep",
+        "Bipin Raj Channabasappa"
+      ],
+      "date": "2026-12-01",
+      "journal": "IAES International Journal of Artificial Intelligence",
+      "abstract_snippet": "This article investigates the performance of two reinforcement learning (RL)-based routing algorithms for packet routing: value approximation routing (VAR) and Q-routing. Performance is studied under uniform traffic patterns (transpose and bit-reverse) in terms of packet completion rate, latency,...",
+      "doi_url": "https://doi.org/10.11591/ijai.v15.i6.pp6015-6026",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Interconnection Networks and Systems",
+        "Network Packet Processing and Optimization",
+        "Software-Defined Networks and 5G"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240531846",
+      "title": "Long-range wide-area network for industrial monitoring: a strategic technology in industry 4.0",
+      "authors": [
+        "Hectror Alvarez",
+        "Mauricio Galvis",
+        "Jorge Luis Nisperuza Toledo",
+        "Oscar Fernando Penagos-Espinel",
+        "Yeison Alberto Garc\u00e9s-G\u00f3mez"
+      ],
+      "date": "2026-12-01",
+      "journal": "IAES International Journal of Artificial Intelligence",
+      "abstract_snippet": "This article presents a comprehensive review regarding the deployment of long-range wide-area network (LoRaWAN) for industrial monitoring within industry 4.0 (2015\u20132023). Unlike generic low power wide area network (LPWAN) comparisons, this study critically analyzes the technical synergies between...",
+      "doi_url": "https://doi.org/10.11591/ijai.v15.i6.pp5960-5967",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "space",
+      "topics": [
+        "IoT Networks and Protocols",
+        "Advanced Data and IoT Technologies",
+        "Energy Efficient Wireless Sensor Networks"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240565559",
+      "title": "Local-area differential global positioning system performance in equatorial Indonesia using elevation-based weighting model",
+      "authors": [
+        "Septian Ridho Syah Putra",
+        "Jelia Anita",
+        "Tri Budi Santoso",
+        "Meiditomo Sutyarjoko",
+        "Djaka Ariya Putra Ketti"
+      ],
+      "date": "2026-12-01",
+      "journal": "TELKOMNIKA (Telecommunication Computing Electronics and Control)",
+      "abstract_snippet": "This study evaluates the effectiveness of elevation-based weighted least squares (WLS) for local-area differential global positioning system (LADGPS) against conventional least squares (LS) and signal-to-noise ratio (SNR)-based WLS on a heterogeneous public Indonesian continuously operating...",
+      "doi_url": "https://doi.org/10.12928/telkomnika.v24i6.28074",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "space",
+      "topics": [
+        "GNSS positioning and interference",
+        "Statistical and numerical algorithms",
+        "Geodetic Measurements and Engineering Structures"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7221523564",
       "title": "Flow Development and Performance Characteristics of an Axisymmetric Dual-bell Nozzle under Varying Nozzle Pressure Ratio Conditions",
       "authors": [
         "L. Dai",
-        "A. Tcherak",
-        "O. Teixeira",
+        "Anis Tcherak",
+        "Odelma Teixeira",
         "Abdelkrim Haddad",
-        "J. P\u00e1scoa"
+        "Jose Carlos Pascoa"
       ],
       "date": "2026-12-01",
       "journal": "Journal of Applied Fluid Mechanics",
@@ -2119,13 +2595,32 @@
       ]
     },
     {
+      "id": "https://openalex.org/W7226058497",
+      "title": "Comparative Evaluation of ABS and Paraffin Wax as Fuels for Commercial Hybrid Rocket Thrusters",
+      "authors": [
+        "Logan Mecham"
+      ],
+      "date": "2026-12-01",
+      "journal": "Digital Commons - USU (Utah State University)",
+      "abstract_snippet": "Hybrid rockets store solid fuel and fluid oxidizer separately, mixing only upon entry to the combustion chamber. This arrangement is generally safer to handle than a mixed solid propellant and simpler than a fully liquid engine, presenting an alternative for tactical rocket motors currently...",
+      "doi_url": "",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "space",
+      "topics": [
+        "Rocket and propulsion systems research",
+        "Heat transfer and supercritical fluids",
+        "Energetic Materials and Combustion"
+      ]
+    },
+    {
       "id": "https://openalex.org/W7236973651",
       "title": "SPECTRAL LAGS AS A PROBE OF THE PROMPT EMISSION PHYSICS IN GAMMA-RAY BURSTS",
       "authors": [
         "CLAUDIA MARAVENTANO"
       ],
       "date": "2026-12-01",
-      "journal": "Nova Science Publishers (Nova Science Publishers, Inc.)",
+      "journal": "IRIS UniPA (University of Palermo)",
       "abstract_snippet": "I Gamma-Ray Burst (GRB) sono i fenomeni transienti piu\u0300 luminosi dell'Universo osservabile: brevi lampi di radiazione gamma, emessi a distanze cosmologiche (fino a z ~ 9.4) con energie isotrope equivalenti da ~10^48 a qualche 10^54 erg. La distribuzione bimodale delle loro durate motiva la...",
       "doi_url": "",
       "citation_count": 0,
@@ -2135,6 +2630,25 @@
         "Gamma-ray bursts and supernovae",
         "Astrophysics and Cosmic Phenomena",
         "Astrophysical Phenomena and Observations"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7112178875",
+      "title": "A digital twin system for retail inventory & sales management : From conceptual architecture to a functional AI-enhanced prototype",
+      "authors": [
+        "Isuru Indrajith Kaldera Hollupathirage"
+      ],
+      "date": "2026-12-01",
+      "journal": "LUTPub (LUT University)",
+      "abstract_snippet": "Effective inventory and sales management is crucial in the physical retail stores, directly impacting operational efficiency, customer satisfaction and cost. Integration of Digital Twin technology along with AI and RFID offers significant potential for optimise these functions. While a considerable...",
+      "doi_url": "https://doi.org/10.5281/zenodo.20236598",
+      "citation_count": 1,
+      "open_access": true,
+      "category": "space",
+      "topics": [
+        "Digital Transformation in Industry",
+        "Digital Innovation in Industries",
+        "Supply Chain and Inventory Management"
       ]
     },
     {
@@ -2157,26 +2671,6 @@
         "Urban Stormwater Management Solutions",
         "Urban Heat Island Mitigation",
         "Urban Agriculture and Sustainability"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7225453874",
-      "title": "Oriented Object Detection and Classification of Offshore Tin Mining Vessels Using YOLOv11 in Bangka Belitung, Indonesia",
-      "authors": [
-        "Imam Purwadi",
-        "Peter Damian Erskine"
-      ],
-      "date": "2026-12-01",
-      "journal": "Geosfera Jurnal Penelitian Geografi",
-      "abstract_snippet": "Offshore tin mining in Bangka Belitung, Indonesia, has created increasing challenges for coastal and marine spatial governance, particularly in distinguishing vessels associated with fishing and mining activities. Conventional monitoring approaches are often constrained by the spatial extent of...",
-      "doi_url": "https://doi.org/10.37905/geojpg.v5i2.40457",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Advanced Neural Network Applications",
-        "Remote-Sensing Image Classification",
-        "Water Quality Monitoring Technologies"
       ]
     },
     {
@@ -2216,7 +2710,7 @@
       "journal": "SIGGRAPH Asia Conference Papers",
       "abstract_snippet": "Controlling physics-based humanoids from natural-language instructions is a critical step toward general-purpose embodied agents. However, existing methods remain constrained by a tension between semantic expressiveness and physical feasibility, often failing to jointly achieve faithful instruction...",
       "doi_url": "https://doi.org/10.1145/3829340.3842344",
-      "citation_count": 5,
+      "citation_count": 6,
       "open_access": true,
       "category": "robo",
       "topics": [
@@ -2239,7 +2733,7 @@
       "journal": "SIGGRAPH Asia Conference Papers",
       "abstract_snippet": "Recent advances in automatic rigging now deliver animation-ready 3D assets at scale, yet generating the motion to drive them remains a bottleneck. Existing learned animators are topology-constrained: they rely on category-specific templates or require per-skeleton fine-tuning and reference motions...",
       "doi_url": "https://doi.org/10.1145/3829340.3842216",
-      "citation_count": 3,
+      "citation_count": 4,
       "open_access": true,
       "category": "robo",
       "topics": [
@@ -2276,7 +2770,7 @@
         "William Wang",
         "Nicholas A. Bianco",
         "Guy Tevet",
-        "Jennifer Hicks",
+        "Jennifer L. Hicks",
         "C. Karen Liu"
       ],
       "date": "2026-11-30",
@@ -2304,13 +2798,36 @@
       "journal": "SIGGRAPH Asia Conference Papers",
       "abstract_snippet": "Physics-based character control is a long-standing challenge in computer graphics and robotics, requiring policies that satisfy complex dynamics while producing realistic motion. Recent Deep RL approaches, particularly imitation learning methods such as DeepMimic, have had broad impact beyond...",
       "doi_url": "https://doi.org/10.1145/3829340.3842170",
-      "citation_count": 2,
+      "citation_count": 3,
       "open_access": true,
       "category": "robo",
       "topics": [
         "Human Motion and Animation",
         "Reinforcement Learning in Robotics",
         "Computer Graphics and Visualization Techniques"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W4415100192",
+      "title": "Motion Anything: Condition Guided Masking for Motion Generation",
+      "authors": [
+        "Zeyu Zhang",
+        "Yiran Wang",
+        "Wei Mao",
+        "Danning Li",
+        "Biao Wu"
+      ],
+      "date": "2026-11-30",
+      "journal": "SIGGRAPH Asia Art Gallery",
+      "abstract_snippet": "Conditional motion generation has been extensively studied in computer vision, yet two critical challenges remain. First, while masked autoregressive methods have recently outperformed diffusion-based approaches, existing masking models lack a mechanism to prioritize dynamic frames and body parts...",
+      "doi_url": "https://doi.org/10.1145/3829339.3847866",
+      "citation_count": 51,
+      "open_access": true,
+      "category": "ai",
+      "topics": [
+        "Human Motion and Animation",
+        "Generative Adversarial Networks and Image Synthesis",
+        "3D Shape Modeling and Analysis"
       ]
     },
     {
@@ -2347,7 +2864,7 @@
       "journal": "SIGGRAPH Asia Conference Papers",
       "abstract_snippet": "Articulated 3D assets are central to interactive 3D applications, including embodied AI, robotics, and VR/AR, where functional part decomposition and valid kinematic motion are essential. Yet producing high-fidelity articulated assets remains difficult to scale, as it requires reliable part...",
       "doi_url": "https://doi.org/10.1145/3829340.3842230",
-      "citation_count": 14,
+      "citation_count": 15,
       "open_access": true,
       "category": "ai",
       "topics": [
@@ -2416,7 +2933,7 @@
       "journal": "SIGGRAPH Asia Conference Papers",
       "abstract_snippet": "We present a new method for generating consistent large-scale 3D scenes using video models, alternating between camera-controlled generation of walkthrough videos and lifting the results to 3D. This paradigm promises to leverage the visual fidelity and creative capacity of video models, but is...",
       "doi_url": "https://doi.org/10.1145/3829340.3842309",
-      "citation_count": 62,
+      "citation_count": 76,
       "open_access": true,
       "category": "ai",
       "topics": [
@@ -2449,146 +2966,12 @@
       ]
     },
     {
-      "id": "https://openalex.org/W7162783428",
-      "title": "REST3D: Reconstructing Physically Stable 3D Scenes from a Single Image",
-      "authors": [
-        "Xiaoxuan Ma",
-        "Jiashun Wang",
-        "Nicolas Ugrinovic",
-        "Yehonathan Litman",
-        "Kris Kitani"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Reconstructing physically stable 3D scenes from a single RGB image enables casual images to be converted into simulation-ready digital assets for applications such as immersive interaction and content creation. However, existing single-image reconstruction methods fall short in capturing the...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842240",
-      "citation_count": 10,
-      "open_access": true,
-      "category": "ai",
-      "topics": [
-        "3D Shape Modeling and Analysis",
-        "Computer Graphics and Visualization Techniques",
-        "Advanced Vision and Imaging"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7163186250",
-      "title": "Geometry-Aware Implicit Memory for Video World Models",
-      "authors": [
-        "Zhengxuan Wei",
-        "Xu Guo",
-        "Xinghui Li",
-        "Xunzhi Xiang",
-        "Min Wei"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Video world models aim to simulate controllable visual environments, but long-horizon rollouts depend on what the model remembers after observations leave its native context window. Explicit memories retain frames or online 3D reconstructions, which can suffer from heuristic retrieval errors,...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842346",
-      "citation_count": 16,
-      "open_access": true,
-      "category": "ai",
-      "topics": [
-        "3D Shape Modeling and Analysis",
-        "Generative Adversarial Networks and Image Synthesis",
-        "Computer Graphics and Visualization Techniques"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7167443195",
-      "title": "The RAIL Principles for Neurosymbolic AI: Reasoning, Assurances, Interfacing and Learning",
-      "authors": [
-        "Artur d\u2019Avila Garcez"
-      ],
-      "date": "2026-11-30",
-      "journal": "City Research Online (City University London)",
-      "abstract_snippet": "Neurosymbolic AI systems that integrate machine learning and symbolic reasoning are rapidly gaining attention. They complement the data-intensive statistical approaches of neural networks and language models with symbolic reasoning formalism and algorithms to function in high-stakes domains or in...",
-      "doi_url": "",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "ai",
-      "topics": [
-        "Logic, Reasoning, and Knowledge",
-        "Artificial Intelligence Applications",
-        "AI-based Problem Solving and Planning"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7169866188",
-      "title": "HarmoHOI: Harmonizing Appearance and 3D Motion for Multi-view Hand-Object Interaction Synthesis",
-      "authors": [
-        "Lingwei Dang",
-        "Juntong Li",
-        "Zonghan Li",
-        "Hongwen Zhang",
-        "Liang An"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Hand-Object Interaction (HOI) synthesis is a cornerstone for animation production and embodied AI. Despite the strong priors of video foundation models, multi-view consistent HOI synthesis remains challenging due to complex hand motions and occlusions. We present HarmoHOI, a unified diffusion...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842156",
-      "citation_count": 4,
-      "open_access": true,
-      "category": "ai",
-      "topics": [
-        "Generative Adversarial Networks and Image Synthesis",
-        "3D Shape Modeling and Analysis",
-        "Human Motion and Animation"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7203697852",
-      "title": "MegaParts: Scaling Part-Aware 3D Object Generation to 300 Parts via Token-Efficient Autoregressive Modeling",
-      "authors": [
-        "Manwen Liao",
-        "Xinyu Lian",
-        "Jian Mao",
-        "KaiXu Chen",
-        "Li Luo"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Part-aware 3D object generation is essential for graphics applications such as controllable modeling, editing, and articulation, where objects are represented as coherent assemblies of semantic parts. However, existing part-aware generation methods, do not scale well to highly complex objects. As...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842378",
-      "citation_count": 2,
-      "open_access": true,
-      "category": "ai",
-      "topics": [
-        "3D Shape Modeling and Analysis",
-        "Generative Adversarial Networks and Image Synthesis",
-        "Computer Graphics and Visualization Techniques"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7204530983",
-      "title": "SpatialCrafter: Single-Image World Modeling with Generative 3D Proxies",
-      "authors": [
-        "Chuan Fang",
-        "Lingteng Qiu",
-        "Yixun Liang",
-        "Rui Chen",
-        "Kunming Luo"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Explorable image-to-scene generation is essential for applications in gaming, robotics, and virtual reality. Existing methods based on video diffusion model (VDM) commonly rely on incomplete conditioning signals such as sparse point clouds or 2D panoramas, leading to stochastic hallucinations,...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842158",
-      "citation_count": 3,
-      "open_access": true,
-      "category": "ai",
-      "topics": [
-        "3D Shape Modeling and Analysis",
-        "Generative Adversarial Networks and Image Synthesis",
-        "Computer Graphics and Visualization Techniques"
-      ]
-    },
-    {
       "id": "https://openalex.org/W7233659688",
       "title": "UK Competitiveness Index: 2026 Report - Local and regional competitiveness in a period of global uncertainty",
       "authors": [],
       "date": "2026-11-30",
       "journal": "ORCA Online Research @Cardiff (Cardiff University)",
-      "abstract_snippet": "8.4.Outcome Competitiveness of Combined Authorities and City Regions 8.5.Competitiveness of LEP and City Regions 9.Competitiveness and Foreign-Owned Investment 9.1.Foreign-Owned Enterprises and UKCI in 2026 9.2.Foreign-Owned Enterprises and UKCI Sub-Indices 2026 9.3.Competitiveness and Foreign...",
+      "abstract_snippet": "8.4. Outcome Competitiveness of Combined Authorities and City Regions 8.5. Competitiveness of LEP and City Regions 9. Competitiveness and Foreign-Owned Investment 9.1. Foreign-Owned Enterprises and UKCI in 2026 9.2. Foreign-Owned Enterprises and UKCI Sub-Indices 2026 9.3. Competitiveness and...",
       "doi_url": "",
       "citation_count": 0,
       "open_access": true,
@@ -2597,6 +2980,70 @@
         "Economic Development and Regional Competitiveness",
         "Global Trade and Competitiveness",
         "Regional Economic Trends and Sectoral Structure"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240215512",
+      "title": "The Republic of Korea\u2019s Niche Diplomacy with the Mekong Subregion: From Moon Jae-in to Yoon Suk-yeol (2017\u20132025)",
+      "authors": [
+        "Thi Anh Th\u01b0 Phan",
+        "Xuan Hiep Tran",
+        "Hoang Thai Nguyen"
+      ],
+      "date": "2026-11-30",
+      "journal": "Asian Journal of Peacebuilding",
+      "abstract_snippet": "This article examines South Korea's niche diplomacy under the Moon Jae-in and Yoon Suk-yeol administrations, analyzing how Seoul navigates geopolitical tensions in the Mekong subregion. Drawing on middle-power statecraft, it shows a shift from a geoeconomic, soft-power approach under the New...",
+      "doi_url": "https://doi.org/10.18588/202611.00a767",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "International Relations and Foreign Policy",
+        "International Relations in Latin America",
+        "Korean Peninsula Historical and Political Studies"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240260650",
+      "title": "From Appropriation to Alignment: North Korea, China, and South Korea\u2019s Divergent Paths in AI Governance",
+      "authors": [
+        "Jong Jin Lee",
+        "Jaehyun Im"
+      ],
+      "date": "2026-11-30",
+      "journal": "Asian Journal of Peacebuilding",
+      "abstract_snippet": "Artificial intelligence (AI) is a universal technology whose political meaning depends on the order that appropriates it. North Korea, China, and South Korea illustrate divergent governance paths: North Korea fuses information-control statutes with device authentication, dialect-detection...",
+      "doi_url": "https://doi.org/10.18588/202611.00a791",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "Ethics and Social Impacts of AI",
+        "Digitalization, Law, and Regulation",
+        "Cybersecurity and Cyber Warfare Studies"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240533595",
+      "title": "AI-Enabled Digital Twins for Sustainable Manufacturing: Integrating Predictive Maintenance, Energy Optimization, Quality Control and Circular Production",
+      "authors": [
+        "Chimdinma Phoebe Adaugo Odion",
+        "Chinemerem Jerry Chukwu",
+        "Samuel Mofiyinfoluwa",
+        "Micheal Abimbola Oladosu",
+        "Benjamin Ezike"
+      ],
+      "date": "2026-11-30",
+      "journal": "International Journal of Innovative Technology and Exploring Engineering",
+      "abstract_snippet": "Background: Manufacturing faces the challenge of reducing energy consumption and waste, improving equipment productivity and reliability, and maintaining competitiveness. Digital twins (DTs) have evolved from monitoring tools to decision platforms that are constantly updated with information from...",
+      "doi_url": "https://doi.org/10.35940/ijitee.l1312.15121126",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "Digital Transformation in Industry",
+        "Impact of AI and Big Data on Business and Society",
+        "Applied Advanced Technologies"
       ]
     },
     {
@@ -2611,7 +3058,7 @@
       "journal": "SIGGRAPH Asia Conference Papers",
       "abstract_snippet": "Generative video models, a leading approach to world modeling, face fundamental limitations. They often violate physical and logical rules, lack interactivity, and operate as opaque black boxes ill-suited for building structured, queryable worlds. To overcome these challenges, we propose a new...",
       "doi_url": "https://doi.org/10.1145/3829340.3842272",
-      "citation_count": 5,
+      "citation_count": 6,
       "open_access": true,
       "category": "robo",
       "topics": [
@@ -2622,7 +3069,7 @@
     },
     {
       "id": "https://openalex.org/W7138945011",
-      "title": "M 3 : Dense Matching Meets Multi-View Foundation Models for Monocular Gaussian Splatting SLAM",
+      "title": "M 3: Dense Matching Meets Multi-View Foundation Models for Monocular Gaussian Splatting SLAM",
       "authors": [
         "Kerui Ren",
         "Guanghao Li",
@@ -2657,164 +3104,13 @@
       "journal": "SIGGRAPH Asia Conference Papers",
       "abstract_snippet": "A unified simulator that can model diverse physical phenomena without solver-specific redesign is a long-standing goal across simulation science. We present a learning-based particle simulator built on a single transformer architecture to model cloth, elastic solids, Newtonian and non-Newtonian...",
       "doi_url": "https://doi.org/10.1145/3829340.3842257",
-      "citation_count": 4,
+      "citation_count": 5,
       "open_access": true,
       "category": "robo",
       "topics": [
         "Computer Graphics and Visualization Techniques",
         "Model Reduction and Neural Networks",
         "3D Shape Modeling and Analysis"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7204927312",
-      "title": "Proximity3D: Shape from Capacitive Proximity on Sensing Manifold",
-      "authors": [
-        "Hao Chen",
-        "Chenming Wu",
-        "Chun Ping Lam",
-        "Xiangjia Chen",
-        "Guoxin Fang"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Most shape reconstruction methods assume measurements defined over planar sensing domains, such as RGB images or depth maps. In this paper, we use a curved capacitive textile as a shape sensor, treating its surface as a non-planar sensing manifold. Each scan is represented as a capacitive proximity...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842340",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "3D Shape Modeling and Analysis",
-        "Sensor Technology and Measurement Systems",
-        "Electrical and Bioimpedance Tomography"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7212031647",
-      "title": "CosmoH2G: A Hand-to-Gripper Transfer Dataset and Baseline Method for Object Manipulation with Complex Spatial Movements",
-      "authors": [
-        "Hongxiang Zhao",
-        "Mutian Xu",
-        "Zeyu Jin",
-        "Yiming Hao",
-        "Shuguang Cui"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Transferring human hand demonstrations to robotic grippers has recently emerged as a cost-effective solution for robot learning. However, existing methods are largely confined to simple, planar tasks and fail to handle complex spatial movements (e.g., intricate trajectories involving rotations or...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842182",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Robot Manipulation and Learning",
-        "Reinforcement Learning in Robotics",
-        "Soft Robotics and Applications"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7213264175",
-      "title": "CGGT: Curve-Grounded Geometry Transformer for 3D Parametric Curve Reconstruction",
-      "authors": [
-        "Zhirui Gao",
-        "Renjiao Yi",
-        "Yunfan Ye",
-        "Ruizhen Hu",
-        "Chenyang Zhu"
-      ],
-      "date": "2026-11-30",
-      "journal": "SIGGRAPH Asia Conference Papers",
-      "abstract_snippet": "Recovering editable 3D parametric curves from 2D images is a fundamental challenge in computer graphics, bridging pixel-based perception and vector-based CAD modeling. Existing NeRF- and 3DGS-based methods often rely on dense calibrated views, precomputed 2D edge maps, and costly per-scene...",
-      "doi_url": "https://doi.org/10.1145/3829340.3842167",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "3D Shape Modeling and Analysis",
-        "Advanced Vision and Imaging",
-        "Computer Graphics and Visualization Techniques"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7222547428",
-      "title": "CFRD-Net: Calibrated Residual Latent Diffusion Network for Pomegranate Fruit Quality and Disease Classification",
-      "authors": [
-        "Harish Bommenahalli Mallikarjunaiah",
-        "Balaji Prabhu Baluvaneralu Veeranna"
-      ],
-      "date": "2026-11-30",
-      "journal": "International journal of intelligent engineering and systems",
-      "abstract_snippet": "Fruits are essential components of the global diet which plays a major role in agricultural growth and the economy.However, high-value fruits like pomegranates frequently lose the market-value due to quality deterioration, ripeness variations, surface defects, and diseases.Therefore, this research...",
-      "doi_url": "https://doi.org/10.22266/ijies2026.1130.20",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Smart Agriculture and AI",
-        "Advanced Neural Network Applications",
-        "Industrial Vision Systems and Defect Detection"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7222697360",
-      "title": "Context-aware Multi-stream Adaptive CNN for Emotion Recognition",
-      "authors": [
-        "Abha Jain",
-        "Rajiv Singh",
-        "Swati Nigam"
-      ],
-      "date": "2026-11-30",
-      "journal": "International journal of intelligent engineering and systems",
-      "abstract_snippet": "Emotion recognition is a difficult task in the real world because of the interrelationship that exists between facial expression, scene setting, and social interaction.Conventional methods usually use single modality or simple fusion methods and do not provide rich multimodal relationships, and...",
-      "doi_url": "https://doi.org/10.22266/ijies2026.1130.29",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Emotion and Mood Recognition",
-        "Face recognition and analysis",
-        "Face and Expression Recognition"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7222722296",
-      "title": "FACE-UIE: A Frequency-aware CNN-Transformer Framework for Underwater Image Enhancement as Pre-processing for Acoustic OFDM Transmission",
-      "authors": [
-        "Abbas Khalifa Nawar",
-        "Yasin Yousif Al\u2010Aboosi",
-        "Abbas Miry"
-      ],
-      "date": "2026-11-30",
-      "journal": "International journal of intelligent engineering and systems",
-      "abstract_snippet": "Underwater Image Enhancement (UIE) is crucial for achieving better visual quality and reliability of underwater acoustic image transmission in Autonomous Underwater Vehicles (AUV).Nevertheless, many deep learning-based UIE solutions focus only on spatial restoration, overlooking its complementary...",
-      "doi_url": "https://doi.org/10.22266/ijies2026.1130.21",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Image Enhancement Techniques",
-        "Underwater Vehicles and Communication Systems",
-        "Image and Video Quality Assessment"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7222734142",
-      "title": "Robust Navigation Corridor Extraction from Water Segmentation for Inland Autonomous Surface Vehicles",
-      "authors": [
-        "Bareq W. Fathi",
-        "Ahmed N. Rasheed"
-      ],
-      "date": "2026-11-30",
-      "journal": "International journal of intelligent engineering and systems",
-      "abstract_snippet": "Vision-based perception is essential for autonomous surface vehicles operating in inland rivers, canals, and semi-structured waterways.This study presents an open-loop, navigation-oriented evaluation framework that transforms water-segmentation masks into left and right boundaries, a centerline,...",
-      "doi_url": "https://doi.org/10.22266/ijies2026.1130.67",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Advanced Neural Network Applications",
-        "Maritime Navigation and Safety",
-        "Autonomous Vehicle Technology and Safety"
       ]
     },
     {
@@ -2840,486 +3136,350 @@
       ]
     },
     {
-      "id": "https://openalex.org/W7235699624",
-      "title": "Les Retours de Godzilla",
+      "id": "https://openalex.org/W7240941433",
+      "title": "Integrated Weight Storage and XNOR Computing Using a 1T Flash Thyristor for Binary Neural Networks",
       "authors": [
-        "David Javet"
+        "Jinsu Kim",
+        "Jisung Im",
+        "Dongseok Kwon",
+        "Jong\u2010Ho Bae",
+        "Sung Yun Woo"
       ],
-      "date": "2026-11-26",
-      "journal": "Georg \u00e9diteur eBooks",
-      "abstract_snippet": "Un ouvrage autour de la franchise \u00ab Godzilla \u00bb, objet d\u2019\u00e9tude particuli\u00e8rement productif pour explorer l\u2019\u00e9volution esth\u00e9tique et historique des repr\u00e9sentations populaires du d\u00e9sastre. Parution le 26.11.26",
-      "doi_url": "https://doi.org/10.32551/georg.14089",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Gothic Literature and Media Analysis",
-        "Cinema History and Criticism",
-        "Utopian, Dystopian, and Speculative Fiction"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7134818521",
-      "title": "InterReal: a unified physics-based imitation framework for learning human-object interaction skills",
-      "authors": [
-        "Dayang Liang",
-        "Yuhang Lin",
-        "Xinzhe Liu",
-        "Jiyuan Shi",
-        "Yunlong Liu"
-      ],
-      "date": "2026-11-22",
-      "journal": "Vicinagearth.",
-      "abstract_snippet": "Interaction is one of the core abilities of humanoid robots. However, most existing frameworks focus on non-interactive whole-body control, which limits their practical applicability. In this work, we develop InterReal, a unified physics-based imitation learning framework for Real-world...",
-      "doi_url": "https://doi.org/10.1007/s44336-026-00046-z",
-      "citation_count": 5,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Reinforcement Learning in Robotics",
-        "Robot Manipulation and Learning",
-        "Robotic Locomotion and Control"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237359294",
-      "title": "Chronically stable, frequency-selective auditory brainstem stimulation via ultra-flexible penetrating electrode arrays",
-      "authors": [
-        "Jinxi Pan",
-        "Bodi Liu",
-        "Zeyu Wang",
-        "Guangyuan Chen",
-        "Chengyao Wang"
-      ],
-      "date": "2026-11-22",
-      "journal": "Nature Communications",
-      "abstract_snippet": "The auditory brainstem implant (ABI) targeting the cochlear nucleus (CN) can restore hearing in patients ineligible for cochlear implants. However, conventional ABI using surface electrode array yields highly variable outcomes, from poor to moderate, due to limited spatial resolution and restricted...",
-      "doi_url": "https://doi.org/10.1038/s41467-026-79747-4",
+      "date": "2026-11-29",
+      "journal": "Advanced Intelligent Systems",
+      "abstract_snippet": "Hardware implementation of binary neural networks (BNNs) remains limited by multidevice\u2010per\u2010synapse designs and variability\u2010induced degradation, which constrain scalability and energy efficiency in in\u2010memory computing (IMC) systems. We propose a charge\u2010trap flash (CTF)\u2010based flash thyristor (FT)...",
+      "doi_url": "https://doi.org/10.1002/aisy.70659",
       "citation_count": 0,
       "open_access": true,
       "category": "semi",
       "topics": [
-        "Neuroscience and Neural Engineering",
-        "Hearing Loss and Rehabilitation",
-        "Hearing, Cochlea, Tinnitus, Genetics"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7238189560",
-      "title": "DIGITAL SOVEREIGNTY AND STRATEGIC SUPPLY CHAINS THE LEGAL AND ECONOMIC FRAMEWORK FOR CRITICAL MINERALS, SEMICONDUCTORS, AND SUPPLY CHAIN RESILIENCE IN THE AGE OF TECHNOLOGICAL WARFARE",
-      "authors": [
-        "mohamed kamal arafa el-rakhawi"
-      ],
-      "date": "2026-11-22",
-      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
-      "abstract_snippet": "This groundbreaking monograph establishes the foundational framework for digital supply chain jurisprudence, addressing the unprecedented legal and economic challenges posed by the weaponization of global trade. As advanced semiconductors and critical minerals become the lifeblood of national...",
-      "doi_url": "https://doi.org/10.5281/zenodo.24448815",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "supply",
-      "topics": [
-        "COVID-19, Geopolitics, Technology, Migration",
-        "Digitalization, Law, and Regulation",
-        "Security, Politics, and Digital Transformation"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7154993027",
-      "title": "Portable medical imaging in modern healthcare: Fundamentals, AI-based taxonomy, image quality, and open challenges",
-      "authors": [
-        "Hamza Kheddar",
-        "Yassine Habchi",
-        "Muhammad Ali Qureshi",
-        "Azeddine Beghdadi"
-      ],
-      "date": "2026-11-22",
-      "journal": "Biomedical Signal Processing and Control",
-      "abstract_snippet": "",
-      "doi_url": "https://doi.org/10.1016/j.bspc.2026.111876",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Artificial Intelligence in Healthcare and Education",
-        "Medical Imaging Techniques and Applications",
-        "Image and Video Quality Assessment"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237779855",
-      "title": "Design and experimental evaluation of a 2.4-GHz rectenna for RF energy harvesting in CubeSat applications",
-      "authors": [
-        "Isaac Medina",
-        "Jhonatan Fernando Eulopa Hernandez",
-        "Diego Alfredo Padilla-P\u00e9rez",
-        "Jaime Mel\u00e9ndez-Mart\u00ednez",
-        "Jes\u00fas Ir\u00e1n Grageda-Arellano"
-      ],
-      "date": "2026-11-22",
-      "journal": "Scientific Reports",
-      "abstract_snippet": "This paper presents the design, fabrication and experimental characterization of a 2.4 GHz rectenna for auxiliary RF energy harvesting on CubeSat platforms. The system integrates a rectangular microstrip patch antenna, a third-order Chebyshev low-pass filter and a three-stage Dickson voltage...",
-      "doi_url": "https://doi.org/10.1038/s41598-026-80809-2",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Energy Harvesting in Wireless Networks",
-        "Innovative Energy Harvesting Technologies",
-        "Antenna Design and Analysis"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237366903",
-      "title": "NOBODY BOMBS VELDHOVEN",
-      "authors": [
-        "Dino Garner"
-      ],
-      "date": "2026-11-21",
-      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
-      "abstract_snippet": "TSMC earns about thirteen dollars on its best chips for each dollar Zeiss SMT earns. Europe guards the EUV plants and machines, but not the people who know them. The world's most valuable chips stand on one German mirror: TSMC earns about thirteen dollars on its 3nm and 5nm nodes for every dollar...",
-      "doi_url": "https://doi.org/10.5281/zenodo.24418467",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "COVID-19, Geopolitics, Technology, Migration",
-        "Advancements in Photolithography Techniques",
-        "Defense, Military, and Policy Studies"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237338820",
-      "title": "Targeting protein degradation strategies in drug discovery: integrating PROTACs, ubiquitination biology, and AI-driven design",
-      "authors": [
-        "Sanjeevi Pandiyan",
-        "Chandra Sekhar Bhol",
-        "Li Wang",
-        "Gautam Sethi"
-      ],
-      "date": "2026-11-21",
-      "journal": "Molecular Biomedicine",
-      "abstract_snippet": "Targeted protein degradation (TPD) has emerged as a transformative therapeutic strategy for eliminating disease-associated proteins, including targets that remain challenging to modulate using conventional occupancy-driven inhibitors. Among TPD approaches, proteolysis-targeting chimeras (PROTACs)...",
-      "doi_url": "https://doi.org/10.1186/s43556-026-00649-4",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Protein Degradation and Inhibitors",
-        "Ubiquitin and proteasome pathways",
-        "Chemical Synthesis and Analysis"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237331282",
-      "title": "Localized strain-engineered 1D electron guides in 2D MoS2 devices with synaptic memory and high-mobility transistor functionalities",
-      "authors": [
-        "Junsung Byeon",
-        "Onesik Harm",
-        "Jinhyeok Pyo",
-        "Sohyeon Park",
-        "Byeongchan Kim"
-      ],
-      "date": "2026-11-21",
-      "journal": "Nature Communications",
-      "abstract_snippet": "Local strain engineering has been studied as an effective strategy to modify the electronic band structure of two-dimensional (2D) semiconductors. However, using precisely controlled localized strain as a scalable tool for directing and controlling charge dynamics in 2D electronics remains largely...",
-      "doi_url": "https://doi.org/10.1038/s41467-026-79577-4",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "2D Materials and Applications",
         "Advanced Memory and Neural Computing",
-        "Graphene research and applications"
+        "Ferroelectric and Negative Capacitance Devices",
+        "Low-power high-performance VLSI design"
       ]
     },
     {
-      "id": "https://openalex.org/W7237341664",
-      "title": "The Sustainability Gap in AI",
+      "id": "https://openalex.org/W7167236952",
+      "title": "Electronic Bursting Neuron: Design, Equations and Hardware Implementation",
       "authors": [
-        "Miles Carson"
+        "Lev V. Takaishvili",
+        "\u0412. \u0418. \u041f\u043e\u043d\u043e\u043c\u0430\u0440\u0435\u043d\u043a\u043e",
+        "Maksim V. Kornilov",
+        "Ilya V. Sysoev"
       ],
-      "date": "2026-11-21",
-      "journal": "",
-      "abstract_snippet": "The rapid expansion of artificial intelligence (AI) infrastructure has created many environmental problems for companies. These challenges have made corporate sustainability claims increasingly questionable, such as goals of net zero or water positive by 2030. This paper examines these claims from...",
-      "doi_url": "https://doi.org/10.58445/4eey1x45",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "supply",
-      "topics": [
-        "Green IT and Sustainability",
-        "Corporate Social Responsibility Reporting",
-        "Environmental Sustainability in Business"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237342465",
-      "title": "Viksit Bharat @ 2047: Navigating Global Economic Headwinds, Technological Disruptions, and the Strategic Imperative for Atmanirbharta",
-      "authors": [
-        "Anil Kumar Dewangan",
-        "Devesh Kumar Gajpal"
-      ],
-      "date": "2026-11-21",
-      "journal": "International Journal of Law Management & Humanities",
-      "abstract_snippet": "India\u2019s aspiration to become a developed country by 2047 is unfolding in a world marked by geopolitical rivalry, economic fragmentation, climate stress, technological disruption, and changing patterns of production and employment. This paper examines how these global developments may shape India\u2019s...",
-      "doi_url": "https://doi.org/10.63108/ijlmh.13259",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "supply",
-      "topics": [
-        "Indian Economic and Social Development",
-        "Economic Development and Digital Transformation",
-        "Global Economic and Social Development"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7171770390",
-      "title": "Crystal forming ability of amorphous refractory metals under nanoindentation: a molecular dynamics study",
-      "authors": [
-        "Prashant Dwivedi -",
-        "Alberto Fraile",
-        "Tom\u00e1\u0161 Polcar"
-      ],
-      "date": "2026-11-21",
-      "journal": "Journal of Non-Crystalline Solids",
-      "abstract_snippet": "",
-      "doi_url": "https://doi.org/10.1016/j.jnoncrysol.2026.124434",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Metallic Glasses and Amorphous Alloys",
-        "Material Dynamics and Properties",
-        "Metal and Thin Film Mechanics"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237366714",
-      "title": "Performance Evaluation of Space and Underwater Robots using the WSM Method",
-      "authors": [
-        "Chandraseka Raja"
-      ],
-      "date": "2026-11-21",
-      "journal": "Computer Science Engineering and Technology",
-      "abstract_snippet": "Space and underwater robots explore environments that are difficult or dangerous for humans to access. Space systems, including planetary rovers and robotic manipulators, support surface investigations, space-station activities, and satellite maintenance. Underwater platforms, such as autonomous...",
-      "doi_url": "https://doi.org/10.46632/cset/4/4/3",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Underwater Vehicles and Communication Systems",
-        "Robotics and Automated Systems",
-        "Offshore Engineering and Technologies"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W4416260999",
-      "title": "An introduction to zero-order optimization techniques for robotics",
-      "authors": [
-        "Armand Jordana",
-        "Jianghan Zhang",
-        "Joseph Amigo",
-        "Ludovic Righetti"
-      ],
-      "date": "2026-11-20",
-      "journal": "The International Journal of Robotics Research",
-      "abstract_snippet": "Zero-order optimization techniques are becoming increasingly popular in robotics due to their ability to handle non-differentiable functions and escape local minima. These advantages make them particularly useful for trajectory optimization and policy optimization. In this work, we propose a...",
-      "doi_url": "https://doi.org/10.1177/02783649261495978",
-      "citation_count": 15,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Reinforcement Learning in Robotics",
-        "Metaheuristic Optimization Algorithms Research",
-        "Adaptive Dynamic Programming Control"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237144071",
-      "title": "User-initiated and system-prompted human feedback in human-robot collaboration: effects on trust in robots",
-      "authors": [
-        "Viktor Werbilo",
-        "Andreas Poppele",
-        "Andrea Vogt",
-        "Alexandra Coroiu",
-        "Carl Wedepohl"
-      ],
-      "date": "2026-11-20",
-      "journal": "Frontiers in Robotics and AI",
-      "abstract_snippet": "Feedback is an important interaction channel in human\u2013robot collaboration (HRC), yet feedback solicitation may affect users independently of whether their feedback changes robot behavior. This between-subjects study investigated how user-initiated and system-prompted feedback influence short-term...",
-      "doi_url": "https://doi.org/10.3389/frobt.2026.1999477",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Social Robot Interaction and HRI",
-        "Robot Manipulation and Learning",
-        "Human-Automation Interaction and Safety"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237165776",
-      "title": "Body percussion: a critical narrative review of an emerging discipline, 2013\u20132026",
-      "authors": [
-        "Miguelina Cabral Dom\u00ednguez",
-        "Vicente Alejandro March Luj\u00e1n"
-      ],
-      "date": "2026-11-20",
-      "journal": "Frontiers in Education",
-      "abstract_snippet": "Body percussion is the production of rhythmic sound with one's own body: claps, finger snaps, pats on the chest and thighs, stamps and, in many traditions, voice. It is one of the oldest musical practices documented in the ethnographic record and one of the most recent objects of academic study....",
-      "doi_url": "https://doi.org/10.3389/feduc.2026.1957523",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Music Therapy and Health",
-        "Neuroscience and Music Perception",
-        "Diverse Music Education Insights"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237040485",
-      "title": "Green Data Centers and Sustainable Computing: Advancing Energy-Efficient Infrastructure for Carbon Reduction and Environmental Sustainability in India",
-      "authors": [
-        "Aadya Goel"
-      ],
-      "date": "2026-11-20",
-      "journal": "International journal of research and scientific innovation",
-      "abstract_snippet": "The exponential growth of artificial intelligence (AI) and advanced computational workloads has catalyzed an unprecedented surge in electricity demand for data centers, fundamentally challenging India's climate targets, municipal resource security, and macro-grid stability. As hyperscale facilities...",
-      "doi_url": "https://doi.org/10.51244/ijrsi.2026.1311000025",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Green IT and Sustainability",
-        "Energy Efficiency in Computing",
-        "Cloud Computing and Resource Management"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7214973559",
-      "title": "Photonic-computing error correction through optical encoder and decoder calibrations",
-      "authors": [
-        "Adam Carstensen",
-        "Babak Vosoughi Lahijani"
-      ],
-      "date": "2026-11-20",
-      "journal": "Physical Review Applied",
-      "abstract_snippet": "Photonic processors have emerged as an attractive platform for fast and energy-efficient matrix-vector multiplication. However, they are susceptible to error due to their analog nature. Here, we present an error-correction technique that implements a correction offset to the optical encoders and...",
-      "doi_url": "https://doi.org/10.1103/71gp-fpwf",
+      "date": "2026-11-29",
+      "journal": "Chaos Theory and Applications",
+      "abstract_snippet": "Electronic neurons are a keystone for construction of the spiking neural networks which have numerous applications in the fields of neuroprosthetics, artificial memory, intensive calculations etc. A number of concepts of electronic neurons have already been proposed with some of them implemented in...",
+      "doi_url": "https://doi.org/10.51537/chaos.1948142",
       "citation_count": 1,
       "open_access": true,
       "category": "semi",
       "topics": [
-        "Neural Networks and Reservoir Computing",
-        "Photonic and Optical Devices",
-        "Quantum Computing Algorithms and Architecture"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237034525",
-      "title": "A Review of Attacks on Hardware Implementations of Cryptographic Algorithms",
-      "authors": [
-        "M. A. Shanooja",
-        "Anil Kumar M N"
-      ],
-      "date": "2026-11-20",
-      "journal": "ACM Computing Surveys",
-      "abstract_snippet": "With the increase in online data exchange, transactions, and payments, cryptographic techniques for securing communication over networks have become an area of concern. The vast majority of cryptographic algorithm designs are intended to be mathematically secure and resistant to known cryptanalytic...",
-      "doi_url": "https://doi.org/10.1145/3871035",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Cryptographic Implementations and Security",
-        "Cryptography and Residue Arithmetic",
-        "Coding theory and cryptography"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237266656",
-      "title": "Serverless Computing: A Survey of Programming Model, Orchestration, and Opportunities",
-      "authors": [
-        "Chen Chen",
-        "Roman Kolcun",
-        "Claudio Cicconetti",
-        "Emanuele Carlini",
-        "Richard Mortier"
-      ],
-      "date": "2026-11-20",
-      "journal": "ACM Computing Surveys",
-      "abstract_snippet": "Serverless computing is growing in popularity as a deployment paradigm for micro-services. It brings benefits including simplified management, fine-grained resource accounting and billing, and lightweight virtualisation. In particular, it enables users to focus on function development while service...",
-      "doi_url": "https://doi.org/10.1145/3864440",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Cloud Computing and Resource Management",
-        "Distributed and Parallel Computing Systems",
-        "Energy Efficiency in Computing"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W4416257679",
-      "title": "An all-magnonic neuron with tunable fading memory",
-      "authors": [
-        "David Breitbach",
-        "Moritz Bechberger",
-        "Hanadi Mortada",
-        "Bj\u00f6rn Heinz",
-        "Roman V. Verba"
-      ],
-      "date": "2026-11-20",
-      "journal": "Science Advances",
-      "abstract_snippet": "Magnonics offers nanometer-scale wave propagation and strong nonlinearities, making it attractive for neuromorphic applications such as artificial neurons. Yet, magnonic elements with interconnections solely within the magnonic system remain challenging, preventing the realization of interconnected...",
-      "doi_url": "https://doi.org/10.1126/sciadv.aeg1429",
-      "citation_count": 13,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Magnetic properties of thin films",
+        "Neural dynamics and brain function",
         "Advanced Memory and Neural Computing",
+        "Chaos control and synchronization"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240559145",
+      "title": "Leveraging Recurrent Neural Networks for Sustainable Energy Utilization in Neuromorphic Systems",
+      "authors": [
+        "Raziya Begum",
+        "Syed Ziaur Rahman",
+        "Valli Madhavi Koti",
+        "Suresh Kumar Kanaparthi",
+        "Khaja Mannanuddin"
+      ],
+      "date": "2026-11-29",
+      "journal": "Lecture notes in networks and systems",
+      "abstract_snippet": "",
+      "doi_url": "https://doi.org/10.1007/978-3-032-45505-5_21",
+      "citation_count": 0,
+      "open_access": false,
+      "category": "semi",
+      "topics": [
+        "Advanced Memory and Neural Computing",
+        "Neural Networks and Applications",
         "Neural Networks and Reservoir Computing"
       ]
     },
     {
-      "id": "https://openalex.org/W7224852575",
-      "title": "Dual-gate IGZO transistor-based time-varying reservoir computing for highly efficient human action processing",
+      "id": "https://openalex.org/W7240935029",
+      "title": "Two-stage hierarchical topic discovery for scientometric analysis: addressing outlier rates in neural topic models",
       "authors": [
-        "Baocheng Peng",
-        "Mengtao Han",
-        "Yu Chen",
-        "Qianye Xing",
-        "Zhouyi Hui"
+        "Giacomo Ibba",
+        "Marco Ortu",
+        "Giuseppe Destefanis"
       ],
-      "date": "2026-11-20",
-      "journal": "International Journal of Extreme Manufacturing",
-      "abstract_snippet": "Physical reservoir computing (PRC), which leverages the intrinsic dynamics of materials, offers significant advantages for time series processing because of its low training complexity. However, most reported PRC systems suffer from fixed characteristic timescales, which limits their applicability...",
-      "doi_url": "https://doi.org/10.1088/2631-7990/aebc1c",
+      "date": "2026-11-29",
+      "journal": "Scientometrics",
+      "abstract_snippet": "",
+      "doi_url": "https://doi.org/10.1007/s11192-026-05915-4",
       "citation_count": 0,
       "open_access": true,
       "category": "semi",
       "topics": [
-        "Neural Networks and Reservoir Computing",
-        "Advanced Memory and Neural Computing",
-        "Analog and Mixed-Signal Circuit Design"
+        "Topic Modeling",
+        "scientometrics and bibliometrics research",
+        "Computational and Text Analysis Methods"
       ]
     },
     {
-      "id": "https://openalex.org/W7236991172",
-      "title": "Wafer-scale transferable hexagonal boron nitride membranes via interfacial engineering for multilevel storage",
+      "id": "https://openalex.org/W7240925834",
+      "title": "The Instruments of Choice: Five Essays on Why Our Tools for Choosing Together No Longer Fit",
       "authors": [
-        "Yiwei Duo",
-        "Da Huo",
-        "Jingnan Dong",
-        "Shenyuan Yang",
-        "Qichao Yang"
+        "Forrest Landry"
       ],
-      "date": "2026-11-20",
-      "journal": "Nature Communications",
-      "abstract_snippet": "Two-dimensional materials hold immense potential for memristive devices, offering a pathway to overcome the von Neumann bottleneck. Specifically, hexagonal boron nitride (h-BN) is highly promising for low-voltage, multilevel memristors due to its robust physicochemical properties. However,...",
-      "doi_url": "https://doi.org/10.1038/s41467-026-79354-3",
+      "date": "2026-11-29",
+      "journal": "",
+      "abstract_snippet": "SHA-256 of the PDF of this edition: ada211acbadb09dc489cbe736d2f932c9c1e6730dc90517710f032dee2fe00d4",
+      "doi_url": "https://doi.org/10.67291/kpdr3296",
+      "citation_count": 1,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "Political Theory and Democracy",
+        "Game Theory and Voting Systems",
+        "Decision-Making and Behavioral Economics"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240942230",
+      "title": "The Energy Budget of Persistence: What It Costs to Keep Things Going, and What the Accounts Leave Out",
+      "authors": [
+        "Forrest Landry"
+      ],
+      "date": "2026-11-29",
+      "journal": "",
+      "abstract_snippet": "SHA-256 of the PDF of this edition: ef5040a1d2b168c5b89660765333b53231ba63fcef24325d926490d5ed32570f",
+      "doi_url": "https://doi.org/10.67291/kimm8891",
+      "citation_count": 2,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "Sustainability Indicators and Natural Capital",
+        "Sustainability and Ecological Systems Analysis",
+        "Global Energy and Sustainability Research"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240560367",
+      "title": "\u041d\u0410\u0421\u041a\u0420\u0406\u0417\u041d\u0415 \u041f\u0420\u041e\u0404\u041a\u0422\u0423\u0412\u0410\u041d\u041d\u042f \u0410\u0412\u0422\u041e\u041d\u041e\u041c\u041d\u041e\u0413\u041e \u0420\u041e\u0411\u041e\u0422\u0410: \u0412\u0406\u0414 CAD-\u041c\u041e\u0414\u0415\u041b\u0406 \u0422\u0410 CAE-\u0410\u041d\u0410\u041b\u0406\u0417\u0423 \u0414\u041e \u0412\u0418\u0413\u041e\u0422\u041e\u0412\u041b\u0415\u041d\u041d\u042f \u0406 \u0424\u0423\u041d\u041a\u0426\u0406\u041e\u041d\u0410\u041b\u042c\u041d\u041e\u0413\u041e \u0422\u0415\u0421\u0422\u0423\u0412\u0410\u041d\u041d\u042f \u041f\u0420\u041e\u0422\u041e\u0422\u0418\u041f\u0423",
+      "authors": [
+        "\u0413\u0430\u0432\u0440\u0438\u043b\u0435\u0447\u043a\u043e \u042e\u0440\u0456\u0439",
+        "\u041b\u0438\u0442\u0432\u0438\u043d \u041e\u043b\u0435\u043a\u0441\u0430\u043d\u0434\u0440"
+      ],
+      "date": "2026-11-28",
+      "journal": "\u041d\u0430\u0443\u043a\u0430 \u0456 \u0442\u0435\u0445\u043d\u0456\u043a\u0430 \u0441\u044c\u043e\u0433\u043e\u0434\u043d\u0456",
+      "abstract_snippet": "\u041d\u0410\u0421\u041a\u0420\u0406\u0417\u041d\u0415 \u041f\u0420\u041e\u0404\u041a\u0422\u0423\u0412\u0410\u041d\u041d\u042f \u0410\u0412\u0422\u041e\u041d\u041e\u041c\u041d\u041e\u0413\u041e \u0420\u041e\u0411\u041e\u0422\u0410: \u0412\u0406\u0414 CAD-\u041c\u041e\u0414\u0415\u041b\u0406 \u0422\u0410 CAE-\u0410\u041d\u0410\u041b\u0406\u0417\u0423 \u0414\u041e \u0412\u0418\u0413\u041e\u0422\u041e\u0412\u041b\u0415\u041d\u041d\u042f \u0406 \u0424\u0423\u041d\u041a\u0426\u0406\u041e\u041d\u0410\u041b\u042c\u041d\u041e\u0413\u041e \u0422\u0415\u0421\u0422\u0423\u0412\u0410\u041d\u041d\u042f \u041f\u0420\u041e\u0422\u041e\u0422\u0418\u041f\u0423 \u0410\u043d\u043e\u0442\u0430\u0446\u0456\u044f. \u0420\u043e\u0437\u0433\u043b\u044f\u043d\u0443\u0442\u043e \u0443\u0437\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0441\u044c\u043a\u0438\u0445, \u0440\u043e\u0437\u0440\u0430\u0445\u0443\u043d\u043a\u043e\u0432\u0438\u0445 \u0456 \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0456\u0447\u043d\u0438\u0445 \u0440\u0456\u0448\u0435\u043d\u044c \u043f\u0456\u0434 \u0447\u0430\u0441 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u044f \u0430\u0432\u0442\u043e\u043d\u043e\u043c\u043d\u043e\u0433\u043e \u043c\u043e\u0431\u0456\u043b\u044c\u043d\u043e\u0433\u043e \u0440\u043e\u0431\u043e\u0442\u0430 \u0437 \u0430\u0434\u0438\u0442\u0438\u0432\u043d\u043e \u0432\u0438\u0433\u043e\u0442\u043e\u0432\u043b\u0435\u043d\u0438\u043c\u0438...",
+      "doi_url": "https://doi.org/10.52058/2786-6025-2026-1(55)-2815-2826",
       "citation_count": 0,
       "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Manufacturing Process and Optimization",
+        "Design Education and Practice"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240945425",
+      "title": "Quantum Computing\u2010Based Artificial Intelligence for Robotics: A Systematic Review of Theoretical Foundations, Practical Applications, and Future Trends",
+      "authors": [
+        "Mehdi Fazilat",
+        "Nadjet Zioui"
+      ],
+      "date": "2026-11-28",
+      "journal": "Software Practice and Experience",
+      "abstract_snippet": "Introduction This systematic review explores the intersection of quantum computing and artificial intelligence (AI) in robotics, evaluating their theoretical underpinnings, practical applications, limitations, and emerging trends. Methods Peer\u2010reviewed studies published from 2008 to 2025 were...",
+      "doi_url": "https://doi.org/10.1002/spe.70127",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "robo",
+      "topics": [
+        "Quantum Computing Algorithms and Architecture",
+        "Quantum Information and Cryptography",
+        "Artificial Intelligence Applications"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240209994",
+      "title": "How are AI Export Controls Becoming the Newest Battleground of Economic Statecraft Between the US and China?",
+      "authors": [
+        "Miraya Dua"
+      ],
+      "date": "2026-11-28",
+      "journal": "Journal of Economics Finance and Management Studies",
+      "abstract_snippet": "Artificial intelligence (AI) export controls are now a major weapon in the strategic arsenal of the United States and China. Given the importance of AI for the global technological landscape, for economic expansion and for military purposes, both countries are resorting to trade barriers, foreign...",
+      "doi_url": "https://doi.org/10.47191/jefms/v9-i11-50",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "COVID-19, Geopolitics, Technology, Migration",
+        "Global Political and Economic Relations",
+        "Economic Sanctions and International Relations"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240533920",
+      "title": "Securing AI-Enabled Critical Systems: From Software-Level Protection to Hardware\u2013Software Co-Design",
+      "authors": [
+        "Maryam Zarezadeh",
+        "Gerhard Paul Fettweis"
+      ],
+      "date": "2026-11-28",
+      "journal": "Engineering Archive (engrXiv)",
+      "abstract_snippet": "In critical systems, even a correctly executed AI model can recommend an unsafe action. This white paper argues that the authority granted to an AI component and the fallback behavior required when it fails or becomes unavailable should guide the choice of protection mechanisms. Using industrial...",
+      "doi_url": "https://doi.org/10.31224/8894",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Safety Systems Engineering in Autonomy",
+        "Security and Verification in Computing",
+        "Adversarial Robustness in Machine Learning"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240550357",
+      "title": "Microwave photonic Fano shaped spectral filters using transversal filters with microcombs",
+      "authors": [
+        "David Moss"
+      ],
+      "date": "2026-11-28",
+      "journal": "Engineering Archive (engrXiv)",
+      "abstract_snippet": "Microwave photonic (MWP) Fano filters, featuring asymmetric filter shapes that enable steep spectral transitions, are attractive for high-bandwidth microwave signal processing such as frequency discrimination. However, achieving both steep spectral transitions and a high degree of reconfigurability...",
+      "doi_url": "https://doi.org/10.31224/8891",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Advanced Photonic Communication Systems",
+        "Neural Networks and Reservoir Computing",
+        "Advanced Fiber Laser Technologies"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240560727",
+      "title": "RODAN AI - Cz\u0119\u015b\u0107 VIII_c - RODAN ONE: Ewolucyjny rozw\u00f3j technologiczny procesor\u00f3w SoC firmy Qualcomm poczynaj\u0105c od procesora Qualcomm Snapdragon 6s 4G Gen 1",
+      "authors": [
+        "Waldemar Wietrzykowski"
+      ],
+      "date": "2026-11-28",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "abstract_snippet": "This paper presents a comprehensive analysis of the architectural evolution of Qualcomm System-on-a-Chip (SoC) platforms in the context of hardware-accelerated Artificial Intelligence (AI) and Edge AI computing. The investigation begins with an empirical case study of the entry-level Qualcomm...",
+      "doi_url": "https://doi.org/10.5281/zenodo.24635342",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Parallel Computing and Optimization Techniques",
+        "Embedded Systems Design Techniques",
+        "Advanced Neural Network Applications"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240561815",
+      "title": "Wearable biosensors in dermatology: Towards precision, prediction, and proactive care",
+      "authors": [
+        "Sonika Garg",
+        "Maitri Patel",
+        "Vishal Gaurav"
+      ],
+      "date": "2026-11-28",
+      "journal": "Indian Journal of Dermatology Venereology and Leprology",
+      "abstract_snippet": "Wearable technology is transforming dermatology by enabling real-time, non-invasive monitoring of skin health, personalised treatment and early disease detection. This review synthesises current applications, challenges and future directions of wearable sensors in dermatology through a systematic...",
+      "doi_url": "https://doi.org/10.25259/ijdvl_1079_2025",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Advanced Sensor and Energy Harvesting Materials",
+        "Non-Invasive Vital Sign Monitoring",
+        "Advancements in Transdermal Drug Delivery"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240564120",
+      "title": "Artificial Intelligence Across the Lifecycle of Two\u2010Dimensional Materials",
+      "authors": [
+        "Chenchen Ding",
+        "Puyan Li",
+        "\u6d0b \u9f99",
+        "Xiuju Song",
+        "Yixiong Feng"
+      ],
+      "date": "2026-11-28",
+      "journal": "Information & Functional Materials",
+      "abstract_snippet": "Two\u2010dimensional (2D) materials hold great promise for next\u2010generation electronics, energy conversion, and intelligent devices. However, exploration of their vast design space is still limited by complex structure\u2013property relationships and inefficient trial\u2010and\u2010error research paradigms, where...",
+      "doi_url": "https://doi.org/10.1002/ifm2.70032",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Machine Learning in Materials Science",
+        "2D Materials and Applications",
+        "Graphene research and applications"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240532093",
+      "title": "AlirezaRahi/Neuromorphic-Spiking-Neural-Controller-for-Robotics: First stable release",
+      "authors": [
+        "Alireza Rahi"
+      ],
+      "date": "2026-11-28",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "abstract_snippet": "",
+      "doi_url": "https://doi.org/10.5281/zenodo.24624741",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Advanced Memory and Neural Computing",
+        "Neural Networks and Applications",
+        "Robotic Locomotion and Control"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240543721",
+      "title": "Enriching liquid states with cross-scale weight heterogeneity in spiking reservoir computing",
+      "authors": [
+        "Youdong Zhang",
+        "Xiaolin Meng",
+        "Xu He",
+        "Lingfei Mo"
+      ],
+      "date": "2026-11-28",
+      "journal": "Cognitive Neurodynamics",
+      "abstract_snippet": "",
+      "doi_url": "https://doi.org/10.1007/s11571-026-10595-0",
+      "citation_count": 0,
+      "open_access": false,
+      "category": "semi",
+      "topics": [
+        "Neural Networks and Reservoir Computing",
+        "Advanced Memory and Neural Computing",
+        "Neural dynamics and brain function"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240555853",
+      "title": "Covalent Functionalization of 2D Boron Nitride Nanosheets with Conjugated Polymers for Bioinspired Electronics",
+      "authors": [
+        "Shengzhuan Xue",
+        "Tianhao Qin",
+        "Chenjian Zhang",
+        "Xinzhu Wang",
+        "Haidong He"
+      ],
+      "date": "2026-11-28",
+      "journal": "ACS Applied Nano Materials",
+      "abstract_snippet": "Hexagonal boron nitride (h-BN), with its ultra-wide bandgap, defect-abundant interfaces, and superior insulating nature, has emerged as one of the most compelling platforms for high-performance memristors. Yet, the nucleation sites and growth pathways of conductive filaments, which are governed by...",
+      "doi_url": "https://doi.org/10.1021/acsanm.6c04403",
+      "citation_count": 0,
+      "open_access": false,
       "category": "semi",
       "topics": [
         "Advanced Memory and Neural Computing",
@@ -3328,946 +3488,763 @@
       ]
     },
     {
-      "id": "https://openalex.org/W7237011315",
-      "title": "Extending the NeuroML ontology with EDEN to support modern experiments",
+      "id": "https://openalex.org/W7238877650",
+      "title": "Role of Sustainable Finance and ESG Investing in Modern Investment Decisions",
       "authors": [
-        "Sotirios Panagiotou",
-        "Mario Negrello",
-        "Dimitrios Soudris",
-        "Christos Strydis"
+        "Akshara Singh"
       ],
-      "date": "2026-11-20",
-      "journal": "Frontiers in Neuroinformatics",
-      "abstract_snippet": "Spiking neural network models are increasingly incorporating new interaction types and experiment-related features which exceed the expressive scope of existing declarative modeling standards. To address this limitation, we present a provisional set of powerful, multi-purpose extensions to the...",
-      "doi_url": "https://doi.org/10.3389/fninf.2026.1858818",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Neural dynamics and brain function",
-        "Undergraduate Neuroscience Education and Research",
-        "Scientific Computing and Data Management"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237059880",
-      "title": "Artificial Intelligence Growth and Energy Sustainability: An Illustrative Scenario Analysis of Energy Demand and CO\u2082 Emissions",
-      "authors": [
-        "M\u00e1ria Kmety Bartekov\u00e1",
-        "Franti\u0161ek Poll\u00e1k"
-      ],
-      "date": "2026-11-20",
-      "journal": "Journal of Sustainability",
-      "abstract_snippet": "This exploratory study examines the operational electricity and emissions implications of artificial intelligence (AI) infrastructure under assumed demand growth through a review of Green AI and Green Information Systems (Green IS) research and an illustrative scenario analysis. The analysis...",
-      "doi_url": "https://doi.org/10.55845/21757443",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Green IT and Sustainability",
-        "Energy Efficiency in Computing",
-        "Energy, Environment, Economic Growth"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237062188",
-      "title": "Research on perioperative delirium prediction using evolutionary spiking neural networks",
-      "authors": [
-        "Haohan Zhang",
-        "Jianyu Hao",
-        "Xutao Bian",
-        "Ke Cui",
-        "Yong Yang"
-      ],
-      "date": "2026-11-20",
-      "journal": "Frontiers in Neurology",
-      "abstract_snippet": "Background Postoperative delirium is a serious complication after surgery. This study evaluates prediction from preoperative hospital records and a separate exploratory ICU classification task. Objective To evaluate a shared evolutionary plus surrogate-gradient spiking neural network (E-SNN) for...",
-      "doi_url": "https://doi.org/10.3389/fneur.2026.1970193",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Intensive Care Unit Cognitive Disorders",
-        "Machine Learning in Healthcare",
-        "Artificial Intelligence in Healthcare"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237088896",
-      "title": "A van der Waals Double\u2010Floating\u2010Gate Memory for Optoelectronic Three\u2010Factor Learning",
-      "authors": [
-        "Xuan Li",
-        "Yu\u2010Xuan Zhou",
-        "Kevin Portner",
-        "Shuo Li",
-        "Till Zellweger"
-      ],
-      "date": "2026-11-20",
-      "journal": "Advanced Functional Materials",
-      "abstract_snippet": "Three\u2010factor learning, in which synaptic weight updates are regulated by local activity and an additional modulatory signal, provides a powerful framework for adaptive neuromorphic computing but remains difficult to implement in compact hardware. Here, a fully van der Waals (vdW)...",
-      "doi_url": "https://doi.org/10.1002/adfm.79782",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Advanced Memory and Neural Computing",
-        "2D Materials and Applications",
-        "Ferroelectric and Negative Capacitance Devices"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237119184",
-      "title": "Sparse spiking recurrent networks for seizure-related EEG classification: competitive accuracy and noise tolerance under a leakage-safe protocol",
-      "authors": [
-        "Oliver Ashraf",
-        "Shady Nagy",
-        "Mohammed Salem"
-      ],
-      "date": "2026-11-20",
-      "journal": "Research Square",
-      "abstract_snippet": "Wearable electroencephalography (EEG) systems require seizure-analysis models that remain reliable under noisy acquisition conditions while satisfying strict memory and energy constraints. This study compares three recurrent architectures for five-class seizure-related EEG classification on the...",
-      "doi_url": "https://doi.org/10.21203/rs.3.rs-10437482/v1",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "EEG and Brain-Computer Interfaces",
-        "Advanced Memory and Neural Computing",
-        "Epilepsy research and treatment"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237130487",
-      "title": "Low-power oxide superlattice-like memristor for neuromorphic ECG classification",
-      "authors": [
-        "Yong-Jyun Wang",
-        "Tohru Tsuruoka",
-        "Wataru Namiki",
-        "Kazuya Terabe"
-      ],
-      "date": "2026-11-20",
-      "journal": "Japanese Journal of Applied Physics",
-      "abstract_snippet": "Physical reservoir computing offers an energy-efficient hardware approach to temporal signal processing for edge artificial intelligence (AI). Memristors are promising candidates owing to their process compatibility and unique switching behaviors. Here, we developed an amorphous TiOx/AlOy...",
-      "doi_url": "https://doi.org/10.35848/1347-4065/aec4e5",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Advanced Memory and Neural Computing",
-        "Neural Networks and Reservoir Computing",
-        "Ferroelectric and Negative Capacitance Devices"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237208371",
-      "title": "A Neuromorphic Computing Framework for Personalized Cardiovascular Disease Risk Prediction Using Genomic Biomarkers",
-      "authors": [
-        "M. Thangamani",
-        "B. Dinesh",
-        "V Govarthan",
-        "Saurav Mallik"
-      ],
-      "date": "2026-11-20",
-      "journal": "CRC Press eBooks",
-      "abstract_snippet": "Cardiovacsular disease is the major cause of mortality worldwide. It contributes to about 17.9 million deaths every year. This paper discusses a comprehensive model of cardiovacsular disease risk assessment using the spiking neural networks model along with genomic biomarkers. In this model, the...",
-      "doi_url": "https://doi.org/10.1201/9781003660071-18",
-      "citation_count": 0,
-      "open_access": false,
-      "category": "semi",
-      "topics": [
-        "Artificial Intelligence in Healthcare",
-        "Advanced Memory and Neural Computing",
-        "Genetic Associations and Epidemiology"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237232957",
-      "title": "Entropy-Adaptive Hybrid Artificial Intelligence with Dynamic Weighted Fu-sion for Intrusion Detection in Wireless Sensor Networks",
-      "authors": [
-        "Qasim Mustafa Zainel",
-        "Mohammed Fakhrulddin Abdulqader",
-        "Adnan Yousif Dawod",
-        "Mohammad Khaleel Sallam Ma\u2019aitah",
-        "Naseer Ali Hussien"
-      ],
-      "date": "2026-11-20",
-      "journal": "Babylonian Journal of Machine Learning",
-      "abstract_snippet": "Wireless Sensor Networks (WSNs) are widely used in safety-critical cyber-physical environments, including smart grids, industrial automation, healthcare monitoring, disaster management, and defence surveillance. However, their distributed operation, limited computational resources, and exposure to...",
-      "doi_url": "https://doi.org/10.58496/bjml/2026/020",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "semi",
-      "topics": [
-        "Network Security and Intrusion Detection",
-        "Security in Wireless Sensor Networks",
-        "Adversarial Robustness in Machine Learning"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7234607518",
-      "title": "\u041f\u0420\u041e\u0411\u041b\u0415\u041c\u0418 I\u041d\u0424\u041e\u0420\u041c\u0410\u0422\u0418\u0417\u0410\u0426I\u0407: \u0422\u0435\u0437\u0438 \u0434\u043e\u043f\u043e\u0432\u0456\u0434\u0435\u0439 \u0447\u043e\u0442\u0438\u0440\u043d\u0430\u0434\u0446\u044f\u0442\u043e\u0457 \u043c\u0456\u0436\u043d\u0430\u0440\u043e\u0434\u043d\u043e\u0457 \u043d\u0430\u0443\u043a\u043e\u0432\u043e-\u0442\u0435\u0445\u043d\u0456\u0447\u043d\u043e\u0457 \u043a\u043e\u043d\u0444\u0435\u0440\u0435\u043d\u0446\u0456\u0457 19 \u2013 20 \u043b\u0438\u0441\u0442\u043e\u043f\u0430\u0434\u0430 2026 \u0440\u043e\u043a\u0443",
-      "authors": [],
-      "date": "2026-11-20",
+      "date": "2026-11-28",
       "journal": "",
-      "abstract_snippet": "\u0423 \u0437\u0431\u0456\u0440\u043d\u0438\u043a\u0443 \u043f\u043e\u0434\u0430\u043d\u043e \u0442\u0435\u0437\u0438 \u0434\u043e\u043f\u043e\u0432\u0456\u0434\u0435\u0439 \u0447\u043e\u0442\u0438\u0440\u043d\u0430\u0434\u0446\u044f\u0442\u043e\u0457 \u043c\u0456\u0436\u043d\u0430\u0440\u043e\u0434\u043d\u043e\u0457 \u043d\u0430\u0443\u043a\u043e\u0432\u043e-\u0442\u0435\u0445\u043d\u0456\u0447\u043d\u043e\u0457 \u043a\u043e\u043d\u0444\u0435\u0440\u0435\u043d\u0446\u0456\u0457 \u201c\u041f\u0440\u043e\u0431\u043b\u0435\u043c\u0438 \u0456\u043d\u0444\u043e\u0440\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0456\u0457\u201d. \u0420\u043e\u0437\u0433\u043b\u044f\u043d\u0443\u0442\u0456 \u043f\u0438\u0442\u0430\u043d\u043d\u044f \u0437\u0430 \u0442\u0430\u043a\u0438\u043c\u0438 \u043d\u0430\u043f\u0440\u044f\u043c\u0430\u043c\u0438: \u0456\u043d\u0444\u043e\u0440\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0456\u044f \u043d\u0430\u0432\u0447\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u0446\u0435\u0441\u0443; \u0437\u0430\u0441\u0442\u043e\u0441\u0443\u0432\u0430\u043d\u043d\u044f, \u0435\u043a\u0441\u043f\u043b\u0443\u0430\u0442\u0430\u0446\u0456\u044f \u0442\u0430 \u0431\u0435\u0437\u043f\u0435\u043a\u0430 \u0444\u0443\u043d\u043a\u0446\u0456\u043e\u043d\u0443\u0432\u0430\u043d\u043d\u044f \u0442\u0435\u043b\u0435\u043a\u043e\u043c\u0443\u043d\u0456\u043a\u0430\u0446\u0456\u0439\u043d\u0438\u0445 \u0441\u0438\u0441\u0442\u0435\u043c \u0442\u0430 \u043c\u0435\u0440\u0435\u0436; \u043a\u043e\u043c\u043f\u2019\u044e\u0442\u0435\u0440\u043d\u0456 \u043c\u0435\u0442\u043e\u0434\u0438...",
-      "doi_url": "https://doi.org/10.32620/pi.26.t4",
+      "abstract_snippet": "This research paper examines the role of sustainable finance and Environmental, Social and Governance (ESG) investing in modern investment decisions. It explores how ESG factors influence investment assessment, investor awareness, risk perception, trust and long-term investment strategies. The...",
+      "doi_url": "https://doi.org/10.33774/coe-2026-9d0ks",
       "citation_count": 0,
       "open_access": true,
       "category": "supply",
       "topics": [
-        "Engineering and Information Technology",
-        "Cybersecurity and Information Systems",
-        "Computer Science and Engineering"
+        "Sustainable Finance and Green Bonds",
+        "Corporate Social Responsibility Reporting",
+        "Business and Economic Development"
       ]
     },
     {
-      "id": "https://openalex.org/W7237048912",
-      "title": "International Trade and Protectionism: Causes, Consequences, and Contemporary Developments",
+      "id": "https://openalex.org/W7240538021",
+      "title": "Prospective models for raw material demand in the energy and digital transition: a critical review",
       "authors": [
-        "Qing\u2010Ping Ma",
-        "Mei Liu"
+        "Rhani Bostyn",
+        "Ricardo Magdalena",
+        "Hellen Luisa de Castro e Silva",
+        "Sophie Huysveld",
+        "Jo P. Dewulf"
       ],
-      "date": "2026-11-20",
-      "journal": "Routledge eBooks",
-      "abstract_snippet": "This book offers a balanced and rigorous analysis of international trade, exploring its substantial economic benefits while addressing the continuing reality of protectionist measures and trade disputes. It traces the evolution of trade theory from classical concepts like comparative advantage to...",
-      "doi_url": "https://doi.org/10.4324/9781003798859",
+      "date": "2026-11-28",
+      "journal": "Resources Conservation and Recycling",
+      "abstract_snippet": "The accelerating green energy and digital transitions are driving an unprecedented increase in demand for critical and strategic raw materials. Accurately forecasting future material demand is therefore crucial for ensuring supply security, guiding industrial strategies, and informing policymaking....",
+      "doi_url": "https://doi.org/10.1016/j.resconrec.2026.109241",
       "citation_count": 0,
       "open_access": true,
       "category": "supply",
       "topics": [
-        "Global trade and economics",
-        "World Trade Organization Law",
-        "Global Trade and Competitiveness"
+        "Sustainability and Ecological Systems Analysis",
+        "Extraction and Separation Processes",
+        "Environmental Impact and Sustainability"
       ]
     },
     {
-      "id": "https://openalex.org/W7237060418",
-      "title": "HUMAN-AI SYMBIOSIS IN GLOBAL COMMERCE EDUCATION: INSTITUTIONAL ADAPTATION, CURRICULUM CO-EVOLUTION, AND EXPERIENTIAL PEDAGOGY IN INTERNATIONAL BUSINESS",
+      "id": "https://openalex.org/W7240538053",
+      "title": "Integrating two stage network DDF machine learning and scenario analysis for resilience oriented assessment of a semiconductor technology ecosystem",
       "authors": [
-        "Bofan He"
+        "Sheng-Wei Lin"
       ],
-      "date": "2026-11-20",
-      "journal": "Social science and management.",
-      "abstract_snippet": "The rapid integration of autonomous artificial intelligence agents, predictive trade analytics, and multimodal generative models into multinational enterprise (MNE) operations has fundamentally disrupted the foundational assumptions of International Business (IB) higher education. Traditional IB...",
-      "doi_url": "https://doi.org/10.61784/ssm3107",
+      "date": "2026-11-28",
+      "journal": "Discover Computing",
+      "abstract_snippet": "Semiconductor ecosystems face geopolitical, pandemic, and sustainability pressures. This study proposes a computational decision-support framework of three modules for assessing an efficiency- and sustainability-based resilience proxy across ecosystem firms. The first module uses a sequential...",
+      "doi_url": "https://doi.org/10.1007/s10791-026-10902-7",
       "citation_count": 0,
       "open_access": true,
       "category": "supply",
       "topics": [
-        "Management and Marketing Education",
-        "Artificial Intelligence in Education",
-        "Information Systems Education and Curriculum Development"
+        "Efficiency Analysis Using DEA",
+        "Supply Chain Resilience and Risk Management",
+        "Impact of AI and Big Data on Business and Society"
       ]
     },
     {
-      "id": "https://openalex.org/W7237263937",
-      "title": "A race at all costs? Economic and environmental effects of geoeconomic rivalry in clean energy technologies",
+      "id": "https://openalex.org/W7240563447",
+      "title": "One hour to Singapore: synergies between entrepreneurial ecosystems and productive entrepreneurship",
       "authors": [
-        "Lukas Hermwille",
-        "Panagiotis F. Fragkos",
-        "Kostas Fragkiadakis",
-        "Dimitris Fragkiadakis"
+        "Antje Fiedler",
+        "David Bruce Audretsch",
+        "Benjamin P. Fath",
+        "Siah Hwee Ang"
       ],
-      "date": "2026-11-20",
-      "journal": "Energy Research & Social Science",
-      "abstract_snippet": "Major economies are increasingly protecting their domestic clean-technology industries from one another. We ask what happens if this protection becomes reciprocal and escalates. Using regulatory, fiscal, or trade policies to protect and promote the interests of national industries against external...",
-      "doi_url": "https://doi.org/10.1016/j.erss.2026.105069",
+      "date": "2026-11-28",
+      "journal": "Small Business Economics",
+      "abstract_snippet": "Entrepreneurial ecosystem (EE) research has largely focused on how resources available within a particular location support product entrepreneurship. Yet, while EE linkages are increasingly recognised in resourcing entrepreneurship, the mechanisms through which entrepreneurs assemble resources...",
+      "doi_url": "https://doi.org/10.1007/s11187-026-01299-0",
       "citation_count": 0,
       "open_access": true,
       "category": "supply",
       "topics": [
-        "Climate Change Policy and Economics",
-        "Global Energy Security and Policy",
-        "Energy, Environment, Economic Growth"
+        "Entrepreneurship Studies and Influences",
+        "Private Equity and Venture Capital",
+        "Cultural Industries and Urban Development"
       ]
     },
     {
-      "id": "https://openalex.org/W7237276080",
-      "title": "From comparative advantage to strategic resilience: the drivers and dynamics of deglobalization and regional restructuring",
+      "id": "https://openalex.org/W7240944200",
+      "title": "Green Supply Chain Management and Firm Performance: A TCCM \u2010Based Bibliometric\u2013Systematic Literature Review",
       "authors": [
-        "Sazzad Parwez"
+        "Himanshu Singh",
+        "Somen Dey"
       ],
-      "date": "2026-11-20",
-      "journal": "International Review of Applied Economics",
-      "abstract_snippet": "The post-Cold War era witnessed unprecedented hyper-globalization, driven by trade liberalization, technological advancements, and globally dispersed value chains. However, the past decade has seen an accelerating shift away from this paradigm, characterized by rising protectionism, supply chain...",
-      "doi_url": "https://doi.org/10.1080/02692171.2026.2763418",
-      "citation_count": 0,
-      "open_access": false,
-      "category": "supply",
-      "topics": [
-        "COVID-19, Geopolitics, Technology, Migration",
-        "Global trade and economics",
-        "Globalization, Economics, and Policies"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237344543",
-      "title": "Global financial market sensitivity to trade policy shocks: evidence from Trump\u2019s tariff postponement",
-      "authors": [
-        "Amiril Azizah",
-        "Ahyar Muhammad Diah",
-        "Ellen D. Oktanti Irianto",
-        "Chandika Mahendra Widaryo",
-        "Margareth Henrika S."
-      ],
-      "date": "2026-11-20",
-      "journal": "Cogent Economics & Finance",
-      "abstract_snippet": "This study examines global financial-sector stock market reactions to President Trump\u2019s April 9, 2025, announcement postponing certain reciprocal tariffs. Using an event-study approach, it analyzes cumulative abnormal returns (CARs) for 1,364 financial-sector firms across 53 countries and examines...",
-      "doi_url": "https://doi.org/10.1080/23322039.2026.2762413",
+      "date": "2026-11-28",
+      "journal": "Business Strategy & Development",
+      "abstract_snippet": "Green supply chain management (GSCM) has become increasingly important as a strategic strategy to improve firm performance and address environmental and sustainability issues. Despite three decades of increasing scholarship, the literature remains fragmented across particular green practices,...",
+      "doi_url": "https://doi.org/10.1002/bsd2.70462",
       "citation_count": 0,
       "open_access": true,
       "category": "supply",
       "topics": [
-        "Financial Markets and Investment Strategies",
-        "Market Dynamics and Volatility",
-        "Financial Risk and Volatility Modeling"
+        "Sustainable Supply Chain Management",
+        "Environmental Sustainability in Business",
+        "Quality and Supply Management"
       ]
     },
     {
-      "id": "https://openalex.org/W7134957788",
-      "title": "Reconfigurable superconducting quantum circuits enabled by micro-scale liquid-metal interconnects",
+      "id": "https://openalex.org/W4417440855",
+      "title": "Collaborative Inference and Learning between Edge SLMs and Cloud LLMs: A Survey of Algorithms, Execution, and Open Challenges",
       "authors": [
-        "Zhancheng Yao",
-        "Nicholas E. Fuhr",
-        "Nicholas Russo",
-        "David W. Abraham",
-        "Kevin E. Smith"
+        "Senyang Li",
+        "Haozhao Wang",
+        "Wenchao Xu",
+        "Rui Zhang",
+        "Song Guo"
       ],
-      "date": "2026-11-20",
-      "journal": "Physical Review Research",
-      "abstract_snippet": "Modular architectures offer a potential route toward larger superconducting quantum processors, but finite fabrication yield motivates interconnects that permit individual modules to be replaced. Here, we present a resonator-level proof of principle for chip-scale, gallium-based liquid-metal (LM)...",
-      "doi_url": "https://doi.org/10.1103/yc7d-rybf",
-      "citation_count": 2,
+      "date": "2026-11-28",
+      "journal": "ACM Computing Surveys",
+      "abstract_snippet": "As large language models (LLMs) evolve, deploying them solely in the cloud or compressing them for edge devices is increasingly inadequate due to latency, privacy, cost, and personalization concerns. This survey examines a collaborative paradigm in which cloud-based LLMs and edge-deployed small...",
+      "doi_url": "https://doi.org/10.1145/3838593",
+      "citation_count": 59,
       "open_access": true,
       "category": "semi",
       "topics": [
-        "Quantum Information and Cryptography",
-        "Superconducting and THz Device Technology",
-        "Physics of Superconductivity and Magnetism"
+        "IoT and Edge/Fog Computing",
+        "Topic Modeling",
+        "Advanced Neural Network Applications"
       ]
     },
     {
-      "id": "https://openalex.org/W7155351452",
-      "title": "Evaluating GNSS-T VOD sensitivity to plant water dynamics, rainfall interception, and dew in a coniferous forest",
+      "id": "https://openalex.org/W4416613017",
+      "title": "Optimizing Flexible Complex Systems With Coupled and Co\u2010Evolving Subsystems Under Operational Uncertainties",
       "authors": [
-        "Konstantin Schellenberg",
-        "Sinikka Paulus",
-        "Ronald Queck",
-        "David Chaparro",
-        "Oliver J. Binks"
+        "Koki Ho",
+        "Masafumi Isaji",
+        "Malav Patel",
+        "Kayla Garoust"
       ],
-      "date": "2026-11-20",
-      "journal": "Biogeosciences",
-      "abstract_snippet": "Monitoring forest canopy water is essential for understanding drought response and interception losses under climate change. At short timescales, canopy water is partitioned among internal plant water storage ( S p ), rainfall interception ( S i ), and dew ( S d ), which together regulate plant...",
-      "doi_url": "https://doi.org/10.5194/bg-23-8507-2026",
+      "date": "2026-11-28",
+      "journal": "Systems Engineering",
+      "abstract_snippet": "The paper develops a novel design optimization framework and associated computational techniques for staged\u2010deployment optimization of complex systems under operational uncertainties. It proposes a local scenario discretization method that offers a computationally efficient approach to optimize...",
+      "doi_url": "https://doi.org/10.1002/sys.70099",
       "citation_count": 0,
       "open_access": true,
       "category": "space",
       "topics": [
-        "Soil Moisture and Remote Sensing",
-        "Hydrology and Watershed Management Studies",
-        "GNSS positioning and interference"
+        "Systems Engineering Methodologies and Applications",
+        "Product Development and Customization",
+        "Process Optimization and Integration"
       ]
     },
     {
-      "id": "https://openalex.org/W7203909026",
-      "title": "Novel Application of GECAM to Monitor High-energy Cosmic Rays in Low Earth Orbit",
+      "id": "https://openalex.org/W7240556618",
+      "title": "Multi-agent twin delayed deep deterministic-based resource allocation in cognitive satellite-terrestrial integrated networks",
       "authors": [
-        "Yangzhao Ren",
-        "F. R. Zhu",
-        "Shaolin Xiong",
-        "Chao Zheng",
-        "Chen-Wei Wang"
+        "Kithmini Weththasinghe",
+        "Ying He",
+        "Quynh Tu Ngo",
+        "Beeshanga Jayawickrama"
       ],
-      "date": "2026-11-20",
-      "journal": "Research in Astronomy and Astrophysics",
-      "abstract_snippet": "High-energy cosmic-ray monitoring in low Earth orbit (LEO) is important for space science and exploration, yet it is usually limited to the dedicated cosmic-ray detectors. Here we show that the Gravitational-wave high-energy Electromagnetic Counterpart All-sky Monitor (GECAM), although designed as...",
-      "doi_url": "https://doi.org/10.1088/1674-4527/ae9c9f",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Astrophysics and Cosmic Phenomena",
-        "Particle Detector Development and Performance",
-        "Solar and Space Plasma Dynamics"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237009794",
-      "title": "Sun-Shielding Earth From Space to Save Earth's Polar Icecaps",
-      "authors": [
-        "Richard Troy"
-      ],
-      "date": "2026-11-20",
-      "journal": "EarthArXiv (California Digital Library)",
-      "abstract_snippet": "Space-based solar radiation management has been proposed repeatedly since 1989 [12] \u2014 as L1 sunscreens [13], trillion-disk diffractive clouds, and dust veils \u2014 but always as a single global structure, dimming the entire planet to cool two places, at costs of trillions and with no way to throttle or...",
-      "doi_url": "https://doi.org/10.31223/x5853r",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Climate Change and Geoengineering",
-        "Space exploration and regulation",
-        "Spacecraft Design and Technology"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237024021",
-      "title": "Statistical performance evaluation of hybrid RIS-assistedair-to-satellite terahertz communication systems withinatmospheric transmission windows",
-      "authors": [
-        "Mubark Alghamdi",
-        "Ivica Kostanic",
-        "Mohammed M. Alammar"
-      ],
-      "date": "2026-11-20",
-      "journal": "Research Square",
-      "abstract_snippet": "Terahertz links between high-altitude platforms and low-Earth-orbit satellites are candidates forsixth-generation non-terrestrial backhaul, but severe spreading loss, molecular absorption, and plat-form dynamics leave their practical operating envelope uncertain. Prior evaluations rely largely...",
-      "doi_url": "https://doi.org/10.21203/rs.3.rs-11694011/v1",
+      "date": "2026-11-28",
+      "journal": "Computers & Electrical Engineering",
+      "abstract_snippet": "Satellite-Terrestrial Integrated Networks (STINs) have emerged as a key enabler of global 6G connectivity, offering seamless coverage and high spectral efficiency through joint operation of terrestrial and non-terrestrial networks. This study proposes a cognitive resource allocation framework for...",
+      "doi_url": "https://doi.org/10.1016/j.compeleceng.2026.111701",
       "citation_count": 0,
       "open_access": true,
       "category": "space",
       "topics": [
         "Satellite Communication Systems",
-        "Advanced Wireless Communication Technologies",
-        "Millimeter-Wave Propagation and Modeling"
+        "Cognitive Radio Networks and Spectrum Sensing",
+        "Wireless Communication Security Techniques"
       ]
     },
     {
-      "id": "https://openalex.org/W7237083619",
-      "title": "Mapping the fate of unstable manifolds departing from Earth-Moon Halo and Near Rectilinear Halo Orbits: a dynamical characterisation of low-energy transport in cislunar space",
+      "id": "https://openalex.org/W4415274116",
+      "title": "Non-Gaussian Distribution Steering in Nonlinear Dynamics with Conjugate Unscented Transformation",
       "authors": [
-        "Mathilda Bolis",
-        "Joan Pau S\u00e1nchez Cuartielles",
-        "Elisa Maria Alessi",
-        "St\u00e9phanie Lizy-Destrez",
-        "Camilla Colombo"
+        "Daniel C. Qi",
+        "Kenshiro Oguri",
+        "Puneet Singla",
+        "Maruthi Ram Akella"
       ],
-      "date": "2026-11-20",
-      "journal": "Research Square",
-      "abstract_snippet": "As cislunar space becomes increasingly populated, ensuring safe operations in the Earth-Moon (EM) system is fundamental to mitigating the risk of generating space debris. In this paper, we propose a framework for investigating the evolution of low-energy trajectories associated with objects...",
-      "doi_url": "https://doi.org/10.21203/rs.3.rs-11652027/v1",
-      "citation_count": 0,
+      "date": "2026-11-28",
+      "journal": "Journal of Guidance Control and Dynamics",
+      "abstract_snippet": "In highly nonlinear systems such as those commonly found in astrodynamics, Gaussian distributions generally evolve into non-Gaussian distributions. This paper introduces a method for effectively controlling non-Gaussian distributions in deterministic nonlinear systems using optimized linear...",
+      "doi_url": "https://doi.org/10.2514/1.g009665",
+      "citation_count": 11,
       "open_access": true,
       "category": "space",
       "topics": [
         "Spacecraft Dynamics and Control",
-        "Space Satellite Systems and Control",
-        "Spacecraft Design and Technology"
+        "Target Tracking and Data Fusion in Sensor Networks",
+        "Guidance and Control Systems"
       ]
     },
     {
-      "id": "https://openalex.org/W7237087446",
-      "title": "Cybersecurity-driven communication framework for edge-assisted satellite internet of things environmental monitoring",
+      "id": "https://openalex.org/W7240947304",
+      "title": "Perchlorates as Strategic Resources and Analytical Targets on Mars: Sensing, Characterization, and Mission Applications",
       "authors": [
-        "Muhammad Qasim",
-        "Kamran Ahmad Awan",
-        "Meshari Huwaytim Alanazi",
-        "Anand Nayyar",
-        "Sumendra Yogarayan"
+        "Massimo Cametti"
       ],
-      "date": "2026-11-20",
-      "journal": "Figshare",
-      "abstract_snippet": "Satellite-enabled Internet of Things (IoT) networks collect environmental observations where terrestrial backhaul is absent, but an authenticated packet can still carry stale, replayed, fabricated, or implausible telemetry. This article presents SAFE, a Secure Adaptive Framework for Edge-Assisted...",
-      "doi_url": "https://doi.org/10.6084/m9.figshare.35074378",
+      "date": "2026-11-28",
+      "journal": "Analysis & Sensing",
+      "abstract_snippet": "Perchlorate salts are mission\u2010relevant constituents of Martian surface materials because they act simultaneously as geochemical tracers, reactive matrix components, operational hazards, and potential resources for in situ resource utilization (ISRU). This review examines Martian perchlorates from...",
+      "doi_url": "https://doi.org/10.1002/anse.70154",
       "citation_count": 0,
       "open_access": true,
       "category": "space",
       "topics": [
-        "IoT and Edge/Fog Computing",
-        "Advanced Authentication Protocols Security",
-        "Satellite Communication Systems"
+        "Planetary Science and Exploration",
+        "Chemical Analysis and Environmental Impact",
+        "Analytical chemistry methods development"
       ]
     },
     {
-      "id": "https://openalex.org/W7237131116",
-      "title": "Pakistan\u2019s missing indigenous satellite launch vehicle and the search for orbital sovereignty",
+      "id": "https://openalex.org/W7206198065",
+      "title": "Exploring nonlinear body oscillations for natural quadruped gaits",
       "authors": [
-        "Abdul Ghafoor Babar",
-        "Zahid Mehmood Zahid"
+        "Annika Schmidt",
+        "Davide Calzolari",
+        "Arne Sachtler",
+        "Florian Loeffl",
+        "Daniel Seidel"
       ],
-      "date": "2026-11-20",
-      "journal": "Perspectives in Social Sciences",
-      "abstract_snippet": "In the 21st century, outer space has become a decisive domain of national power. Space Race 2.0 is gaining momentum as space barriers are brought down and the launch capability of a state into space has become a criterion of its strategic autonomy. While Pakistan is a nuclear-power state and has a...",
-      "doi_url": "https://doi.org/10.63468/ps.223",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Space exploration and regulation",
-        "Military Technology and Strategies",
-        "Defense, Military, and Policy Studies"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237134117",
-      "title": "Cybersecurity-driven communication framework for edge-assisted satellite internet of things environmental monitoring",
-      "authors": [
-        "Muhammad Qasim",
-        "Kamran Ahmad Awan",
-        "Meshari Huwaytim Alanazi",
-        "Anand Nayyar",
-        "Sumendra Yogarayan"
-      ],
-      "date": "2026-11-20",
-      "journal": "Connection Science",
-      "abstract_snippet": "Satellite-enabled Internet of Things (IoT) networks collect environmental observations where terrestrial backhaul is absent, but an authenticated packet can still carry stale, replayed, fabricated, or implausible telemetry. This article presents SAFE, a Secure Adaptive Framework for Edge-Assisted...",
-      "doi_url": "https://doi.org/10.1080/09540091.2026.2764011",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "IoT and Edge/Fog Computing",
-        "Advanced Authentication Protocols Security",
-        "Satellite Communication Systems"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237222827",
-      "title": "DATASHEET-CONSTRAINED MODELING OF SATELLITE PHOTOVOLTAIC ELECTRICAL POWER SUBSYSTEM UNDER AM0 CONDITIONS",
-      "authors": [
-        "Aicha Melit",
-        "Aissa Meflah",
-        "Karim Kemih"
-      ],
-      "date": "2026-11-20",
-      "journal": "REVUE ROUMAINE DES SCIENCES TECHNIQUES \u2014 S\u00c9RIE \u00c9LECTROTECHNIQUE ET \u00c9NERG\u00c9TIQUE",
-      "abstract_snippet": "This paper formalizes a modeling methodology for satellite photovoltaic electrical power subsystem (EPS) studies under datasheet-only constraints. The proposed framework couples a Two-Diode model, a reduced-order 3J Equivalent Space surrogate, orbital dynamics, and EPS components into a unified...",
-      "doi_url": "https://doi.org/10.59277/rrst-ee.2026.4.7",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Photovoltaic System Optimization Techniques",
-        "Spacecraft Design and Technology",
-        "solar cell performance optimization"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237340469",
-      "title": "Space Exploration and Human Expansion Beyond Earth: Current Status, Technological Challenges, And Future Prospects",
-      "authors": [
-        "Nguy\u1ec5n Thanh T\u00f9ng"
-      ],
-      "date": "2026-11-20",
-      "journal": "Current Science Research Bulletin",
-      "abstract_snippet": "Space exploration represents one of humanity's most significant scientific and technological achievements, integrating advances in physics, astronomy, aerospace engineering, materials science, robotics, and computational technologies. Since the launch of Sputnik 1 in 1957, space activities have...",
-      "doi_url": "https://doi.org/10.55677/csrb/03-v03i11y2026",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Space exploration and regulation",
-        "Space Science and Extraterrestrial Life",
-        "Space Exploration and Technology"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7224137897",
-      "title": "Observational evidence of the Gaia-Enceladus-Sausage merger's influence on the opposite side of the Galactic center",
-      "authors": [
-        "Yuxiao Chen",
-        "\u5218\u9ad8\u6f6e",
-        "Yang Huang",
-        "Huawei Zhang",
-        "Timothy C. Beers"
-      ],
-      "date": "2026-11-20",
-      "journal": "Astronomy and Astrophysics",
-      "abstract_snippet": "The Gaia-Enceladus-Sausage (GES) merger event, which occurred approximately 8 -- 11 Gyr ago, is believed to be a key event that shaped the current structure of the Galactic inner halo. Although the remnants of this event have been extensively studied and confirmed to dominate the chemical and...",
-      "doi_url": "https://doi.org/10.1051/0004-6361/202659772",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Stellar, planetary, and galactic studies",
-        "Galaxies: Formation, Evolution, Phenomena",
-        "Astronomy and Astrophysical Research"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7225776690",
-      "title": "Thermal annealing effects on total-ionizing-dose radiation hardness in HfO 2 /SiC MOS structures",
-      "authors": [
-        "Yanning Chen",
-        "Jinyi Xu",
-        "Zhanwei Shen",
-        "Hangshuo Shi",
-        "Shaozhong Yue"
-      ],
-      "date": "2026-11-20",
-      "journal": "Journal of Physics D Applied Physics",
-      "abstract_snippet": "Thermal annealing is a critical step in fabricating hafnium oxide/silicon carbide (HfO 2 /SiC) metal-oxide-semiconductor (MOS) devices. However, its effect on total ionizing dose (TID) radiation hardness remains unclear. We find that for the unannealed Sample A, \u03b3 -ray irradiation (300 krad(Si))...",
-      "doi_url": "https://doi.org/10.1088/1361-6463/aec0ab",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Radiation Effects in Electronics",
-        "Silicon Carbide Semiconductor Technologies",
-        "Semiconductor materials and devices"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237128784",
-      "title": "Gate-all-around SiC JFETs operating from 25 to 600 \u00b0C in air over multiple thermal cycles",
-      "authors": [
-        "Amrita Masurkar",
-        "Isaac Wildeson",
-        "Jacob Dean",
-        "Gregory Flewelling",
-        "Oliver Boomhower"
-      ],
-      "date": "2026-11-20",
-      "journal": "APL Electronic Devices",
-      "abstract_snippet": "SiC, gate-all-around (GAA) and tri-gate, all-implant, junction field-effect transistors (JFETs) were fabricated and tested in temperatures ranging from 25 to 600 \u00b0C in air over three thermal cycles, totaling nearly 50 h. Both n- and p-type JFETs and transfer line method (TLM) structures were...",
-      "doi_url": "https://doi.org/10.1063/5.0350448",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Silicon Carbide Semiconductor Technologies",
-        "Advancements in Semiconductor Devices and Circuit Design",
-        "GaN-based semiconductor devices and materials"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237042196",
-      "title": "Legislative Frameworks and Regulatory Challenges for Autonomous Vehicle Integration in Nigeria from a Comparative Sustainable Development Perspective",
-      "authors": [
-        "Elijah Ola Olorunsuwa",
-        "Ojo Johnson Adelakun",
-        "J Shola Omotola",
-        "Gbenga Owoeye"
-      ],
-      "date": "2026-11-20",
-      "journal": "Research Square",
-      "abstract_snippet": "Autonomous vehicles (AVs) have the potential to reduce road traffic accidents (RTAs), about 95% of which result from avoidable human errors. RTAs remain a major cause of trauma-related deaths in Nigeria, with over 3,345 fatalities recorded in the first quarter of 2022. This study examines the...",
-      "doi_url": "https://doi.org/10.21203/rs.3.rs-11438989/v1",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Digitalization, Law, and Regulation",
-        "Legal and Regulatory Analysis",
-        "Autonomous Vehicle Technology and Safety"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237091065",
-      "title": "A Data-Driven Reinforcement Learning-Based Framework for Active Fault-Tolerant Control Without Fault Models",
-      "authors": [
-        "Mohammadrasoul Kankashvar",
-        "Sajad Rafiee",
-        "Ehsan Azimirad"
-      ],
-      "date": "2026-11-20",
-      "journal": "Research Square",
-      "abstract_snippet": "This article develops a novel data-driven active fault-tolerant control (AFTC) framework that uses reinforcement learning (RL) to detect and accommodate actuator faults by utilizing the data from faulty system trajectories. Unlike traditional model-based AFTC approaches, which rely on model-based...",
-      "doi_url": "https://doi.org/10.21203/rs.3.rs-11493794/v1",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Fault Detection and Control Systems",
-        "Adaptive Dynamic Programming Control",
-        "Adaptive Control of Nonlinear Systems"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237193333",
-      "title": "Pushing control to the limit: don't search for where the problem is, see where the problem is",
-      "authors": [
-        "Rodolfo Berretti"
-      ],
-      "date": "2026-11-20",
-      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
-      "abstract_snippet": "This work proposes a new log file format for uncrewed marine and space vehicles. A sequence of graphical frames, computed on board, brings the base a snapshot of the vehicle\u2019s real situation and keeps it as a record of the mission. Each frame is a circular scheme of 11 concentric rings, accompanied...",
-      "doi_url": "https://doi.org/10.5281/zenodo.24399196",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Data Visualization and Analytics",
-        "Human-Automation Interaction and Safety",
-        "Maritime Navigation and Safety"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237251980",
-      "title": "Single-Channel Lunar Penetrating Radar for Rover Localization via Revisit-Aware Amplitude-Phase Learning",
-      "authors": [
-        "Xiaohang Qiu",
-        "Yuwei Chen",
-        "Chunyu Ding",
-        "Pengyu Zhang",
-        "X. Huang"
-      ],
-      "date": "2026-11-20",
-      "journal": "Research Square",
-      "abstract_snippet": "GNSS-denied lunar rover localization relies heavily on surface vision, which degrades under extreme solar angles, featureless regolith, and permanent shadows. Exploiting stable, visually invariant subsurface features via single-channel Lunar Penetrating Radar (LPR) offers a promising auxiliary...",
-      "doi_url": "https://doi.org/10.21203/rs.3.rs-11642499/v1",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "space",
-      "topics": [
-        "Geophysical Methods and Applications",
-        "Robotics and Sensor-Based Localization",
-        "Indoor and Outdoor Localization Technologies"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7128642585",
-      "title": "Wearable environmental sensing to forecast foot center of pressure and time of impact during level-ground-to-stair-ascent transitions",
-      "authors": [
-        "M. G. Murray",
-        "James Yungjen Tung",
-        "Richard W. Nuckols"
-      ],
-      "date": "2026-11-19",
-      "journal": "PLoS ONE",
-      "abstract_snippet": "OBJECTIVE: Computer-vision has been used for environmental classification during gait and is often used to inform control in assistive systems; however, the ability to predict how the foot will contact a changing environment is underexplored. METHODS: We evaluated the feasibility of forecasting the...",
-      "doi_url": "https://doi.org/10.1371/journal.pone.0362954",
+      "date": "2026-11-27",
+      "journal": "Nature Machine Intelligence",
+      "abstract_snippet": "Animals' body morphology shapes the gait patterns they can perform, where mechanical resonance reduces the need for active control. By tuning posture and muscle stiffness, they leverage their embodied intelligence to achieve effective gaits for different speeds. By contrast, most quadruped robots...",
+      "doi_url": "https://doi.org/10.1038/s42256-026-01320-x",
       "citation_count": 0,
       "open_access": true,
       "category": "robo",
       "topics": [
+        "Robotic Locomotion and Control",
         "Prosthetics and Rehabilitation Robotics",
-        "Balance, Gait, and Falls Prevention",
-        "Lower Extremity Biomechanics and Pathologies"
+        "Robotic Mechanisms and Dynamics"
       ]
     },
     {
-      "id": "https://openalex.org/W7236741854",
-      "title": "A-Z of Embodied Cognition: Key Terms and Essential Concepts",
+      "id": "https://openalex.org/W7240247247",
+      "title": "AGROS: An Integrated Multimodal AI Framework for Autonomous Navigation, Robotic Manipulation, and Intelligent Task Automation",
       "authors": [
-        "Ezequiel Alejandro Di Paolo"
+        "G. Manikanta",
+        "Priyanshu Kumar",
+        "Anubhav Kumar Pandey",
+        "Sujit Kumar",
+        "Madhu Valavala"
       ],
-      "date": "2026-11-19",
-      "journal": "Routledge eBooks",
-      "abstract_snippet": "This book compiles and explains the key terms and core concepts related to embodied cognition in an easy-to-navigate A\u2013Z format. Research in embodied cognition has grown organically over the past decades, and as a result, there is an abundance of technical concepts, schools of thought, and...",
-      "doi_url": "https://doi.org/10.4324/9781003587361",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Embodied and Extended Cognition",
-        "Virtual Reality Applications and Impacts",
-        "Action Observation and Synchronization"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7236851074",
-      "title": "Disaster Robotics in the Deep Learning Era]{Disaster Robotics in the Deep Learning Era: A Systematic Review of Platforms, Autonomy, Methods, Datasets, Challenges, and Future Research Directions",
-      "authors": [
-        "Georgios Angelidis",
-        "Aggelos Psiris",
-        "\u0398\u03c9\u03bc\u03ac\u03c2 \u039b\u03ac\u03b3\u03ba\u03b1\u03c2",
-        "Vasileios Argyriou",
-        "Panagiotis G. Sarigiannidis"
-      ],
-      "date": "2026-11-19",
-      "journal": "Research Square",
-      "abstract_snippet": "Disaster robotics enables responders to sense and act at a disaster site from a safe distance, converting responder risk into an equipment one. The field is increasingly shaped by deep learning and, most recently, by foundation models. However, existing surveys adopt a single perspective or...",
-      "doi_url": "https://doi.org/10.21203/rs.3.rs-11587551/v1",
+      "date": "2026-11-27",
+      "journal": "ChemRxiv",
+      "abstract_snippet": "The latest advances in Large Language Models (LLMs), Multimodal Artificial Intelligence (AI), and Distributed Computing have opened new potential for intelligent robotic assistants capable of executing self-managed tasks and enabling intelligent human-robot interaction (HRI). In this paper, the...",
+      "doi_url": "https://doi.org/10.26434/chemrxiv.15012903/v1",
       "citation_count": 0,
       "open_access": true,
       "category": "robo",
       "topics": [
         "Robotics and Automated Systems",
-        "Robot Manipulation and Learning",
-        "Energy and Environmental Systems"
+        "Robotics and Sensor-Based Localization",
+        "Robot Manipulation and Learning"
       ]
     },
     {
-      "id": "https://openalex.org/W7237144834",
-      "title": "Controlling the Humanoid Robot H1-2 With a Simulated Biologically Plausible Network",
+      "id": "https://openalex.org/W7240249025",
+      "title": "Style-parameterized predictive control of an upper-body humanoid for rhythmic performance",
       "authors": [
-        "Fatima Atwi",
-        "C. Roux",
-        "Christian Bergaud",
-        "Olivier Stasse"
+        "Rui Zhang"
       ],
-      "date": "2026-11-19",
-      "journal": "arXiv (Cornell University)",
-      "abstract_snippet": "Artificial Spiking Neural Networks have gained remarkable attention in the last few years due to their proven ability in simulating biological neural cultures and producing similar activity and trends. Nevertheless, whether they can be trained for humanoid locomotion while retaining biological...",
-      "doi_url": "https://doi.org/10.48550/arxiv.2611.26074",
+      "date": "2026-11-27",
+      "journal": "Scientific Reports",
+      "abstract_snippet": "The humanoid robots used in such rhythmic performance contexts need to be controlled for movement in a way that ensures kinematic style modulation, beat-synchronous tracking, and simultaneous adherence to joint constraints, but none of the current approaches incorporate all three criteria into one...",
+      "doi_url": "https://doi.org/10.1038/s41598-026-81811-4",
       "citation_count": 0,
       "open_access": true,
       "category": "robo",
       "topics": [
-        "Robotic Locomotion and Control",
-        "Advanced Memory and Neural Computing",
-        "Reinforcement Learning in Robotics"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237145446",
-      "title": "Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience",
-      "authors": [
-        "EngineAI"
-      ],
-      "date": "2026-11-19",
-      "journal": "arXiv (Cornell University)",
-      "abstract_snippet": "A central goal of humanoid robotics is for robots to perform the everyday work people do in homes and workplaces. Existing egocentric video datasets cover many of these activities but provide little synchronized whole-body motion data for learning loco-manipulation at scale. We build Awaken-Human,...",
-      "doi_url": "https://doi.org/10.48550/arxiv.2611.26420",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Robot Manipulation and Learning",
-        "Reinforcement Learning in Robotics",
-        "Social Robot Interaction and HRI"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237237253",
-      "title": "PGX: Physically Grounded Execution for Long-Horizon Humanoid Loco-Manipulation",
-      "authors": [
-        "Kai Lu",
-        "Chenyang Ma",
-        "Ioannis Havoutis"
-      ],
-      "date": "2026-11-19",
-      "journal": "arXiv (Cornell University)",
-      "abstract_snippet": "Robotic vision-language-action (VLA) models can execute diverse individual manipulation skills, yet they still struggle with long-horizon loco-manipulation tasks, where temporal structure, skills, and precision are tightly coupled within a monolithic model. We propose Physically Grounded Execution...",
-      "doi_url": "https://doi.org/10.48550/arxiv.2611.26596",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Robot Manipulation and Learning",
-        "Reinforcement Learning in Robotics",
+        "Human Motion and Animation",
+        "Advanced Control Systems Optimization",
         "Robotic Locomotion and Control"
       ]
     },
     {
-      "id": "https://openalex.org/W7237245124",
-      "title": "Reference-Free Humanoid Skateboarding via Termination-Shaped Reinforcement Learning",
+      "id": "https://openalex.org/W7225850236",
+      "title": "Mo/multilayer graphene/SiN composite membranes with high EUV transmittance and mechanical robustness for EUV pellicles",
       "authors": [
-        "Ganeshvar Soenessardien",
-        "Michael Przystupa",
-        "Kevin Sebastian Luck"
+        "Sung Jin Hong",
+        "Se-Hun Jeon",
+        "Jeong-Uk Nam",
+        "Jisoo Kyoung",
+        "Yun Sung Woo"
       ],
-      "date": "2026-11-19",
-      "journal": "arXiv (Cornell University)",
-      "abstract_snippet": "Humanoid locomotion research has advanced rapidly on walking and running, but \\emph {object-mediated} locomotion, in which a robot must coordinate its body with a passive external object, remains difficult. One challenging task is skateboarding, which requires simultaneous interaction with the...",
-      "doi_url": "https://doi.org/10.48550/arxiv.2611.26054",
+      "date": "2026-11-27",
+      "journal": "Nanotechnology",
+      "abstract_snippet": "Multilayer graphene (MLG) is a promising membrane material for extreme ultraviolet (EUV) pellicles because it combines high optical transparency with outstanding mechanical properties. However, practical implementation requires precise control of graphene thickness and uniformity while maintaining...",
+      "doi_url": "https://doi.org/10.1088/1361-6528/aec173",
       "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Reinforcement Learning in Robotics",
-        "Robotic Locomotion and Control",
-        "Prosthetics and Rehabilitation Robotics"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W7237252366",
-      "title": "Drifting, Discriminating, and Directioning for Action Coordination in Higher-dimensional Action Space",
-      "authors": [
-        "Taisuke Kobayashi"
-      ],
-      "date": "2026-11-19",
-      "journal": "arXiv (Cornell University)",
-      "abstract_snippet": "This paper proposes a lightweight policy model to mitigate the difficulty of handling higher-dimensional action spaces in reinforcement learning (RL), alongside an algorithm to effectively train it. To address this, we focus on drifting models, which can implicitly represent complex distributions...",
-      "doi_url": "https://doi.org/10.48550/arxiv.2611.25385",
-      "citation_count": 0,
-      "open_access": true,
-      "category": "robo",
-      "topics": [
-        "Reinforcement Learning in Robotics",
-        "Adaptive Dynamic Programming Control",
-        "Artificial Intelligence in Games"
-      ]
-    },
-    {
-      "id": "https://openalex.org/W4385968210",
-      "title": "Learning from Hypervectors: A Survey on Hyperdimensional Encoding",
-      "authors": [
-        "Sercan Ayg\u00fcn",
-        "Mehran Shoushtari Moghadam",
-        "M. Hassan Najafi",
-        "Mohsen Imani"
-      ],
-      "date": "2026-11-19",
-      "journal": "ACM Computing Surveys",
-      "abstract_snippet": "Hyperdimensional computing (HDC) is an emerging computing paradigm that imitates the brain\u2019s structure to offer a powerful and efficient processing and learning model. In HDC, the data are encoded with long vectors, called hypervectors , which typically range from 1, 000 to 10, 000 in length. The...",
-      "doi_url": "https://doi.org/10.1145/3863975",
-      "citation_count": 69,
       "open_access": true,
       "category": "semi",
       "topics": [
-        "Cognitive Computing and Networks",
-        "Neural Networks and Applications",
-        "Advanced Memory and Neural Computing"
+        "Graphene research and applications",
+        "Advancements in Photolithography Techniques",
+        "2D Materials and Applications"
       ]
     },
     {
-      "id": "https://openalex.org/W4410133678",
-      "title": "Enabling gesture recognition on a resource-constrained device: a TinyML approach with envelope EMG data and real-time testing",
+      "id": "https://openalex.org/W7240217790",
+      "title": "Dual\u2010Ligand Engineered Zr 6 Clusters With Regulated Radical Behavior for High\u2010Resolution Lithography",
       "authors": [
-        "Mohsin Ali Shah",
-        "Masood Ahmad Arbab",
-        "S KHAN",
-        "Ansar Ullah"
+        "Min Zhang",
+        "Xiaofeng Gong",
+        "Wenzheng Li",
+        "Daohan Wang",
+        "Danhong Zhou"
       ],
-      "date": "2026-11-19",
-      "journal": "Journal of Edge Computing",
-      "abstract_snippet": "Gesture recognition from electromyography (EMG) is used to control prostheses and rehabilitation devices, but real-time classifiers must balance accuracy, latency, cost and computational load. This paper presents a tiny machine learning (TinyML) pipeline that classifies hand and arm gestures from...",
-      "doi_url": "https://doi.org/10.55056/jec.1092",
+      "date": "2026-11-27",
+      "journal": "Advanced Functional Materials",
+      "abstract_snippet": "Sensitivity and resolution are core metrics that reflect photoresist performance. Conventional single\u2010ligand zirconium\u2010based photoresists suffer from a trade\u2010off between these metrics, which remains a major bottleneck for performance optimization toward extreme ultraviolet (EUV) lithography. To...",
+      "doi_url": "https://doi.org/10.1002/adfm.79863",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Advancements in Photolithography Techniques",
+        "Photopolymerization techniques and applications",
+        "Two-Photon Absorption and Optical Limiting"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7204121315",
+      "title": "On-detector machine learning for beam-induced background rejection at a 10 TeV Muon collider",
+      "authors": [
+        "Daniel Abadjiev",
+        "Eliza Howard",
+        "Tsz Ngong You",
+        "Ryan Michaud",
+        "B. R. Roberts"
+      ],
+      "date": "2026-11-27",
+      "journal": "Machine Learning Science and Technology",
+      "abstract_snippet": "A 10 TeV Muon Collider is a compelling candidate for a future energy-frontier facility, offering unprecedented opportunities to explore the fundamental laws of particle physics. Muon decays in the collider ring produce intense beam-induced background (BIB) that can overwhelm detector occupancy and...",
+      "doi_url": "https://doi.org/10.1088/2632-2153/aebcc0",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Particle Detector Development and Performance",
+        "Particle physics theoretical and experimental studies",
+        "Particle accelerators and beam dynamics"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240219027",
+      "title": "An Energy-Efficient Dynamic Task Scheduling Algorithm for Green Cloud Computing and Mobile Edge Networks",
+      "authors": [
+        "Priyanshu Singh"
+      ],
+      "date": "2026-11-27",
+      "journal": "Mathematics for Applications",
+      "abstract_snippet": "The growth of mobile applications and connected devices has pushed computation toward a continuum that spans devices, edge servers, and cloud data centers. Scheduling tasks across this continuum determines both the delay experienced by users and the energy consumed by devices and servers, yet the...",
+      "doi_url": "https://doi.org/10.66838/ma.256",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "IoT and Edge/Fog Computing",
+        "Cloud Computing and Resource Management",
+        "Energy Efficiency in Computing"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240224002",
+      "title": "Medical video analysis with deep learning: a systematic review of segmentation, classification and object detection tasks",
+      "authors": [
+        "Emre Doruk",
+        "Oktay Y\u0131ld\u0131z"
+      ],
+      "date": "2026-11-27",
+      "journal": "Pamukkale University Journal of Engineering Sciences",
+      "abstract_snippet": "Medical image analysis, particularly in modalities such as ultrasound and endoscopy, is a subject of ongoing research, constantly updated by the development of deep learning techniques. However, much of the current research in this field focuses on static images that lack spatial and temporal...",
+      "doi_url": "https://doi.org/10.65206/pajes.99098",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Medical Image Segmentation Techniques",
+        "Advanced Neural Network Applications",
+        "Artificial Intelligence in Healthcare and Education"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W4417246796",
+      "title": "Learning in spiking neural networks with a calcium-based Hebbian rule for spike-timing-dependent plasticity *",
+      "authors": [
+        "Willian Soares Gir\u00e3o",
+        "Nicoletta Risi",
+        "Caroline Geisler",
+        "Elisabetta Chicca"
+      ],
+      "date": "2026-11-27",
+      "journal": "Neuromorphic Computing and Engineering",
+      "abstract_snippet": "Understanding how biological neural networks are shaped via local plasticity mechanisms can lead to self-adaptive information processing systems based on mixed-signal full-custom CMOS chips, which promise to mitigate some of the current roadblocks in edge computing systems. While biology makes use...",
+      "doi_url": "https://doi.org/10.1088/2634-4386/ae978d",
       "citation_count": 2,
       "open_access": true,
       "category": "semi",
       "topics": [
-        "Muscle activation and electromyography studies",
-        "Hand Gesture Recognition Systems",
-        "Context-Aware Activity Recognition Systems"
+        "Advanced Memory and Neural Computing",
+        "Neural dynamics and brain function",
+        "Neural Networks and Applications"
       ]
     },
     {
-      "id": "https://openalex.org/W7169050271",
-      "title": "Photonic Ising machines towards and beyond a million spins",
+      "id": "https://openalex.org/W7134035077",
+      "title": "Spectral dynamics reservoir computing: High-performance neuromorphic computation from coarse spectra",
       "authors": [
-        "Abdul Rahim Aadhi",
-        "Nayem Al Kayed",
-        "Tristan Austin",
-        "Charles St-Arnault",
-        "Nir Rotenberg"
+        "Jiaxuan Chen",
+        "Ryo Iguchi",
+        "Sota Hikasa",
+        "Takashi TSUCHIYA"
       ],
-      "date": "2026-11-19",
-      "journal": "Nature Reviews Physics",
-      "abstract_snippet": "",
-      "doi_url": "https://doi.org/10.1038/s42254-026-01010-y",
+      "date": "2026-11-27",
+      "journal": "Science Advances",
+      "abstract_snippet": "Physical reservoir computing (PRC) uses material dynamics to perform non-von Neumann neuromorphic computation, yet how to exploit information in the materials remains critical for advancing real-time practical applications. Although many physical materials intrinsically exhibit nonlinear...",
+      "doi_url": "https://doi.org/10.1126/sciadv.aei3204",
       "citation_count": 2,
       "open_access": true,
       "category": "semi",
       "topics": [
         "Neural Networks and Reservoir Computing",
-        "Quantum Computing Algorithms and Architecture",
-        "Semiconductor Lasers and Optical Devices"
+        "Advanced Memory and Neural Computing",
+        "DNA and Biological Computing"
       ]
     },
     {
-      "id": "https://openalex.org/W7236652213",
-      "title": "Direction-Aware Timing Modeling for Reinforcement-Learning-Based Clock Arrival Time Optimization in Power-Integrity-Aware Physical Design",
+      "id": "https://openalex.org/W7169688407",
+      "title": "Self-Organized Defect Clustering and Concentration-Dependent Vacancy Diffusion in MoS2",
       "authors": [
-        "Cankun HUANG",
-        "Jiangxia Deng",
-        "Hailuan Liu",
-        "Guorui Feng",
-        "Lingyan Fan"
+        "Aaron Fl\u00f6totto",
+        "Benjamin Spetzler",
+        "Martin Ziegler",
+        "Erich Runge",
+        "Christian Dre\u00dfler"
       ],
-      "date": "2026-11-19",
-      "journal": "ACM Transactions on Design Automation of Electronic Systems",
-      "abstract_snippet": "Dynamic IR-drop induced by large-scale synchronous register switching has become a critical power-integrity challenge in modern high-performance ICs. Highly balanced clock networks can trigger simultaneous switching, causing transient current surges, localized voltage drops, timing-margin loss, and...",
-      "doi_url": "https://doi.org/10.1145/3864457",
+      "date": "2026-11-27",
+      "journal": "ACS Materials Letters",
+      "abstract_snippet": "Defect migration is crucial for the functional behavior of transition-metal dichalcogenide-based devices, such as MoS2 memristors and memtransistors. Sulfur-vacancy migration has been shown to govern the memristive behavior of MoS2. According to recent atomistic simulations, sulfur vacancies...",
+      "doi_url": "https://doi.org/10.1021/acsmaterialslett.6c00965",
+      "citation_count": 1,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "2D Materials and Applications",
+        "Advanced Memory and Neural Computing",
+        "Machine Learning in Materials Science"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7225782170",
+      "title": "In-sensor computing paradigms for neuromorphic motion vision",
+      "authors": [
+        "Jiangyue Tao",
+        "Yuda Zhao"
+      ],
+      "date": "2026-11-27",
+      "journal": "Science and Technology of Advanced Materials",
+      "abstract_snippet": "Motion perception is fundamental to autonomous systems and requires the extraction of position, direction, velocity, and acceleration from dynamic visual scenes. Conventional frame-based sensors, silicon event cameras, and position-sensitive detectors provide established solutions, but data...",
+      "doi_url": "https://doi.org/10.1080/14686996.2026.2762641",
       "citation_count": 0,
       "open_access": true,
       "category": "semi",
       "topics": [
-        "VLSI and FPGA Design Techniques",
-        "Low-power high-performance VLSI design",
-        "Analog and Mixed-Signal Circuit Design"
+        "Advanced Memory and Neural Computing",
+        "Neural Networks and Reservoir Computing",
+        "CCD and CMOS Imaging Sensors"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240211904",
+      "title": "Low\u2010Power Analog CMOS Implementation of a Spiking Neural Network for Reservoir Computing Applications",
+      "authors": [
+        "Satoshi Moriya",
+        "Hideaki Yamamoto",
+        "Shigeo Sato"
+      ],
+      "date": "2026-11-27",
+      "journal": "Electrical Engineering in Japan",
+      "abstract_snippet": "With the rapid growth of deep neural networks, the increasing power consumption of AI hardware has become a critical issue, especially for edge devices that require real\u2010time processing under strict energy constraints. In this context, spiking neural networks (SNNs) have attracted attention because...",
+      "doi_url": "https://doi.org/10.1002/eej.70057",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Advanced Memory and Neural Computing",
+        "Analog and Mixed-Signal Circuit Design",
+        "Neural Networks and Reservoir Computing"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240225459",
+      "title": "Enhancing synaptic performance in organic electrochemical synaptic transistors: from fundamental mechanisms to device engineering and applications",
+      "authors": [
+        "Jeongwoo Lee",
+        "Seungjun Woo",
+        "Hyunwook Kim",
+        "Boesung Kwon",
+        "Joon Hak Oh"
+      ],
+      "date": "2026-11-27",
+      "journal": "Advances in Industrial and Engineering Chemistry",
+      "abstract_snippet": "The rapid growth of artificial intelligence has exposed the energy and latency costs of the von Neumann bottleneck, motivating the development of neuromorphic hardware that, like the brain, co-locates information storage and processing within the same physical elements. Beyond computing, this...",
+      "doi_url": "https://doi.org/10.1007/s44405-026-00064-x",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Advanced Memory and Neural Computing",
+        "Conducting polymers and applications",
+        "Ferroelectric and Negative Capacitance Devices"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240229086",
+      "title": "SpikeShield: Adversarial Robustness in Neuromorphic Computing for Edge Security via Temporal Attack Taxonomy and Hardware-Aware Defence",
+      "authors": [
+        "Ezekiel Ologunde"
+      ],
+      "date": "2026-11-27",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "abstract_snippet": "Neuromorphic computing platforms---Intel Loihi-2~, IBM NorthPole~, BrainChip Akida~, and SpiNNaker 2~---are emerging as low-power, event-driven substrates for edge intelligence, with deployments increasing in security-critical contexts (continuous biometric authentication, always-on anomaly...",
+      "doi_url": "https://doi.org/10.5281/zenodo.24581222",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Adversarial Robustness in Machine Learning",
+        "Security and Verification in Computing",
+        "Advanced Memory and Neural Computing"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240230314",
+      "title": "First-spike latency errors may distort spatiotemporal response patterns in a rapidly adapting afferent model",
+      "authors": [
+        "Takumi Hamazaki",
+        "Toru HAMASAKI",
+        "Masami Iwamoto"
+      ],
+      "date": "2026-11-27",
+      "journal": "Frontiers in Computational Neuroscience",
+      "abstract_snippet": "Introduction Rapidly adapting type 1 (RA) afferent neurons are thought to support tactile perception through precise spike timing. Accordingly, RA computational models and artificial mechanoreceptors should reproduce this timing accurately, yet the required temporal precision remains unclear. This...",
+      "doi_url": "https://doi.org/10.3389/fncom.2026.2031299",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Tactile and Sensory Interactions",
+        "Neural dynamics and brain function",
+        "Motor Control and Adaptation"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240244204",
+      "title": "Multi\u2010Node Reservoir Computing With a 2D Ferroelectric\u2010Integrated Photonic Chip",
+      "authors": [
+        "Xiangxin Gong",
+        "Jeremy Leong",
+        "Sanika Inamdar",
+        "Minho Kim",
+        "Ruihuan Duan"
+      ],
+      "date": "2026-11-27",
+      "journal": "Advanced Functional Materials",
+      "abstract_snippet": "Recurrent neural networks (RNNs) are powerful for sequential data processing, but training through long\u2010sequence backpropagation is computationally costly. Reservoir computing (RC) reduces this burden by fixing reservoir dynamics and training only a linear readout, relying on nonlinearity and...",
+      "doi_url": "https://doi.org/10.1002/adfm.79862",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Neural Networks and Reservoir Computing",
+        "Advanced Memory and Neural Computing",
+        "Photonic and Optical Devices"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240246779",
+      "title": "A Hybrid Rule-Based and Machine Learning Framework for Detecting Data Quality Anomalies in Electronic Health Records",
+      "authors": [
+        "Sainath Reddy"
+      ],
+      "date": "2026-11-27",
+      "journal": "Street Art & Urban Creativity",
+      "abstract_snippet": "Data quality anomalies in electronic health records, including impossible values, unit errors, inconsistent fields, copied-forward results, calibration drift, and duplicates, corrupt research, quality measurement, and the machine learning models built on the data. Rule-based checks are transparent...",
+      "doi_url": "https://doi.org/10.66838/sauc.6568",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Anomaly Detection Techniques and Applications",
+        "Data Quality and Management",
+        "Electronic Health Records Systems"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240250296",
+      "title": "Reservoir computing with driven limit cycle oscillators",
+      "authors": [
+        "Thanos Kalogeropoulos"
+      ],
+      "date": "2026-11-27",
+      "journal": "DSpace - NTUA (National Technical University of Athens)",
+      "abstract_snippet": "Reservoir Computing (RC) is a machine-learning framework in which the nonlinear dynamics of the internal computational system remain fixed and training is restricted to a linear readout. This considerably reduces training complexity and makes RC particularly attractive for physical implementations,...",
+      "doi_url": "https://doi.org/10.26240/heal.ntua.33982",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Neural Networks and Reservoir Computing",
+        "Advanced Memory and Neural Computing",
+        "Nonlinear Dynamics and Pattern Formation"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240534208",
+      "title": "Sharp\u2010Interface NbO x /HfO 2 Bilayer Memristor Enabling Multilevel States and Synaptic Plasticity for Neuromorphic Computing",
+      "authors": [
+        "Muhammad Wajid Zulfiqar",
+        "Rimsha Zulfiqar",
+        "Sobia Nisar",
+        "Rana Faryad Ali",
+        "Abdul Rehman"
+      ],
+      "date": "2026-11-27",
+      "journal": "Advanced Functional Materials",
+      "abstract_snippet": "Transistor scaling constraints have driven CMOS architecture to physical and energy limits. Addressing this bottleneck demands memory devices integrating non\u2010volatility, analog tunability, and ultra\u2010low power operation. These attributes are essential for realizing energy\u2010efficient computing...",
+      "doi_url": "https://doi.org/10.1002/adfm.79872",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Advanced Memory and Neural Computing",
+        "Ferroelectric and Negative Capacitance Devices",
+        "Phase-change materials and chalcogenides"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240550468",
+      "title": "PEDOT:PSS and P3HT at Aqueous Interfaces: Linking Bioelectronic Coupling and Neuromorphic Function",
+      "authors": [
+        "Giuseppe Ciccone",
+        "Matteo Boggiatto",
+        "Luisa Petti"
+      ],
+      "date": "2026-11-27",
+      "journal": "Advanced Functional Materials",
+      "abstract_snippet": "Dynamic interfacial phenomena are increasingly recognized as a fundamental concept that links bioelectronic signal transduction and adaptive neuromorphic behavior. This perspective arises from the convergence of electrochemistry and organic electronics, in which conjugated polymers (CPs), a...",
+      "doi_url": "https://doi.org/10.1002/adfm.79287",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "semi",
+      "topics": [
+        "Conducting polymers and applications",
+        "Organic Electronics and Photovoltaics",
+        "Advanced Memory and Neural Computing"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240209967",
+      "title": "China, Rare Earths and Critical Minerals: The Security of the Supply Chain",
+      "authors": [
+        "June Teufel Dreyer"
+      ],
+      "date": "2026-11-27",
+      "journal": "Routledge eBooks",
+      "abstract_snippet": "This book examines how, over the course of several decades, China has built an integrated system for the mining, refining, and manufacture of rare earths and critical minerals. Addressing concerns regarding China\u2019s increasingly assertive international posture, including its ability to manipulate...",
+      "doi_url": "https://doi.org/10.4324/9781042040155",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "COVID-19, Geopolitics, Technology, Migration",
+        "Global Energy Security and Policy",
+        "Extraction and Separation Processes"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240222290",
+      "title": "Luminescent Silk Composites: From Biological Incorporation to Engineered Functional Coatings",
+      "authors": [
+        "Seohan Yun",
+        "Junyong Park"
+      ],
+      "date": "2026-11-27",
+      "journal": "Advanced Functional Materials",
+      "abstract_snippet": "Silk fibroin (SF) is a renewable and processable biopolymer whose optical, interfacial, and film\u2010forming properties provide a versatile matrix for luminescent functional materials. This Review examines how luminescent functionality is introduced into silk and, more importantly, how emitter\u2013SF...",
+      "doi_url": "https://doi.org/10.1002/adfm.79921",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "Silk-based biomaterials and applications",
+        "Luminescence Properties of Advanced Materials",
+        "Dyeing and Modifying Textile Fibers"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240229664",
+      "title": "Regional Security, Policy Transformation, and Economic Development Between China and Malaysia: Do China\u2019s Geopolitical Governance and Policy Impartiality Matter for Malaysia\u2019s Economic Development?",
+      "authors": [
+        "Kok Fay Chin"
+      ],
+      "date": "2026-11-27",
+      "journal": "Chinese Economy",
+      "abstract_snippet": "The United States (US) under the Trump 2.0 administration is increasingly perceived as an unreliable partner by traditional allies due to a shift toward unilateralism, unpredictable foreign policy, and transactional diplomacy. As the Trump 2.0 approach has strained international trust, the Xi...",
+      "doi_url": "https://doi.org/10.1080/10971475.2026.2769568",
+      "citation_count": 0,
+      "open_access": false,
+      "category": "supply",
+      "topics": [
+        "COVID-19, Geopolitics, Technology, Migration",
+        "Global Political and Economic Relations",
+        "International Relations and Foreign Policy"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240250228",
+      "title": "CHARACTERISTICS OF JAPANESE, CHINESE, AND SOUTH KOREAN BUSINESS MANAGEMENT MODELS AND THEIR IMPACT ON GLOBAL COMPETITIVENESS",
+      "authors": [
+        "Maka O. Sosanidze",
+        "Nanuli Kokashvili",
+        "Lali T. Osadze",
+        "N.M. Orjonikidze"
+      ],
+      "date": "2026-11-27",
+      "journal": "\u0413\u0420\u0410\u0410\u041b\u042c \u041d\u0410\u0423\u041a\u0418",
+      "abstract_snippet": "This article analyses the characteristics of the Japanese, Chinese and South Korean models of business management in the context of globalisation and technological change. The aim of the study is to identify differences in decision-making mechanisms, human resource management, control systems and...",
+      "doi_url": "https://doi.org/10.36074/grail-of-science.27.11.2026.014",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "Global and Cross-Cultural Management",
+        "Asian Industrial and Economic Development",
+        "Management and Organizational Practices"
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7240545786",
+      "title": "Real-Time Environmental Monitoring of a Community-Scale Waste Incinerator Using an Iot-Enabled Multi-Sensor System",
+      "authors": [
+        "Aam Amaningsih Jumhur",
+        "Kevin Abdilah"
+      ],
+      "date": "2026-11-27",
+      "journal": "International Journal of Research and Innovation in Applied Science",
+      "abstract_snippet": "Community-scale incinerators require continuous environmental surveillance because combustion conditions and gaseous emissions vary rapidly. This study developed an IoT-enabled multi-sensor platform integrating an ESP32, K-type thermocouple/MAX6675, MQ-7, MQ-135, and MQ-136 sensors with ThingSpeak...",
+      "doi_url": "https://doi.org/10.51584/ijrias.2026.11sp140021",
+      "citation_count": 0,
+      "open_access": true,
+      "category": "supply",
+      "topics": [
+        "Air Quality Monitoring and Forecasting",
+        "Arduino and IoT Applications",
+        "Advanced Sensor and Control Systems"
       ]
     }
   ]
