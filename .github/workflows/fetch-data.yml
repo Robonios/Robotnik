@@ -22,6 +22,10 @@ on:
         description: 'One-off: record native closes for stored bars that predate them (fetches each non-US history once), then convert at reference rates.'
         type: boolean
         default: false
+      rebuild_histories:
+        description: 'Comma-separated tickers whose stored history to rebuild in full from source (checked against the second vendor; see check_history_integrity.py).'
+        type: string
+        default: ''
 
 jobs:
   # (live-prices intraday job removed at MarketStack cutover — EODHD, not displayed)
@@ -177,6 +181,16 @@ jobs:
       # Counts only in the log.
       - name: Convert stored history at reference rates
         run: python scripts/run_step.py -- python scripts/convert_history_fx.py ${{ (github.event_name == 'workflow_dispatch' && inputs.backfill_native_closes) && '--backfill-native' || '' }}
+
+      # Dispatch only: replace the named members' stored histories with their source's
+      # full history at reference rates, after checks (no split-like step; agreement with
+      # the second vendor). A rejected rebuild writes nothing and does not stop the run.
+      - name: Rebuild listed histories from source
+        if: github.event_name == 'workflow_dispatch' && inputs.rebuild_histories != ''
+        continue-on-error: true
+        env:
+          TICKERS: ${{ inputs.rebuild_histories }}
+        run: python scripts/run_step.py -- python scripts/check_history_integrity.py --rebuild "$TICKERS" --apply
 
       # Persist the refreshed + backfilled history (and market_caps kept-stale carry-
       # over) for the next run. Runs before calculate_index, so a later index failure

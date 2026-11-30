@@ -1,0 +1,7 @@
+{
+  "_meta": {
+    "purpose": "Index members whose stored history the weekly check (scripts/check_history_integrity.py) reports but does not fail, each with its reason and the date the acknowledgement lapses. Hand-maintained; acknowledge only a finding whose cause is understood and whose fix is scheduled or not needed.",
+    "updated": "2026-11-29",
+    "fields": "ticker: {reason, until (YYYY-MM-DD)}"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "purpose": "Splits whose seam the stored price history may still carry: scripts/repair_history_seams.py finds the one unreverted step of about 1/factor before each ex-date and divides the bars before it by the factor. Hand-maintained; add a split only once its ex-date and ratio are checked against the exchange's notice.",
-    "updated": "2026-11-23",
+    "updated": "2026-11-29",
     "fields": "ticker (registry id), ex_date (first day of trading in the split shares), factor (new shares per old share), source"
   },
   "splits": [
@@ -28,6 +28,12 @@
       "ex_date": "2026-11-19",
       "factor": 5,
       "source": "Osaka Exchange, adjustment of securities options (Keyence, 1:5 stock split; trading in the split shares from 19 November 2026): https://www.jpx.co.jp/english/news/2020/20260105-01.html"
+    },
+    {
+      "ticker": "KLAC",
+      "ex_date": "2026-06-12",
+      "factor": 10,
+      "source": "OCC information memo #58941, 11 May 2026 (KLA Corporation, 10-for-1 stock split, ex-date 12 June 2026): https://www.miaxglobal.com/sites/default/files/alert-files/KLAC_Split_58941.pdf; KLA 8-K of 7 May 2026: https://www.sec.gov/Archives/edgar/data/0000319201/000119312526212093/d116682d8k.htm"
     }
   ]
 }
