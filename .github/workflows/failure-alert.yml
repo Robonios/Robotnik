@@ -43,6 +43,9 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           STARTED: ${{ github.event.workflow_run.run_started_at }}
+          OWNER: ${{ github.repository_owner }}
+        # The issue is assigned to the repository's owner, which makes it a participating
+        # notification: GitHub Mobile pushes it to the owner's phone as well as by email.
         run: |
           set -euo pipefail
           title="Failed: $NAME"
@@ -64,5 +67,5 @@ jobs:
           if [ -n "$open" ]; then
             gh api "repos/$REPO/issues/$open/comments" -X POST -f body="$body" > /dev/null
           else
-            gh api "repos/$REPO/issues" -X POST -f title="$title" -f body="$body" > /dev/null
+            gh api "repos/$REPO/issues" -X POST -f title="$title" -f body="$body" -f "assignees[]=$OWNER" > /dev/null
           fi
