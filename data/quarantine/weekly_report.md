@@ -1,6 +1,6 @@
 # Robotnik Data Quality — Weekly Report
-**Generated:** 23-Nov-2026 03:29 UTC
-**Period:** 16-Nov to 23-Nov-2026
+**Generated:** 30-Nov-2026 03:56 UTC
+**Period:** 23-Nov to 30-Nov-2026
 
 ## 🟢 Ready for Reinstatement
 No entities ready for reinstatement.
@@ -15,8 +15,7 @@ No entities quarantined.
 No new candidates this week.
 
 ## 📊 Index-Side Quarantine Events This Week
-- 2026-11-17: **DVLT** — index-side validation
-- 2026-11-19: **6861 JP** — index-side validation
+- 2026-11-24: **DVLT** — index-side validation
 
 ## 📋 Fetcher Rejection Summary (7 days)
 No rejection log found.
