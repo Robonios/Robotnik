@@ -18,13 +18,13 @@ Served-data rule: while the repository is public, every tracked file is public o
 
 ## Directory map (verified 2026-07-03)
 
-Root `*.html` — one page each: `index` (the public front door, light theme, task 2b), `assets` (placeholder), `funding`, `research`, `intelligence`, `thesis`, `about`, `news`, `report-1Q26`, `recreation`/`tetris`, plus `portfolio`, `signals`, `commodities`, which are noindex redirect stubs since task 2a.
+Root `*.html` — one page each: `index` (the public front door, light theme, task 2b; simplified on 6 December 2026 to a short overview: what Robotnik does, who it is for, the coverage map, the methods and a request-access close, with no index levels or returns), `assets` (placeholder), `funding`, `research`, `intelligence`, `thesis`, `about`, `news`, `report-1Q26`, `recreation`/`tetris`, plus `portfolio`, `signals`, `commodities`, which are noindex redirect stubs since task 2a.
 
 - `assets/robot/` — the front door's robot: three WebP layers and `robot.json`, which positions them.
 
 - `js/` — frontend modules:
   - `nav.js` — sidebar nav, footer and global search, injected on every page with `#nav-container`, which is every page but the front door (nav-item table at top); the request-access form (`openEarlyAccess`) is built on every page
-  - `front-door.js` — front-door controller: the index tiles and index-family rows from `data/index/index_summary.json`, the stack map from its `stack` section, and the robot
+  - `front-door.js` — front-door controller: the stack map from the `stack` section of `data/index/index_summary.json` (member counts only), the tier marquee, the robot and the request-access buttons
   - `index-chart.js` — reusable index-series chart (source `data/index/index_summary.json`)
   - `funding.js` — Funding Ops page (reads `data/funding/` + `private_capital_index.json`)
   - `research.js`, `frontier-conditions.js` — research index and frontier-conditions widget
@@ -68,7 +68,6 @@ Root `*.html` — one page each: `index` (the public front door, light theme, ta
 
 ## Known placeholders
 
-- `index.html` — the event trace on the stack map is illustrative until `events.json` (task 3b) supplies a real event, and the walkthrough video is a placeholder.
 - `assets.html` — placeholder page (per-asset profiles in development); the retired screener is in git history and in the private preview repo (`archive/public-site/assets-screener/`).
 - `portfolio.html`, `signals.html`, `commodities.html` — noindex redirect stubs since task 2a, out of the nav and the sitemap. `recreation.html` — retired.
 

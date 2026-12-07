@@ -1,6 +1,7 @@
-/* Robotnik front door (index.html), from approved mock v6 of 27 October 2026.
+/* Robotnik front door (index.html), from approved mock v6 of 27 October 2026, simplified
+   on 6 December 2026.
    A light page: the product keeps the dark theme in css/style.css, which this page
-   does not load. The waitlist form comes from js/nav.js and styles itself. */
+   does not load. The request-access form comes from js/nav.js and styles itself. */
 :root{
   --bg:#ECEBE6;--cell:#F4F3EF;--cell-2:#FAF9F6;--line:#D2CFC6;--line-2:#B9B5AB;
   --ink:#121418;--ink-2:#3E434C;--mute:#62666C;--faint:#979BA2;
@@ -25,6 +26,7 @@ button{font:inherit;color:inherit}
 .band{display:grid;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .band>*{background:var(--bg);min-width:0}
 .c8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s8{grid-column:span 8}
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--ink);margin:0}
 .eyebrow::before{content:'';width:8px;height:8px;background:var(--ink);flex:none}
@@ -75,38 +77,6 @@ button{font:inherit;color:inherit}
 .robot:focus-visible{outline-offset:-6px}
 @media(hover:hover) and (pointer:fine){.stage:has(.robot:hover) .hint{color:var(--ink)}}
 
-/* index tiles */
-.ihead{grid-template-columns:repeat(8,minmax(0,1fr))}
-.ihead>div{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;font-size:13px;color:var(--mute)}
-.ihead .end{justify-content:flex-end}
-.ihead .eyebrow{font-size:13px}
-.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
-.tile{position:relative;display:grid;grid-template-rows:auto auto auto 1fr;padding:18px 22px 0;min-height:176px;cursor:pointer;transition:background 160ms ease}
-.tile .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.tile .nm{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tile .cd{font-size:12.5px;color:var(--mute);white-space:nowrap}
-.tile .v{font-size:30px;line-height:1.1;margin-top:14px;letter-spacing:-.02em}
-.tile .ch{font-size:14px;margin-top:6px;display:flex;align-items:baseline;gap:8px}
-.tile .ch i{font-style:normal;font-family:var(--disp);font-size:12.5px;color:var(--mute)}
-.tile.up .ch span{color:var(--up)}.tile.dn .ch span{color:var(--dn)}
-.tile svg{align-self:end;display:block;width:calc(100% + 44px);margin:12px -22px 0;height:52px}
-.tile{--k:var(--mute)}.tile.up{--k:var(--up)}.tile.dn{--k:var(--dn)}
-.tile .ln{fill:none;stroke:var(--k);stroke-width:1.6;vector-effect:non-scaling-stroke}
-.tile .ar{fill:var(--k);opacity:.1}
-.tile .go{position:absolute;right:20px;bottom:62px;font-size:13px;font-weight:500;opacity:0;transform:translateX(-4px);transition:opacity 160ms ease,transform 200ms var(--ease)}
-@media(hover:hover) and (pointer:fine){.tile:hover{background:var(--cell-2)}.tile:hover .go{opacity:1;transform:none}}
-.tile:active{background:var(--cell)}
-.tile:focus-visible{outline-offset:-2px}
-.tile .ch .na{color:var(--mute)}
-/* a stale index keeps its last value, marked delayed with its age (index_summary.json freshness_rule) */
-.tile.stale .ch{flex-wrap:wrap;row-gap:4px}
-.dl{font-family:var(--disp);font-weight:600;font-size:11.5px;color:var(--ink);background:color-mix(in srgb,var(--brand) 42%,var(--cell));padding:1px 6px;white-space:nowrap}
-
-/* facts */
-.facts>div{padding:30px 24px 32px}
-.facts .big{font-variant-numeric:tabular-nums;font-size:clamp(34px,3.2vw,46px);font-weight:600;letter-spacing:-.035em;line-height:1}
-.facts .lab{font-family:var(--body);font-size:14.5px;line-height:1.5;color:var(--mute);margin-top:12px;max-width:30ch}
-
 /* marquee of the eight tiers */
 .marq{overflow:hidden;white-space:nowrap;padding:26px 0;background:var(--bg)}
 .marq .track{display:inline-flex;gap:56px;padding-left:56px;animation:marq 70s linear infinite}
@@ -144,15 +114,6 @@ button{font:inherit;color:inherit}
 .map .cell.thin::after{content:'';position:absolute;inset:8px;border:1.5px dashed var(--line-2);pointer-events:none}
 .map .cell.thin .n{font-size:13px;font-weight:500;color:var(--ink-2)}
 .map .cell.thin .u{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.3}
-.map .cell.hit{background:color-mix(in srgb,var(--brand) 42%,var(--cell));box-shadow:inset 0 0 0 2px var(--ink)}
-.map .cell.src{background:var(--brand);box-shadow:inset 0 0 0 2px var(--ink)}
-.map .tag{position:absolute;left:10px;bottom:10px;background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:600;padding:3px 7px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity 200ms ease,transform 260ms var(--ease)}
-.map.on .tag{opacity:1;transform:none}
-.trace{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.trace .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
-.map.on .trace .ln{stroke-dashoffset:0;transition:stroke-dashoffset 380ms var(--ease)}
-.trace .hd{fill:var(--ink);opacity:0}
-.map.on .trace .hd{opacity:1;transition:opacity 120ms ease}
 .mapfoot{grid-template-columns:repeat(8,minmax(0,1fr))}
 .mapfoot>div{padding:16px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .key{display:inline-flex;align-items:center;gap:8px}
@@ -160,40 +121,12 @@ button{font:inherit;color:inherit}
 .key .kf{background:color-mix(in srgb,var(--se) 14%,var(--cell));box-shadow:inset 0 0 0 1px var(--line)}
 .key .kt{border:1.5px dashed var(--line-2)}
 .key .ke{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
-.key .kh{background:color-mix(in srgb,var(--brand) 42%,var(--cell));box-shadow:inset 0 0 0 1.5px var(--ink)}
-.replay{margin-left:auto;border:0;background:none;padding:6px 0;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.replay:active{transform:scale(.97)}
-
-/* demo video */
-.video{position:relative;aspect-ratio:16/8;background:var(--cell);overflow:hidden;display:grid;place-items:center}
-.vposter{position:absolute;inset:12% 10% 20%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr);gap:6px;opacity:.6}
-.vposter i{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
-.vposter i.f{background:color-mix(in srgb,var(--se) 10%,var(--cell))}
-.vposter i.h{background:color-mix(in srgb,var(--brand) 40%,var(--cell));box-shadow:inset 0 0 0 1.5px var(--ink)}
-.play{position:relative;z-index:2;width:92px;height:92px;border:0;border-radius:50%;background:var(--brand);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(18,20,24,.12),0 12px 30px -12px rgba(18,20,24,.35);transition:transform 180ms var(--ease)}
-.play:active{transform:scale(.96)}
-@media(hover:hover) and (pointer:fine){.play:hover{transform:scale(1.04)}}
-.play svg{margin-left:5px}
-.vmeta{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute)}
-.vmeta b{color:var(--ink);font-weight:500}
 
 /* steps */
 .steps>div{padding:30px 24px 36px}
 .steps .k{font-family:var(--num);font-size:13px;color:var(--mute)}
 .steps h3{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:44px 0 10px;line-height:1.2}
 .steps p{font-family:var(--body);font-size:15.5px;line-height:1.55;color:var(--ink-2);margin:0}
-
-/* index family */
-.fam .row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,2fr) minmax(0,2fr);gap:24px;align-items:baseline;padding:22px 24px;background:var(--bg);transition:background 900ms ease}
-.fam .row.flash{background:color-mix(in srgb,var(--brand) 36%,var(--bg));transition:background 120ms ease}
-.fam .n{font-size:18px;font-weight:600;letter-spacing:-.01em}
-.fam .w{font-family:var(--body);font-size:15.5px;color:var(--ink-2)}
-.fam .c{font-size:14px;color:var(--mute)}
-.fam .x{text-align:right;font-size:15px}
-.fam .x span{display:block;font-size:13px}
-.fam .x .up{color:var(--up)}.fam .x .dn{color:var(--dn)}.fam .x .na{color:var(--mute)}
-.fam .x .dl{display:inline-block;margin-top:6px}
-.fam .row:focus-visible{outline-offset:-2px}
 
 /* methods */
 .lib a,.lib div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 24px;background:var(--bg);transition:background 150ms ease}
@@ -215,20 +148,20 @@ footer .brand{display:flex;font-size:15px}
 footer .brand i{width:10px;height:10px}
 .linkish{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
 
-/* the waitlist form (js/nav.js) is dark: give its focus ring the brand colour */
+/* the request-access form (js/nav.js) is dark: give its focus ring the brand colour */
 #early-access-modal :focus-visible{outline-color:var(--brand)}
 
 /* responsive */
 @media(max-width:1100px){
   :root{--pad:32px}
   .links a{padding:8px 8px;font-size:14px}
-  .tile{padding:16px 16px 0}.tile svg{width:calc(100% + 32px);margin:12px -16px 0}.tile .v{font-size:25px}.tile .cd{display:none}
 }
 @media(max-width:860px){
   :root{--pad:22px}
   body{padding:0}
   .frame{border:0}
-  .c8,.nav,.ihead,.mapfoot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c8,.nav,.mapfoot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c3{grid-template-columns:1fr}
   .s2,.s3,.s4,.s5,.s8{grid-column:span 2}
   .nav{height:64px}.nav .links{display:none}.nav .brand{grid-column:span 1}.nav .cta{grid-column:span 1;padding-right:12px}
   .nav .btn{height:42px;padding:0 16px;font-size:14px}
@@ -237,35 +170,27 @@ footer .brand i{width:10px;height:10px}
   .hero .lede{margin-top:0;padding-top:24px;font-size:17px}
   .hero .stage{height:min(108vw,470px)}
   .hero h1{font-size:clamp(40px,8.4vw,64px)}
-  .ihead>div{padding:12px 20px;grid-column:span 1!important}.ihead>div:last-child{justify-content:flex-end}
   /* as wide as its tracks, so the hairlines and the pinned sector labels run the full scroll */
   .map{grid-template-columns:138px repeat(8,114px);min-width:0;width:max-content}
   .map .sl{position:sticky;left:0;z-index:2;padding:0 12px;font-size:13.5px;gap:8px}
-  .map .tag{font-size:11px;padding:3px 6px;left:8px;bottom:8px}.map>div:first-child{position:sticky;left:0;z-index:2}
+  .map>div:first-child{position:sticky;left:0;z-index:2}
   .stage .hint{display:none}
-  .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:1px}
-  .tiles::-webkit-scrollbar{display:none}
-  .tile{flex:0 0 min(66%,280px);scroll-snap-align:start;min-height:168px}
-  .facts.c8>div{grid-column:span 1}
   .marq{padding:18px 0}
   .shead>div{padding:48px var(--pad) 28px}.shead>div+div{padding-top:0}
   .mapfoot>div{grid-column:span 2}
   .steps.c8>div{grid-column:span 2}
   .steps h3{margin-top:22px}
-  .fam .row{grid-template-columns:1fr;gap:4px}.fam .x{text-align:left}
   .lib a,.lib div{flex-direction:column;gap:4px}.lib .k{margin-left:0;display:block}
   .close>.copy{min-height:0;padding:48px var(--pad)}
   .close .stage{height:360px}
   footer.band>div{grid-column:span 2}footer .l{justify-content:flex-start}
-  .video{aspect-ratio:4/3}
 }
 
-/* reduced motion: everything holds still. The robots keep their resting pose, the
-   trace shows its end state and the marquee stops. */
+/* reduced motion: everything holds still. The robots keep their resting pose and the
+   marquee stops. */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .btn:active,.play:active,.replay:active,.play:hover{transform:none!important}
-  .tile .go{transform:none}
+  .btn:active{transform:none!important}
   .robot{cursor:default}
   .stage .hint{display:none}
 }
