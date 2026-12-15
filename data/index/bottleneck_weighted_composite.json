@@ -4,8 +4,8 @@
   "status": "preliminary \u2014 directional signal only, not headline-publishable",
   "base_date": "2025-03-31",
   "base_value": 1000.0,
-  "current_value": 2601.47,
-  "current_date": "2026-12-11",
+  "current_value": 2570.33,
+  "current_date": "2026-12-14",
   "entity_count": 227,
   "rated_entity_count": 213,
   "rating_coverage_pct": 93.8,
@@ -36,14 +36,6 @@
       "weight_pct": 5.0
     },
     {
-      "ticker": "TSM",
-      "name": "TSMC ADR",
-      "sector": "Semiconductor",
-      "bottleneck_risk": "HIGH",
-      "multiplier": 2.5,
-      "weight_pct": 5.0
-    },
-    {
       "ticker": "AVGO",
       "name": "Broadcom",
       "sector": "Semiconductor",
@@ -52,8 +44,8 @@
       "weight_pct": 5.0
     },
     {
-      "ticker": "005930 KS",
-      "name": "Samsung Electronics",
+      "ticker": "TSM",
+      "name": "TSMC ADR",
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
@@ -65,6 +57,14 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
+      "weight_pct": 5.0
+    },
+    {
+      "ticker": "005930 KS",
+      "name": "Samsung Electronics",
+      "sector": "Semiconductor",
+      "bottleneck_risk": "HIGH",
+      "multiplier": 2.5,
       "weight_pct": 5.0
     },
     {
@@ -89,7 +89,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 4.1559
+      "weight_pct": 4.1044
     },
     {
       "ticker": "LIN",
@@ -97,7 +97,7 @@
       "sector": "Materials",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 3.4598
+      "weight_pct": 3.4415
     },
     {
       "ticker": "SIE GR",
@@ -105,7 +105,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 3.1952
+      "weight_pct": 3.1428
     },
     {
       "ticker": "ARM",
@@ -113,7 +113,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 2.5084
+      "weight_pct": 2.6035
     },
     {
       "ticker": "688825 C1",
@@ -121,7 +121,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": null,
       "multiplier": 1.0,
-      "weight_pct": 2.4146
+      "weight_pct": 2.4623
     },
     {
       "ticker": "AMAT",
@@ -129,7 +129,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 2.2039
+      "weight_pct": 2.0978
     },
     {
       "ticker": "LRCX",
@@ -137,7 +137,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 2.0392
+      "weight_pct": 1.9808
     },
     {
       "ticker": "AI FP",
@@ -145,7 +145,7 @@
       "sector": "Materials",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 1.8899
+      "weight_pct": 1.9159
     },
     {
       "ticker": "INTC",
@@ -153,15 +153,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 1.7354
-    },
-    {
-      "ticker": "KLAC",
-      "name": "KLA Corp",
-      "sector": "Semiconductor",
-      "bottleneck_risk": "MEDIUM",
-      "multiplier": 1.5,
-      "weight_pct": 1.6593
+      "weight_pct": 1.6742
     },
     {
       "ticker": "8035 JP",
@@ -169,7 +161,15 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 1.6051
+      "weight_pct": 1.6497
+    },
+    {
+      "ticker": "KLAC",
+      "name": "KLA Corp",
+      "sector": "Semiconductor",
+      "bottleneck_risk": "MEDIUM",
+      "multiplier": 1.5,
+      "weight_pct": 1.5976
     },
     {
       "ticker": "2454 TT",
@@ -177,7 +177,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 1.5085
+      "weight_pct": 1.4707
     },
     {
       "ticker": "TXN",
@@ -185,7 +185,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 1.506
+      "weight_pct": 1.4522
     },
     {
       "ticker": "QCOM",
@@ -193,7 +193,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 1.4926
+      "weight_pct": 1.4367
     },
     {
       "ticker": "SNPS",
@@ -201,7 +201,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 1.2379
+      "weight_pct": 1.2806
     },
     {
       "ticker": "CDNS",
@@ -209,15 +209,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 1.2307
-    },
-    {
-      "ticker": "NOC",
-      "name": "Northrop Grumman",
-      "sector": "Space",
-      "bottleneck_risk": "HIGH",
-      "multiplier": 2.5,
-      "weight_pct": 1.2063
+      "weight_pct": 1.2662
     },
     {
       "ticker": "MRVL",
@@ -225,7 +217,15 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 1.2006
+      "weight_pct": 1.2429
+    },
+    {
+      "ticker": "NOC",
+      "name": "Northrop Grumman",
+      "sector": "Space",
+      "bottleneck_risk": "HIGH",
+      "multiplier": 2.5,
+      "weight_pct": 1.2296
     },
     {
       "ticker": "6857 JP",
@@ -233,7 +233,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 1.0214
+      "weight_pct": 1.0416
     },
     {
       "ticker": "APD",
@@ -241,7 +241,7 @@
       "sector": "Materials",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 0.979
+      "weight_pct": 0.9749
     },
     {
       "ticker": "ADI",
@@ -249,7 +249,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 0.9765
+      "weight_pct": 0.9564
     },
     {
       "ticker": "ISRG",
@@ -257,7 +257,7 @@
       "sector": "Robotics",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 0.834
+      "weight_pct": 0.8541
     },
     {
       "ticker": "LITE",
@@ -265,7 +265,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 0.7786
+      "weight_pct": 0.8169
     },
     {
       "ticker": "7741 JP",
@@ -273,7 +273,7 @@
       "sector": "Materials",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 0.7524
+      "weight_pct": 0.7625
     },
     {
       "ticker": "LHX",
@@ -281,7 +281,7 @@
       "sector": "Space",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 0.7395
+      "weight_pct": 0.7497
     },
     {
       "ticker": "6861 JP",
@@ -289,15 +289,7 @@
       "sector": "Robotics",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 0.6611
-    },
-    {
-      "ticker": "ASX",
-      "name": "ASE Technology Holding ADR",
-      "sector": "Semiconductor",
-      "bottleneck_risk": "MEDIUM",
-      "multiplier": 1.5,
-      "weight_pct": 0.6173
+      "weight_pct": 0.6673
     },
     {
       "ticker": "2802 JP",
@@ -305,7 +297,15 @@
       "sector": "Materials",
       "bottleneck_risk": "CRITICAL",
       "multiplier": 4.0,
-      "weight_pct": 0.5831
+      "weight_pct": 0.5934
+    },
+    {
+      "ticker": "ASX",
+      "name": "ASE Technology Holding ADR",
+      "sector": "Semiconductor",
+      "bottleneck_risk": "MEDIUM",
+      "multiplier": 1.5,
+      "weight_pct": 0.5826
     },
     {
       "ticker": "4063 JP",
@@ -313,7 +313,7 @@
       "sector": "Materials",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 0.5507
+      "weight_pct": 0.5482
     },
     {
       "ticker": "6920 JP",
@@ -321,7 +321,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "CRITICAL",
       "multiplier": 4.0,
-      "weight_pct": 0.4825
+      "weight_pct": 0.5029
     },
     {
       "ticker": "COHR",
@@ -329,15 +329,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 0.4516
-    },
-    {
-      "ticker": "3037 TT",
-      "name": "Unimicron",
-      "sector": "Materials",
-      "bottleneck_risk": "HIGH",
-      "multiplier": 2.5,
-      "weight_pct": 0.4482
+      "weight_pct": 0.4525
     },
     {
       "ticker": "600111",
@@ -345,7 +337,15 @@
       "sector": "Materials",
       "bottleneck_risk": "CRITICAL",
       "multiplier": 4.0,
-      "weight_pct": 0.437
+      "weight_pct": 0.442
+    },
+    {
+      "ticker": "3037 TT",
+      "name": "Unimicron",
+      "sector": "Materials",
+      "bottleneck_risk": "HIGH",
+      "multiplier": 2.5,
+      "weight_pct": 0.4239
     },
     {
       "ticker": "5802 JP",
@@ -353,7 +353,7 @@
       "sector": "Materials",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 0.4105
+      "weight_pct": 0.4141
     },
     {
       "ticker": "MPWR",
@@ -361,7 +361,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 0.3966
+      "weight_pct": 0.3869
     },
     {
       "ticker": "IFX GR",
@@ -369,7 +369,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 0.3798
+      "weight_pct": 0.3775
     },
     {
       "ticker": "NXPI",
@@ -377,7 +377,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "LOW",
       "multiplier": 1.0,
-      "weight_pct": 0.3795
+      "weight_pct": 0.3725
     },
     {
       "ticker": "RKLB",
@@ -385,15 +385,7 @@
       "sector": "Space",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 0.3368
-    },
-    {
-      "ticker": "ENTG",
-      "name": "Entegris",
-      "sector": "Materials",
-      "bottleneck_risk": "HIGH",
-      "multiplier": 2.5,
-      "weight_pct": 0.3227
+      "weight_pct": 0.3668
     },
     {
       "ticker": "TER",
@@ -401,7 +393,15 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 0.3159
+      "weight_pct": 0.3193
+    },
+    {
+      "ticker": "ENTG",
+      "name": "Entegris",
+      "sector": "Materials",
+      "bottleneck_risk": "HIGH",
+      "multiplier": 2.5,
+      "weight_pct": 0.3149
     },
     {
       "ticker": "GFS",
@@ -409,7 +409,7 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "HIGH",
       "multiplier": 2.5,
-      "weight_pct": 0.3073
+      "weight_pct": 0.3041
     },
     {
       "ticker": "ALAB",
@@ -417,3566 +417,3566 @@
       "sector": "Semiconductor",
       "bottleneck_risk": "MEDIUM",
       "multiplier": 1.5,
-      "weight_pct": 0.293
+      "weight_pct": 0.3013
     }
   ],
   "weight_count_total": 227,
   "series": [
     {
       "date": "2021-05-07",
-      "value": 616.23
+      "value": 614.64
     },
     {
       "date": "2021-05-10",
-      "value": 600.3
+      "value": 598.9
     },
     {
       "date": "2021-05-11",
-      "value": 594.06
+      "value": 592.66
     },
     {
       "date": "2021-05-12",
-      "value": 573.9
+      "value": 572.62
     },
     {
       "date": "2021-05-13",
-      "value": 575.44
+      "value": 573.99
     },
     {
       "date": "2021-05-14",
-      "value": 591.35
+      "value": 589.86
     },
     {
       "date": "2021-05-17",
-      "value": 586.17
+      "value": 584.7
     },
     {
       "date": "2021-05-18",
-      "value": 587.32
+      "value": 585.85
     },
     {
       "date": "2021-05-19",
-      "value": 590.77
+      "value": 589.27
     },
     {
       "date": "2021-05-20",
-      "value": 600.97
+      "value": 599.44
     },
     {
       "date": "2021-05-21",
-      "value": 600.41
+      "value": 598.89
     },
     {
       "date": "2021-05-24",
-      "value": 608.26
+      "value": 606.67
     },
     {
       "date": "2021-05-25",
-      "value": 612.74
+      "value": 611.14
     },
     {
       "date": "2021-05-26",
-      "value": 613.92
+      "value": 612.35
     },
     {
       "date": "2021-05-27",
-      "value": 615.37
+      "value": 613.8
     },
     {
       "date": "2021-05-28",
-      "value": 621.88
+      "value": 620.3
     },
     {
       "date": "2021-06-01",
-      "value": 625.1
+      "value": 623.5
     },
     {
       "date": "2021-06-02",
-      "value": 626.29
+      "value": 624.66
     },
     {
       "date": "2021-06-03",
-      "value": 624.09
-    },
-    {
-      "date": "2021-06-04",
-      "value": 632.53
-    },
-    {
-      "date": "2021-06-07",
-      "value": 630.2
-    },
-    {
-      "date": "2021-06-08",
-      "value": 626.42
-    },
-    {
-      "date": "2021-06-09",
-      "value": 622.19
-    },
-    {
-      "date": "2021-06-10",
-      "value": 627.79
-    },
-    {
-      "date": "2021-06-11",
-      "value": 630.82
-    },
-    {
-      "date": "2021-06-14",
-      "value": 635.62
-    },
-    {
-      "date": "2021-06-15",
-      "value": 635.26
-    },
-    {
-      "date": "2021-06-16",
-      "value": 632.35
-    },
-    {
-      "date": "2021-06-17",
-      "value": 633.86
-    },
-    {
-      "date": "2021-06-18",
-      "value": 623.07
-    },
-    {
-      "date": "2021-06-21",
-      "value": 622.09
-    },
-    {
-      "date": "2021-06-22",
-      "value": 626.5
-    },
-    {
-      "date": "2021-06-23",
-      "value": 629.01
-    },
-    {
-      "date": "2021-06-24",
-      "value": 636.21
-    },
-    {
-      "date": "2021-06-25",
-      "value": 636.94
-    },
-    {
-      "date": "2021-06-28",
-      "value": 644.37
-    },
-    {
-      "date": "2021-06-29",
-      "value": 646.29
-    },
-    {
-      "date": "2021-06-30",
-      "value": 647.95
-    },
-    {
-      "date": "2021-07-01",
-      "value": 640.08
-    },
-    {
-      "date": "2021-07-02",
-      "value": 641.31
-    },
-    {
-      "date": "2021-07-06",
-      "value": 643.55
-    },
-    {
-      "date": "2021-07-07",
-      "value": 638.69
-    },
-    {
-      "date": "2021-07-08",
-      "value": 630.52
-    },
-    {
-      "date": "2021-07-09",
-      "value": 638.37
-    },
-    {
-      "date": "2021-07-12",
-      "value": 645.27
-    },
-    {
-      "date": "2021-07-13",
-      "value": 643.98
-    },
-    {
-      "date": "2021-07-14",
-      "value": 642.04
-    },
-    {
-      "date": "2021-07-15",
-      "value": 634.15
-    },
-    {
-      "date": "2021-07-16",
-      "value": 623.8
-    },
-    {
-      "date": "2021-07-19",
-      "value": 618.85
-    },
-    {
-      "date": "2021-07-20",
-      "value": 624.81
-    },
-    {
-      "date": "2021-07-21",
-      "value": 636.43
-    },
-    {
-      "date": "2021-07-22",
-      "value": 638.28
-    },
-    {
-      "date": "2021-07-23",
-      "value": 641.12
-    },
-    {
-      "date": "2021-07-26",
-      "value": 640.23
-    },
-    {
-      "date": "2021-07-27",
-      "value": 634.01
-    },
-    {
-      "date": "2021-07-28",
-      "value": 639.12
-    },
-    {
-      "date": "2021-07-29",
-      "value": 649.78
-    },
-    {
-      "date": "2021-07-30",
-      "value": 652.66
-    },
-    {
-      "date": "2021-08-02",
-      "value": 658.78
-    },
-    {
-      "date": "2021-08-03",
-      "value": 666.66
-    },
-    {
-      "date": "2021-08-04",
-      "value": 674.79
-    },
-    {
-      "date": "2021-08-05",
-      "value": 675.02
-    },
-    {
-      "date": "2021-08-06",
-      "value": 671.32
-    },
-    {
-      "date": "2021-08-09",
-      "value": 666.83
-    },
-    {
-      "date": "2021-08-10",
-      "value": 658.29
-    },
-    {
-      "date": "2021-08-11",
-      "value": 653.75
-    },
-    {
-      "date": "2021-08-12",
-      "value": 645.81
-    },
-    {
-      "date": "2021-08-13",
-      "value": 646.89
-    },
-    {
-      "date": "2021-08-16",
-      "value": 645.15
-    },
-    {
-      "date": "2021-08-17",
-      "value": 636.86
-    },
-    {
-      "date": "2021-08-18",
-      "value": 632.64
-    },
-    {
-      "date": "2021-08-19",
-      "value": 632.88
-    },
-    {
-      "date": "2021-08-20",
-      "value": 633.97
-    },
-    {
-      "date": "2021-08-23",
-      "value": 648.4
-    },
-    {
-      "date": "2021-08-24",
-      "value": 652.37
-    },
-    {
-      "date": "2021-08-25",
-      "value": 656.4
-    },
-    {
-      "date": "2021-08-26",
-      "value": 655.58
-    },
-    {
-      "date": "2021-08-27",
-      "value": 664.49
-    },
-    {
-      "date": "2021-08-30",
-      "value": 669.26
-    },
-    {
-      "date": "2021-08-31",
-      "value": 671.0
-    },
-    {
-      "date": "2021-09-01",
-      "value": 670.86
-    },
-    {
-      "date": "2021-09-02",
-      "value": 674.4
-    },
-    {
-      "date": "2021-09-03",
-      "value": 679.42
-    },
-    {
-      "date": "2021-09-07",
-      "value": 679.34
-    },
-    {
-      "date": "2021-09-08",
-      "value": 674.21
-    },
-    {
-      "date": "2021-09-09",
-      "value": 675.45
-    },
-    {
-      "date": "2021-09-10",
-      "value": 680.79
-    },
-    {
-      "date": "2021-09-13",
-      "value": 683.72
-    },
-    {
-      "date": "2021-09-14",
-      "value": 685.79
-    },
-    {
-      "date": "2021-09-15",
-      "value": 688.42
-    },
-    {
-      "date": "2021-09-16",
-      "value": 685.34
-    },
-    {
-      "date": "2021-09-17",
-      "value": 679.42
-    },
-    {
-      "date": "2021-09-20",
-      "value": 665.87
-    },
-    {
-      "date": "2021-09-21",
-      "value": 667.21
-    },
-    {
-      "date": "2021-09-22",
-      "value": 674.18
-    },
-    {
-      "date": "2021-09-23",
-      "value": 680.31
-    },
-    {
-      "date": "2021-09-24",
-      "value": 677.8
-    },
-    {
-      "date": "2021-09-27",
-      "value": 675.27
-    },
-    {
-      "date": "2021-09-28",
-      "value": 653.67
-    },
-    {
-      "date": "2021-09-29",
-      "value": 641.85
-    },
-    {
-      "date": "2021-09-30",
-      "value": 641.39
-    },
-    {
-      "date": "2021-10-01",
-      "value": 638.99
-    },
-    {
-      "date": "2021-10-04",
-      "value": 625.69
-    },
-    {
-      "date": "2021-10-05",
-      "value": 629.35
-    },
-    {
-      "date": "2021-10-06",
-      "value": 627.41
-    },
-    {
-      "date": "2021-10-07",
-      "value": 635.71
-    },
-    {
-      "date": "2021-10-08",
-      "value": 631.01
-    },
-    {
-      "date": "2021-10-11",
-      "value": 628.47
-    },
-    {
-      "date": "2021-10-12",
-      "value": 622.32
-    },
-    {
-      "date": "2021-10-13",
-      "value": 625.68
-    },
-    {
-      "date": "2021-10-14",
-      "value": 641.73
-    },
-    {
-      "date": "2021-10-15",
-      "value": 648.86
-    },
-    {
-      "date": "2021-10-18",
-      "value": 650.77
-    },
-    {
-      "date": "2021-10-19",
-      "value": 659.03
-    },
-    {
-      "date": "2021-10-20",
-      "value": 657.78
-    },
-    {
-      "date": "2021-10-21",
-      "value": 659.27
-    },
-    {
-      "date": "2021-10-22",
-      "value": 660.32
-    },
-    {
-      "date": "2021-10-25",
-      "value": 664.54
-    },
-    {
-      "date": "2021-10-26",
-      "value": 670.09
-    },
-    {
-      "date": "2021-10-27",
-      "value": 666.09
-    },
-    {
-      "date": "2021-10-28",
-      "value": 675.36
-    },
-    {
-      "date": "2021-10-29",
-      "value": 675.65
-    },
-    {
-      "date": "2021-11-01",
-      "value": 683.25
-    },
-    {
-      "date": "2021-11-02",
-      "value": 690.82
-    },
-    {
-      "date": "2021-11-03",
-      "value": 693.67
-    },
-    {
-      "date": "2021-11-04",
-      "value": 712.01
-    },
-    {
-      "date": "2021-11-05",
-      "value": 715.59
-    },
-    {
-      "date": "2021-11-08",
-      "value": 725.93
-    },
-    {
-      "date": "2021-11-09",
-      "value": 728.19
-    },
-    {
-      "date": "2021-11-10",
-      "value": 712.81
-    },
-    {
-      "date": "2021-11-11",
-      "value": 719.81
-    },
-    {
-      "date": "2021-11-12",
-      "value": 726.64
-    },
-    {
-      "date": "2021-11-15",
-      "value": 728.95
-    },
-    {
-      "date": "2021-11-16",
-      "value": 734.76
-    },
-    {
-      "date": "2021-11-17",
-      "value": 732.78
-    },
-    {
-      "date": "2021-11-18",
-      "value": 741.24
-    },
-    {
-      "date": "2021-11-19",
-      "value": 745.95
-    },
-    {
-      "date": "2021-11-22",
-      "value": 745.08
-    },
-    {
-      "date": "2021-11-23",
-      "value": 741.04
-    },
-    {
-      "date": "2021-11-24",
-      "value": 742.93
-    },
-    {
-      "date": "2021-11-26",
-      "value": 723.73
-    },
-    {
-      "date": "2021-11-29",
-      "value": 740.39
-    },
-    {
-      "date": "2021-11-30",
-      "value": 728.94
-    },
-    {
-      "date": "2021-12-01",
-      "value": 733.11
-    },
-    {
-      "date": "2021-12-02",
-      "value": 735.35
-    },
-    {
-      "date": "2021-12-03",
-      "value": 728.59
-    },
-    {
-      "date": "2021-12-06",
-      "value": 729.23
-    },
-    {
-      "date": "2021-12-07",
-      "value": 754.58
-    },
-    {
-      "date": "2021-12-08",
-      "value": 756.05
-    },
-    {
-      "date": "2021-12-09",
-      "value": 745.77
-    },
-    {
-      "date": "2021-12-10",
-      "value": 747.52
-    },
-    {
-      "date": "2021-12-13",
-      "value": 737.19
-    },
-    {
-      "date": "2021-12-14",
-      "value": 731.86
-    },
-    {
-      "date": "2021-12-15",
-      "value": 751.65
-    },
-    {
-      "date": "2021-12-16",
-      "value": 737.55
-    },
-    {
-      "date": "2021-12-17",
-      "value": 732.86
-    },
-    {
-      "date": "2021-12-20",
-      "value": 723.73
-    },
-    {
-      "date": "2021-12-21",
-      "value": 746.7
-    },
-    {
-      "date": "2021-12-22",
-      "value": 753.62
-    },
-    {
-      "date": "2021-12-23",
-      "value": 762.05
-    },
-    {
-      "date": "2021-12-27",
-      "value": 775.02
-    },
-    {
-      "date": "2021-12-28",
-      "value": 773.29
-    },
-    {
-      "date": "2021-12-29",
-      "value": 771.71
-    },
-    {
-      "date": "2021-12-30",
-      "value": 767.93
-    },
-    {
-      "date": "2021-12-31",
-      "value": 766.94
-    },
-    {
-      "date": "2022-01-03",
-      "value": 775.27
-    },
-    {
-      "date": "2022-01-04",
-      "value": 773.31
-    },
-    {
-      "date": "2022-01-05",
-      "value": 754.85
-    },
-    {
-      "date": "2022-01-06",
-      "value": 753.35
-    },
-    {
-      "date": "2022-01-07",
-      "value": 740.67
-    },
-    {
-      "date": "2022-01-10",
-      "value": 738.13
-    },
-    {
-      "date": "2022-01-11",
-      "value": 746.67
-    },
-    {
-      "date": "2022-01-12",
-      "value": 754.47
-    },
-    {
-      "date": "2022-01-13",
-      "value": 746.07
-    },
-    {
-      "date": "2022-01-14",
-      "value": 751.4
-    },
-    {
-      "date": "2022-01-18",
-      "value": 728.44
-    },
-    {
-      "date": "2022-01-19",
-      "value": 713.63
-    },
-    {
-      "date": "2022-01-20",
-      "value": 701.65
-    },
-    {
-      "date": "2022-01-21",
-      "value": 685.11
-    },
-    {
-      "date": "2022-01-24",
-      "value": 686.34
-    },
-    {
-      "date": "2022-01-25",
-      "value": 666.66
-    },
-    {
-      "date": "2022-01-26",
-      "value": 672.17
-    },
-    {
-      "date": "2022-01-27",
-      "value": 646.51
-    },
-    {
-      "date": "2022-01-28",
-      "value": 657.94
-    },
-    {
-      "date": "2022-01-31",
-      "value": 681.15
-    },
-    {
-      "date": "2022-02-01",
-      "value": 685.84
-    },
-    {
-      "date": "2022-02-02",
-      "value": 697.31
-    },
-    {
-      "date": "2022-02-03",
-      "value": 677.15
-    },
-    {
-      "date": "2022-02-04",
-      "value": 679.49
-    },
-    {
-      "date": "2022-02-07",
-      "value": 678.77
-    },
-    {
-      "date": "2022-02-08",
-      "value": 687.23
-    },
-    {
-      "date": "2022-02-09",
-      "value": 706.23
-    },
-    {
-      "date": "2022-02-10",
-      "value": 701.63
-    },
-    {
-      "date": "2022-02-11",
-      "value": 680.36
-    },
-    {
-      "date": "2022-02-14",
-      "value": 675.96
-    },
-    {
-      "date": "2022-02-15",
-      "value": 699.1
-    },
-    {
-      "date": "2022-02-16",
-      "value": 703.84
-    },
-    {
-      "date": "2022-02-17",
-      "value": 688.18
-    },
-    {
-      "date": "2022-02-18",
-      "value": 680.89
-    },
-    {
-      "date": "2022-02-22",
-      "value": 671.98
-    },
-    {
-      "date": "2022-02-23",
-      "value": 662.53
-    },
-    {
-      "date": "2022-02-24",
-      "value": 667.82
-    },
-    {
-      "date": "2022-02-25",
-      "value": 681.74
-    },
-    {
-      "date": "2022-02-28",
-      "value": 679.86
-    },
-    {
-      "date": "2022-03-01",
-      "value": 665.46
-    },
-    {
-      "date": "2022-03-02",
-      "value": 679.28
-    },
-    {
-      "date": "2022-03-03",
-      "value": 670.54
-    },
-    {
-      "date": "2022-03-04",
-      "value": 652.19
-    },
-    {
-      "date": "2022-03-07",
-      "value": 622.39
-    },
-    {
-      "date": "2022-03-08",
-      "value": 623.98
-    },
-    {
-      "date": "2022-03-09",
-      "value": 648.36
-    },
-    {
-      "date": "2022-03-10",
-      "value": 641.73
-    },
-    {
-      "date": "2022-03-11",
-      "value": 629.81
-    },
-    {
-      "date": "2022-03-14",
-      "value": 617.97
-    },
-    {
-      "date": "2022-03-15",
-      "value": 634.03
-    },
-    {
-      "date": "2022-03-16",
-      "value": 660.05
-    },
-    {
-      "date": "2022-03-17",
-      "value": 668.86
-    },
-    {
-      "date": "2022-03-18",
-      "value": 680.96
-    },
-    {
-      "date": "2022-03-21",
-      "value": 679.49
-    },
-    {
-      "date": "2022-03-22",
-      "value": 682.89
-    },
-    {
-      "date": "2022-03-23",
-      "value": 674.24
-    },
-    {
-      "date": "2022-03-24",
-      "value": 692.86
-    },
-    {
-      "date": "2022-03-25",
-      "value": 690.66
-    },
-    {
-      "date": "2022-03-28",
-      "value": 691.7
-    },
-    {
-      "date": "2022-03-29",
-      "value": 705.06
-    },
-    {
-      "date": "2022-03-30",
-      "value": 693.79
-    },
-    {
-      "date": "2022-03-31",
-      "value": 680.91
-    },
-    {
-      "date": "2022-04-01",
-      "value": 673.66
-    },
-    {
-      "date": "2022-04-04",
-      "value": 680.89
-    },
-    {
-      "date": "2022-04-05",
-      "value": 662.89
-    },
-    {
-      "date": "2022-04-06",
-      "value": 647.9
-    },
-    {
-      "date": "2022-04-07",
-      "value": 644.8
-    },
-    {
-      "date": "2022-04-08",
-      "value": 634.76
-    },
-    {
-      "date": "2022-04-11",
-      "value": 622.51
-    },
-    {
-      "date": "2022-04-12",
-      "value": 618.62
-    },
-    {
-      "date": "2022-04-13",
-      "value": 630.86
-    },
-    {
-      "date": "2022-04-14",
-      "value": 618.84
-    },
-    {
-      "date": "2022-04-18",
-      "value": 620.32
-    },
-    {
-      "date": "2022-04-19",
-      "value": 628.95
-    },
-    {
-      "date": "2022-04-20",
-      "value": 630.04
-    },
-    {
-      "date": "2022-04-21",
-      "value": 620.23
-    },
-    {
-      "date": "2022-04-22",
-      "value": 606.04
-    },
-    {
-      "date": "2022-04-25",
-      "value": 606.61
-    },
-    {
-      "date": "2022-04-26",
-      "value": 588.97
-    },
-    {
-      "date": "2022-04-27",
-      "value": 584.56
-    },
-    {
-      "date": "2022-04-28",
-      "value": 604.95
-    },
-    {
-      "date": "2022-04-29",
-      "value": 593.83
-    },
-    {
-      "date": "2022-05-02",
-      "value": 601.77
-    },
-    {
-      "date": "2022-05-03",
-      "value": 604.61
-    },
-    {
-      "date": "2022-05-04",
-      "value": 620.81
-    },
-    {
-      "date": "2022-05-05",
-      "value": 602.84
-    },
-    {
-      "date": "2022-05-06",
-      "value": 596.47
-    },
-    {
-      "date": "2022-05-09",
-      "value": 571.78
-    },
-    {
-      "date": "2022-05-10",
-      "value": 579.63
-    },
-    {
-      "date": "2022-05-11",
-      "value": 572.51
-    },
-    {
-      "date": "2022-05-12",
-      "value": 569.96
-    },
-    {
-      "date": "2022-05-13",
-      "value": 595.06
-    },
-    {
-      "date": "2022-05-16",
-      "value": 588.19
-    },
-    {
-      "date": "2022-05-17",
-      "value": 611.81
-    },
-    {
-      "date": "2022-05-18",
-      "value": 592.93
-    },
-    {
-      "date": "2022-05-19",
-      "value": 589.44
-    },
-    {
-      "date": "2022-05-20",
-      "value": 591.28
-    },
-    {
-      "date": "2022-05-23",
-      "value": 597.44
-    },
-    {
-      "date": "2022-05-24",
-      "value": 583.69
-    },
-    {
-      "date": "2022-05-25",
-      "value": 590.21
-    },
-    {
-      "date": "2022-05-26",
-      "value": 602.04
-    },
-    {
-      "date": "2022-05-27",
-      "value": 622.4
-    },
-    {
-      "date": "2022-05-31",
-      "value": 624.85
-    },
-    {
-      "date": "2022-06-01",
-      "value": 617.53
-    },
-    {
-      "date": "2022-06-02",
-      "value": 631.32
-    },
-    {
-      "date": "2022-06-03",
-      "value": 621.05
-    },
-    {
-      "date": "2022-06-06",
       "value": 622.55
     },
     {
-      "date": "2022-06-07",
+      "date": "2021-06-04",
+      "value": 630.94
+    },
+    {
+      "date": "2021-06-07",
+      "value": 628.58
+    },
+    {
+      "date": "2021-06-08",
+      "value": 624.82
+    },
+    {
+      "date": "2021-06-09",
+      "value": 620.59
+    },
+    {
+      "date": "2021-06-10",
+      "value": 626.15
+    },
+    {
+      "date": "2021-06-11",
+      "value": 629.2
+    },
+    {
+      "date": "2021-06-14",
+      "value": 634.0
+    },
+    {
+      "date": "2021-06-15",
+      "value": 633.67
+    },
+    {
+      "date": "2021-06-16",
+      "value": 630.8
+    },
+    {
+      "date": "2021-06-17",
+      "value": 632.27
+    },
+    {
+      "date": "2021-06-18",
       "value": 621.63
     },
     {
-      "date": "2022-06-08",
-      "value": 613.75
+      "date": "2021-06-21",
+      "value": 620.62
     },
     {
-      "date": "2022-06-09",
-      "value": 599.54
+      "date": "2021-06-22",
+      "value": 625.05
     },
     {
-      "date": "2022-06-10",
-      "value": 579.24
+      "date": "2021-06-23",
+      "value": 627.55
     },
     {
-      "date": "2022-06-13",
-      "value": 551.33
+      "date": "2021-06-24",
+      "value": 634.7
     },
     {
-      "date": "2022-06-14",
-      "value": 550.97
+      "date": "2021-06-25",
+      "value": 635.48
     },
     {
-      "date": "2022-06-15",
-      "value": 556.15
+      "date": "2021-06-28",
+      "value": 642.83
     },
     {
-      "date": "2022-06-16",
-      "value": 531.76
+      "date": "2021-06-29",
+      "value": 644.74
     },
     {
-      "date": "2022-06-17",
-      "value": 530.79
+      "date": "2021-06-30",
+      "value": 646.37
     },
     {
-      "date": "2022-06-21",
-      "value": 540.34
+      "date": "2021-07-01",
+      "value": 638.57
     },
     {
-      "date": "2022-06-22",
-      "value": 531.66
+      "date": "2021-07-02",
+      "value": 639.75
     },
     {
-      "date": "2022-06-23",
-      "value": 527.29
+      "date": "2021-07-06",
+      "value": 642.04
     },
     {
-      "date": "2022-06-24",
-      "value": 545.81
+      "date": "2021-07-07",
+      "value": 637.22
     },
     {
-      "date": "2022-06-27",
-      "value": 548.21
+      "date": "2021-07-08",
+      "value": 629.1
     },
     {
-      "date": "2022-06-28",
-      "value": 537.99
+      "date": "2021-07-09",
+      "value": 636.9
     },
     {
-      "date": "2022-06-29",
-      "value": 527.38
+      "date": "2021-07-12",
+      "value": 643.78
     },
     {
-      "date": "2022-06-30",
-      "value": 518.11
+      "date": "2021-07-13",
+      "value": 642.5
     },
     {
-      "date": "2022-07-01",
-      "value": 503.63
+      "date": "2021-07-14",
+      "value": 640.55
     },
     {
-      "date": "2022-07-05",
-      "value": 504.38
+      "date": "2021-07-15",
+      "value": 632.71
     },
     {
-      "date": "2022-07-06",
-      "value": 506.51
+      "date": "2021-07-16",
+      "value": 622.41
     },
     {
-      "date": "2022-07-07",
-      "value": 523.96
+      "date": "2021-07-19",
+      "value": 617.44
     },
     {
-      "date": "2022-07-08",
-      "value": 526.92
+      "date": "2021-07-20",
+      "value": 623.36
     },
     {
-      "date": "2022-07-11",
-      "value": 516.08
+      "date": "2021-07-21",
+      "value": 634.88
     },
     {
-      "date": "2022-07-12",
-      "value": 512.34
+      "date": "2021-07-22",
+      "value": 636.76
     },
     {
-      "date": "2022-07-13",
-      "value": 515.52
+      "date": "2021-07-23",
+      "value": 639.61
     },
     {
-      "date": "2022-07-14",
-      "value": 519.35
+      "date": "2021-07-26",
+      "value": 638.72
     },
     {
-      "date": "2022-07-15",
-      "value": 532.56
+      "date": "2021-07-27",
+      "value": 632.59
     },
     {
-      "date": "2022-07-18",
-      "value": 533.87
+      "date": "2021-07-28",
+      "value": 637.61
     },
     {
-      "date": "2022-07-19",
-      "value": 551.36
+      "date": "2021-07-29",
+      "value": 648.22
     },
     {
-      "date": "2022-07-20",
-      "value": 561.97
+      "date": "2021-07-30",
+      "value": 651.02
     },
     {
-      "date": "2022-07-21",
-      "value": 570.12
+      "date": "2021-08-02",
+      "value": 657.15
     },
     {
-      "date": "2022-07-22",
-      "value": 561.35
+      "date": "2021-08-03",
+      "value": 665.02
     },
     {
-      "date": "2022-07-25",
-      "value": 558.95
+      "date": "2021-08-04",
+      "value": 673.08
     },
     {
-      "date": "2022-07-26",
-      "value": 552.4
+      "date": "2021-08-05",
+      "value": 673.34
     },
     {
-      "date": "2022-07-27",
-      "value": 569.35
+      "date": "2021-08-06",
+      "value": 669.67
     },
     {
-      "date": "2022-07-28",
-      "value": 577.25
+      "date": "2021-08-09",
+      "value": 665.2
     },
     {
-      "date": "2022-07-29",
-      "value": 583.2
+      "date": "2021-08-10",
+      "value": 656.73
     },
     {
-      "date": "2022-08-01",
-      "value": 586.16
+      "date": "2021-08-11",
+      "value": 652.2
     },
     {
-      "date": "2022-08-02",
-      "value": 583.65
+      "date": "2021-08-12",
+      "value": 644.33
     },
     {
-      "date": "2022-08-03",
-      "value": 592.02
+      "date": "2021-08-13",
+      "value": 645.4
     },
     {
-      "date": "2022-08-04",
-      "value": 598.67
+      "date": "2021-08-16",
+      "value": 643.65
     },
     {
-      "date": "2022-08-05",
-      "value": 599.0
-    },
-    {
-      "date": "2022-08-08",
-      "value": 591.12
-    },
-    {
-      "date": "2022-08-09",
-      "value": 573.47
-    },
-    {
-      "date": "2022-08-10",
-      "value": 586.24
-    },
-    {
-      "date": "2022-08-11",
-      "value": 587.89
-    },
-    {
-      "date": "2022-08-12",
-      "value": 602.33
-    },
-    {
-      "date": "2022-08-15",
-      "value": 604.98
-    },
-    {
-      "date": "2022-08-16",
-      "value": 601.16
-    },
-    {
-      "date": "2022-08-17",
-      "value": 591.39
-    },
-    {
-      "date": "2022-08-18",
-      "value": 597.18
-    },
-    {
-      "date": "2022-08-19",
-      "value": 582.47
-    },
-    {
-      "date": "2022-08-22",
-      "value": 565.12
-    },
-    {
-      "date": "2022-08-23",
-      "value": 564.26
-    },
-    {
-      "date": "2022-08-24",
-      "value": 564.43
-    },
-    {
-      "date": "2022-08-25",
-      "value": 578.2
-    },
-    {
-      "date": "2022-08-26",
-      "value": 558.36
-    },
-    {
-      "date": "2022-08-29",
-      "value": 546.07
-    },
-    {
-      "date": "2022-08-30",
-      "value": 543.1
-    },
-    {
-      "date": "2022-08-31",
-      "value": 540.05
-    },
-    {
-      "date": "2022-09-01",
-      "value": 526.91
-    },
-    {
-      "date": "2022-09-02",
-      "value": 522.93
-    },
-    {
-      "date": "2022-09-06",
-      "value": 518.23
-    },
-    {
-      "date": "2022-09-07",
-      "value": 520.28
-    },
-    {
-      "date": "2022-09-08",
-      "value": 527.24
-    },
-    {
-      "date": "2022-09-09",
-      "value": 537.39
-    },
-    {
-      "date": "2022-09-12",
-      "value": 541.64
-    },
-    {
-      "date": "2022-09-13",
-      "value": 523.17
-    },
-    {
-      "date": "2022-09-14",
-      "value": 519.8
-    },
-    {
-      "date": "2022-09-15",
-      "value": 511.99
-    },
-    {
-      "date": "2022-09-16",
-      "value": 510.2
-    },
-    {
-      "date": "2022-09-19",
-      "value": 511.37
-    },
-    {
-      "date": "2022-09-20",
-      "value": 505.16
-    },
-    {
-      "date": "2022-09-21",
-      "value": 500.87
-    },
-    {
-      "date": "2022-09-22",
-      "value": 490.06
-    },
-    {
-      "date": "2022-09-23",
-      "value": 482.56
-    },
-    {
-      "date": "2022-09-26",
-      "value": 472.52
-    },
-    {
-      "date": "2022-09-27",
-      "value": 475.87
-    },
-    {
-      "date": "2022-09-28",
-      "value": 477.4
-    },
-    {
-      "date": "2022-09-29",
-      "value": 467.66
-    },
-    {
-      "date": "2022-09-30",
-      "value": 464.48
-    },
-    {
-      "date": "2022-10-03",
-      "value": 476.81
-    },
-    {
-      "date": "2022-10-04",
-      "value": 497.32
-    },
-    {
-      "date": "2022-10-05",
-      "value": 501.61
-    },
-    {
-      "date": "2022-10-06",
-      "value": 500.33
-    },
-    {
-      "date": "2022-10-07",
-      "value": 479.96
-    },
-    {
-      "date": "2022-10-10",
-      "value": 470.22
-    },
-    {
-      "date": "2022-10-11",
-      "value": 458.91
-    },
-    {
-      "date": "2022-10-12",
-      "value": 457.24
-    },
-    {
-      "date": "2022-10-13",
-      "value": 466.99
-    },
-    {
-      "date": "2022-10-14",
-      "value": 455.12
-    },
-    {
-      "date": "2022-10-17",
-      "value": 463.04
-    },
-    {
-      "date": "2022-10-18",
-      "value": 467.11
-    },
-    {
-      "date": "2022-10-19",
-      "value": 468.04
-    },
-    {
-      "date": "2022-10-20",
-      "value": 469.33
-    },
-    {
-      "date": "2022-10-21",
-      "value": 478.44
-    },
-    {
-      "date": "2022-10-24",
-      "value": 483.86
-    },
-    {
-      "date": "2022-10-25",
-      "value": 492.96
-    },
-    {
-      "date": "2022-10-26",
-      "value": 494.51
-    },
-    {
-      "date": "2022-10-27",
-      "value": 490.41
-    },
-    {
-      "date": "2022-10-28",
-      "value": 498.08
-    },
-    {
-      "date": "2022-10-31",
-      "value": 494.47
-    },
-    {
-      "date": "2022-11-01",
-      "value": 499.14
-    },
-    {
-      "date": "2022-11-02",
-      "value": 487.88
-    },
-    {
-      "date": "2022-11-03",
-      "value": 483.83
-    },
-    {
-      "date": "2022-11-04",
-      "value": 499.62
-    },
-    {
-      "date": "2022-11-07",
-      "value": 510.29
-    },
-    {
-      "date": "2022-11-08",
-      "value": 520.67
-    },
-    {
-      "date": "2022-11-09",
-      "value": 513.75
-    },
-    {
-      "date": "2022-11-10",
-      "value": 546.98
-    },
-    {
-      "date": "2022-11-11",
-      "value": 572.49
-    },
-    {
-      "date": "2022-11-14",
-      "value": 568.23
-    },
-    {
-      "date": "2022-11-15",
-      "value": 583.26
-    },
-    {
-      "date": "2022-11-16",
-      "value": 568.57
-    },
-    {
-      "date": "2022-11-17",
-      "value": 566.57
-    },
-    {
-      "date": "2022-11-18",
-      "value": 568.86
-    },
-    {
-      "date": "2022-11-21",
-      "value": 560.17
-    },
-    {
-      "date": "2022-11-22",
-      "value": 570.22
-    },
-    {
-      "date": "2022-11-23",
-      "value": 574.74
-    },
-    {
-      "date": "2022-11-25",
-      "value": 574.76
-    },
-    {
-      "date": "2022-11-28",
-      "value": 563.81
-    },
-    {
-      "date": "2022-11-29",
-      "value": 562.07
-    },
-    {
-      "date": "2022-11-30",
-      "value": 582.97
-    },
-    {
-      "date": "2022-12-01",
-      "value": 586.64
-    },
-    {
-      "date": "2022-12-02",
-      "value": 582.04
-    },
-    {
-      "date": "2022-12-05",
-      "value": 576.65
-    },
-    {
-      "date": "2022-12-06",
-      "value": 564.98
-    },
-    {
-      "date": "2022-12-07",
-      "value": 561.53
-    },
-    {
-      "date": "2022-12-08",
-      "value": 569.49
-    },
-    {
-      "date": "2022-12-09",
-      "value": 571.62
-    },
-    {
-      "date": "2022-12-12",
-      "value": 576.45
-    },
-    {
-      "date": "2022-12-13",
-      "value": 583.56
-    },
-    {
-      "date": "2022-12-14",
-      "value": 581.47
-    },
-    {
-      "date": "2022-12-15",
-      "value": 561.17
-    },
-    {
-      "date": "2022-12-16",
-      "value": 554.59
-    },
-    {
-      "date": "2022-12-19",
-      "value": 550.26
-    },
-    {
-      "date": "2022-12-20",
-      "value": 547.49
-    },
-    {
-      "date": "2022-12-21",
-      "value": 555.36
-    },
-    {
-      "date": "2022-12-22",
-      "value": 542.28
-    },
-    {
-      "date": "2022-12-23",
-      "value": 540.1
-    },
-    {
-      "date": "2022-12-27",
-      "value": 534.68
-    },
-    {
-      "date": "2022-12-28",
-      "value": 528.24
-    },
-    {
-      "date": "2022-12-29",
-      "value": 538.68
-    },
-    {
-      "date": "2022-12-30",
-      "value": 537.38
-    },
-    {
-      "date": "2023-01-03",
-      "value": 534.94
-    },
-    {
-      "date": "2023-01-04",
-      "value": 547.81
-    },
-    {
-      "date": "2023-01-05",
-      "value": 542.47
-    },
-    {
-      "date": "2023-01-06",
-      "value": 559.38
-    },
-    {
-      "date": "2023-01-09",
-      "value": 572.26
-    },
-    {
-      "date": "2023-01-10",
-      "value": 578.55
-    },
-    {
-      "date": "2023-01-11",
-      "value": 585.7
-    },
-    {
-      "date": "2023-01-12",
-      "value": 592.83
-    },
-    {
-      "date": "2023-01-13",
-      "value": 595.63
-    },
-    {
-      "date": "2023-01-17",
-      "value": 599.37
-    },
-    {
-      "date": "2023-01-18",
-      "value": 596.43
-    },
-    {
-      "date": "2023-01-19",
-      "value": 586.4
-    },
-    {
-      "date": "2023-01-20",
-      "value": 599.37
-    },
-    {
-      "date": "2023-01-23",
-      "value": 618.29
-    },
-    {
-      "date": "2023-01-24",
-      "value": 617.51
-    },
-    {
-      "date": "2023-01-25",
-      "value": 620.31
-    },
-    {
-      "date": "2023-01-26",
-      "value": 626.58
-    },
-    {
-      "date": "2023-01-27",
-      "value": 624.34
-    },
-    {
-      "date": "2023-01-30",
-      "value": 615.66
-    },
-    {
-      "date": "2023-01-31",
-      "value": 617.97
-    },
-    {
-      "date": "2023-02-01",
-      "value": 637.92
-    },
-    {
-      "date": "2023-02-02",
-      "value": 651.0
-    },
-    {
-      "date": "2023-02-03",
-      "value": 642.68
-    },
-    {
-      "date": "2023-02-06",
-      "value": 627.2
-    },
-    {
-      "date": "2023-02-07",
-      "value": 638.99
-    },
-    {
-      "date": "2023-02-08",
-      "value": 634.84
-    },
-    {
-      "date": "2023-02-09",
-      "value": 636.75
-    },
-    {
-      "date": "2023-02-10",
-      "value": 629.6
-    },
-    {
-      "date": "2023-02-13",
-      "value": 631.69
-    },
-    {
-      "date": "2023-02-14",
-      "value": 642.89
-    },
-    {
-      "date": "2023-02-15",
-      "value": 639.08
-    },
-    {
-      "date": "2023-02-16",
-      "value": 629.67
-    },
-    {
-      "date": "2023-02-17",
-      "value": 620.83
-    },
-    {
-      "date": "2023-02-21",
-      "value": 609.2
-    },
-    {
-      "date": "2023-02-22",
-      "value": 605.87
-    },
-    {
-      "date": "2023-02-23",
-      "value": 621.49
-    },
-    {
-      "date": "2023-02-24",
-      "value": 614.36
-    },
-    {
-      "date": "2023-02-27",
-      "value": 614.9
-    },
-    {
-      "date": "2023-02-28",
-      "value": 615.92
-    },
-    {
-      "date": "2023-03-01",
-      "value": 618.52
-    },
-    {
-      "date": "2023-03-02",
-      "value": 620.29
-    },
-    {
-      "date": "2023-03-03",
-      "value": 629.44
-    },
-    {
-      "date": "2023-03-06",
-      "value": 629.16
-    },
-    {
-      "date": "2023-03-07",
-      "value": 622.27
-    },
-    {
-      "date": "2023-03-08",
-      "value": 628.22
-    },
-    {
-      "date": "2023-03-09",
-      "value": 620.49
-    },
-    {
-      "date": "2023-03-10",
-      "value": 610.63
-    },
-    {
-      "date": "2023-03-13",
-      "value": 611.61
-    },
-    {
-      "date": "2023-03-14",
-      "value": 620.61
-    },
-    {
-      "date": "2023-03-15",
-      "value": 612.96
-    },
-    {
-      "date": "2023-03-16",
-      "value": 630.17
-    },
-    {
-      "date": "2023-03-17",
-      "value": 632.31
-    },
-    {
-      "date": "2023-03-20",
-      "value": 636.46
-    },
-    {
-      "date": "2023-03-21",
-      "value": 639.12
-    },
-    {
-      "date": "2023-03-22",
-      "value": 639.28
-    },
-    {
-      "date": "2023-03-23",
-      "value": 654.1
-    },
-    {
-      "date": "2023-03-24",
-      "value": 647.06
-    },
-    {
-      "date": "2023-03-27",
-      "value": 641.49
-    },
-    {
-      "date": "2023-03-28",
-      "value": 640.09
-    },
-    {
-      "date": "2023-03-29",
-      "value": 652.63
-    },
-    {
-      "date": "2023-03-30",
-      "value": 660.47
-    },
-    {
-      "date": "2023-03-31",
-      "value": 663.73
-    },
-    {
-      "date": "2023-04-03",
-      "value": 659.44
-    },
-    {
-      "date": "2023-04-04",
-      "value": 651.5
-    },
-    {
-      "date": "2023-04-05",
-      "value": 644.57
-    },
-    {
-      "date": "2023-04-06",
-      "value": 639.42
-    },
-    {
-      "date": "2023-04-10",
-      "value": 652.45
-    },
-    {
-      "date": "2023-04-11",
-      "value": 651.79
-    },
-    {
-      "date": "2023-04-12",
-      "value": 645.29
-    },
-    {
-      "date": "2023-04-13",
-      "value": 649.33
-    },
-    {
-      "date": "2023-04-14",
-      "value": 649.28
-    },
-    {
-      "date": "2023-04-17",
-      "value": 646.52
-    },
-    {
-      "date": "2023-04-18",
-      "value": 646.48
-    },
-    {
-      "date": "2023-04-19",
-      "value": 641.37
-    },
-    {
-      "date": "2023-04-20",
-      "value": 643.82
-    },
-    {
-      "date": "2023-04-21",
-      "value": 640.95
-    },
-    {
-      "date": "2023-04-24",
-      "value": 636.55
-    },
-    {
-      "date": "2023-04-25",
-      "value": 622.48
-    },
-    {
-      "date": "2023-04-26",
-      "value": 625.16
-    },
-    {
-      "date": "2023-04-27",
-      "value": 631.37
-    },
-    {
-      "date": "2023-04-28",
-      "value": 638.24
-    },
-    {
-      "date": "2023-05-01",
-      "value": 640.03
-    },
-    {
-      "date": "2023-05-02",
+      "date": "2021-08-17",
       "value": 635.39
     },
     {
-      "date": "2023-05-03",
-      "value": 631.88
+      "date": "2021-08-18",
+      "value": 631.19
     },
     {
-      "date": "2023-05-04",
-      "value": 630.91
+      "date": "2021-08-19",
+      "value": 631.45
     },
     {
-      "date": "2023-05-05",
-      "value": 641.11
+      "date": "2021-08-20",
+      "value": 632.56
     },
     {
-      "date": "2023-05-08",
-      "value": 644.87
+      "date": "2021-08-23",
+      "value": 646.92
     },
     {
-      "date": "2023-05-09",
-      "value": 639.12
+      "date": "2021-08-24",
+      "value": 650.94
     },
     {
-      "date": "2023-05-10",
-      "value": 640.95
+      "date": "2021-08-25",
+      "value": 654.93
     },
     {
-      "date": "2023-05-11",
+      "date": "2021-08-26",
+      "value": 654.16
+    },
+    {
+      "date": "2021-08-27",
+      "value": 662.95
+    },
+    {
+      "date": "2021-08-30",
+      "value": 667.75
+    },
+    {
+      "date": "2021-08-31",
+      "value": 669.53
+    },
+    {
+      "date": "2021-09-01",
+      "value": 669.42
+    },
+    {
+      "date": "2021-09-02",
+      "value": 673.04
+    },
+    {
+      "date": "2021-09-03",
+      "value": 678.1
+    },
+    {
+      "date": "2021-09-07",
+      "value": 678.11
+    },
+    {
+      "date": "2021-09-08",
+      "value": 673.11
+    },
+    {
+      "date": "2021-09-09",
+      "value": 674.37
+    },
+    {
+      "date": "2021-09-10",
+      "value": 679.68
+    },
+    {
+      "date": "2021-09-13",
+      "value": 682.53
+    },
+    {
+      "date": "2021-09-14",
+      "value": 684.6
+    },
+    {
+      "date": "2021-09-15",
+      "value": 687.23
+    },
+    {
+      "date": "2021-09-16",
+      "value": 684.09
+    },
+    {
+      "date": "2021-09-17",
+      "value": 678.2
+    },
+    {
+      "date": "2021-09-20",
+      "value": 664.74
+    },
+    {
+      "date": "2021-09-21",
+      "value": 666.04
+    },
+    {
+      "date": "2021-09-22",
+      "value": 672.95
+    },
+    {
+      "date": "2021-09-23",
+      "value": 679.02
+    },
+    {
+      "date": "2021-09-24",
+      "value": 676.51
+    },
+    {
+      "date": "2021-09-27",
+      "value": 673.93
+    },
+    {
+      "date": "2021-09-28",
+      "value": 652.47
+    },
+    {
+      "date": "2021-09-29",
+      "value": 640.7
+    },
+    {
+      "date": "2021-09-30",
+      "value": 640.23
+    },
+    {
+      "date": "2021-10-01",
+      "value": 637.83
+    },
+    {
+      "date": "2021-10-04",
+      "value": 624.54
+    },
+    {
+      "date": "2021-10-05",
+      "value": 628.13
+    },
+    {
+      "date": "2021-10-06",
+      "value": 626.23
+    },
+    {
+      "date": "2021-10-07",
+      "value": 634.53
+    },
+    {
+      "date": "2021-10-08",
+      "value": 629.87
+    },
+    {
+      "date": "2021-10-11",
+      "value": 627.31
+    },
+    {
+      "date": "2021-10-12",
+      "value": 621.16
+    },
+    {
+      "date": "2021-10-13",
+      "value": 624.52
+    },
+    {
+      "date": "2021-10-14",
+      "value": 640.53
+    },
+    {
+      "date": "2021-10-15",
+      "value": 647.67
+    },
+    {
+      "date": "2021-10-18",
+      "value": 649.56
+    },
+    {
+      "date": "2021-10-19",
+      "value": 657.77
+    },
+    {
+      "date": "2021-10-20",
+      "value": 656.54
+    },
+    {
+      "date": "2021-10-21",
+      "value": 657.99
+    },
+    {
+      "date": "2021-10-22",
+      "value": 659.11
+    },
+    {
+      "date": "2021-10-25",
+      "value": 663.31
+    },
+    {
+      "date": "2021-10-26",
+      "value": 668.93
+    },
+    {
+      "date": "2021-10-27",
+      "value": 664.91
+    },
+    {
+      "date": "2021-10-28",
+      "value": 674.14
+    },
+    {
+      "date": "2021-10-29",
+      "value": 674.42
+    },
+    {
+      "date": "2021-11-01",
+      "value": 682.0
+    },
+    {
+      "date": "2021-11-02",
+      "value": 689.52
+    },
+    {
+      "date": "2021-11-03",
+      "value": 692.35
+    },
+    {
+      "date": "2021-11-04",
+      "value": 710.61
+    },
+    {
+      "date": "2021-11-05",
+      "value": 714.11
+    },
+    {
+      "date": "2021-11-08",
+      "value": 724.38
+    },
+    {
+      "date": "2021-11-09",
+      "value": 726.63
+    },
+    {
+      "date": "2021-11-10",
+      "value": 711.32
+    },
+    {
+      "date": "2021-11-11",
+      "value": 718.24
+    },
+    {
+      "date": "2021-11-12",
+      "value": 725.06
+    },
+    {
+      "date": "2021-11-15",
+      "value": 727.36
+    },
+    {
+      "date": "2021-11-16",
+      "value": 733.11
+    },
+    {
+      "date": "2021-11-17",
+      "value": 731.2
+    },
+    {
+      "date": "2021-11-18",
+      "value": 739.58
+    },
+    {
+      "date": "2021-11-19",
+      "value": 744.38
+    },
+    {
+      "date": "2021-11-22",
+      "value": 743.56
+    },
+    {
+      "date": "2021-11-23",
+      "value": 739.49
+    },
+    {
+      "date": "2021-11-24",
+      "value": 741.33
+    },
+    {
+      "date": "2021-11-26",
+      "value": 722.21
+    },
+    {
+      "date": "2021-11-29",
+      "value": 738.71
+    },
+    {
+      "date": "2021-11-30",
+      "value": 727.28
+    },
+    {
+      "date": "2021-12-01",
+      "value": 731.36
+    },
+    {
+      "date": "2021-12-02",
+      "value": 733.69
+    },
+    {
+      "date": "2021-12-03",
+      "value": 726.96
+    },
+    {
+      "date": "2021-12-06",
+      "value": 727.58
+    },
+    {
+      "date": "2021-12-07",
+      "value": 752.83
+    },
+    {
+      "date": "2021-12-08",
+      "value": 754.38
+    },
+    {
+      "date": "2021-12-09",
+      "value": 744.18
+    },
+    {
+      "date": "2021-12-10",
+      "value": 745.91
+    },
+    {
+      "date": "2021-12-13",
+      "value": 735.69
+    },
+    {
+      "date": "2021-12-14",
+      "value": 730.34
+    },
+    {
+      "date": "2021-12-15",
+      "value": 750.01
+    },
+    {
+      "date": "2021-12-16",
+      "value": 736.07
+    },
+    {
+      "date": "2021-12-17",
+      "value": 731.38
+    },
+    {
+      "date": "2021-12-20",
+      "value": 722.23
+    },
+    {
+      "date": "2021-12-21",
+      "value": 745.14
+    },
+    {
+      "date": "2021-12-22",
+      "value": 752.06
+    },
+    {
+      "date": "2021-12-23",
+      "value": 760.42
+    },
+    {
+      "date": "2021-12-27",
+      "value": 773.26
+    },
+    {
+      "date": "2021-12-28",
+      "value": 771.58
+    },
+    {
+      "date": "2021-12-29",
+      "value": 769.97
+    },
+    {
+      "date": "2021-12-30",
+      "value": 766.25
+    },
+    {
+      "date": "2021-12-31",
+      "value": 765.26
+    },
+    {
+      "date": "2022-01-03",
+      "value": 773.52
+    },
+    {
+      "date": "2022-01-04",
+      "value": 771.57
+    },
+    {
+      "date": "2022-01-05",
+      "value": 753.09
+    },
+    {
+      "date": "2022-01-06",
+      "value": 751.55
+    },
+    {
+      "date": "2022-01-07",
+      "value": 739.01
+    },
+    {
+      "date": "2022-01-10",
+      "value": 736.45
+    },
+    {
+      "date": "2022-01-11",
+      "value": 744.91
+    },
+    {
+      "date": "2022-01-12",
+      "value": 752.68
+    },
+    {
+      "date": "2022-01-13",
+      "value": 744.26
+    },
+    {
+      "date": "2022-01-14",
+      "value": 749.43
+    },
+    {
+      "date": "2022-01-18",
+      "value": 726.63
+    },
+    {
+      "date": "2022-01-19",
+      "value": 711.92
+    },
+    {
+      "date": "2022-01-20",
+      "value": 700.04
+    },
+    {
+      "date": "2022-01-21",
+      "value": 683.5
+    },
+    {
+      "date": "2022-01-24",
+      "value": 684.67
+    },
+    {
+      "date": "2022-01-25",
+      "value": 665.04
+    },
+    {
+      "date": "2022-01-26",
+      "value": 670.47
+    },
+    {
+      "date": "2022-01-27",
+      "value": 644.86
+    },
+    {
+      "date": "2022-01-28",
+      "value": 656.3
+    },
+    {
+      "date": "2022-01-31",
+      "value": 679.43
+    },
+    {
+      "date": "2022-02-01",
+      "value": 684.12
+    },
+    {
+      "date": "2022-02-02",
+      "value": 695.53
+    },
+    {
+      "date": "2022-02-03",
+      "value": 675.45
+    },
+    {
+      "date": "2022-02-04",
+      "value": 677.84
+    },
+    {
+      "date": "2022-02-07",
+      "value": 677.1
+    },
+    {
+      "date": "2022-02-08",
+      "value": 685.51
+    },
+    {
+      "date": "2022-02-09",
+      "value": 704.42
+    },
+    {
+      "date": "2022-02-10",
+      "value": 699.9
+    },
+    {
+      "date": "2022-02-11",
+      "value": 678.8
+    },
+    {
+      "date": "2022-02-14",
+      "value": 674.37
+    },
+    {
+      "date": "2022-02-15",
+      "value": 697.36
+    },
+    {
+      "date": "2022-02-16",
+      "value": 702.14
+    },
+    {
+      "date": "2022-02-17",
+      "value": 686.55
+    },
+    {
+      "date": "2022-02-18",
+      "value": 679.26
+    },
+    {
+      "date": "2022-02-22",
+      "value": 670.32
+    },
+    {
+      "date": "2022-02-23",
+      "value": 660.95
+    },
+    {
+      "date": "2022-02-24",
+      "value": 666.22
+    },
+    {
+      "date": "2022-02-25",
+      "value": 680.12
+    },
+    {
+      "date": "2022-02-28",
+      "value": 678.32
+    },
+    {
+      "date": "2022-03-01",
+      "value": 664.1
+    },
+    {
+      "date": "2022-03-02",
+      "value": 677.79
+    },
+    {
+      "date": "2022-03-03",
+      "value": 669.1
+    },
+    {
+      "date": "2022-03-04",
+      "value": 650.84
+    },
+    {
+      "date": "2022-03-07",
+      "value": 621.15
+    },
+    {
+      "date": "2022-03-08",
+      "value": 622.63
+    },
+    {
+      "date": "2022-03-09",
+      "value": 646.84
+    },
+    {
+      "date": "2022-03-10",
+      "value": 640.34
+    },
+    {
+      "date": "2022-03-11",
+      "value": 628.38
+    },
+    {
+      "date": "2022-03-14",
+      "value": 616.59
+    },
+    {
+      "date": "2022-03-15",
+      "value": 632.59
+    },
+    {
+      "date": "2022-03-16",
+      "value": 658.51
+    },
+    {
+      "date": "2022-03-17",
+      "value": 667.35
+    },
+    {
+      "date": "2022-03-18",
+      "value": 679.43
+    },
+    {
+      "date": "2022-03-21",
+      "value": 677.98
+    },
+    {
+      "date": "2022-03-22",
+      "value": 681.34
+    },
+    {
+      "date": "2022-03-23",
+      "value": 672.81
+    },
+    {
+      "date": "2022-03-24",
+      "value": 691.28
+    },
+    {
+      "date": "2022-03-25",
+      "value": 689.07
+    },
+    {
+      "date": "2022-03-28",
+      "value": 690.05
+    },
+    {
+      "date": "2022-03-29",
+      "value": 703.39
+    },
+    {
+      "date": "2022-03-30",
+      "value": 692.26
+    },
+    {
+      "date": "2022-03-31",
+      "value": 679.51
+    },
+    {
+      "date": "2022-04-01",
+      "value": 672.34
+    },
+    {
+      "date": "2022-04-04",
+      "value": 679.52
+    },
+    {
+      "date": "2022-04-05",
+      "value": 661.66
+    },
+    {
+      "date": "2022-04-06",
+      "value": 646.67
+    },
+    {
+      "date": "2022-04-07",
+      "value": 643.49
+    },
+    {
+      "date": "2022-04-08",
+      "value": 633.5
+    },
+    {
+      "date": "2022-04-11",
+      "value": 621.29
+    },
+    {
+      "date": "2022-04-12",
+      "value": 617.4
+    },
+    {
+      "date": "2022-04-13",
+      "value": 629.61
+    },
+    {
+      "date": "2022-04-14",
+      "value": 617.71
+    },
+    {
+      "date": "2022-04-18",
+      "value": 619.09
+    },
+    {
+      "date": "2022-04-19",
+      "value": 627.69
+    },
+    {
+      "date": "2022-04-20",
+      "value": 628.73
+    },
+    {
+      "date": "2022-04-21",
+      "value": 618.96
+    },
+    {
+      "date": "2022-04-22",
+      "value": 604.79
+    },
+    {
+      "date": "2022-04-25",
+      "value": 605.31
+    },
+    {
+      "date": "2022-04-26",
+      "value": 587.81
+    },
+    {
+      "date": "2022-04-27",
+      "value": 583.38
+    },
+    {
+      "date": "2022-04-28",
+      "value": 603.6
+    },
+    {
+      "date": "2022-04-29",
+      "value": 592.59
+    },
+    {
+      "date": "2022-05-02",
+      "value": 600.44
+    },
+    {
+      "date": "2022-05-03",
+      "value": 603.26
+    },
+    {
+      "date": "2022-05-04",
+      "value": 619.33
+    },
+    {
+      "date": "2022-05-05",
+      "value": 601.45
+    },
+    {
+      "date": "2022-05-06",
+      "value": 595.06
+    },
+    {
+      "date": "2022-05-09",
+      "value": 570.44
+    },
+    {
+      "date": "2022-05-10",
+      "value": 578.21
+    },
+    {
+      "date": "2022-05-11",
+      "value": 571.17
+    },
+    {
+      "date": "2022-05-12",
+      "value": 568.57
+    },
+    {
+      "date": "2022-05-13",
+      "value": 593.63
+    },
+    {
+      "date": "2022-05-16",
+      "value": 586.78
+    },
+    {
+      "date": "2022-05-17",
+      "value": 610.26
+    },
+    {
+      "date": "2022-05-18",
+      "value": 591.53
+    },
+    {
+      "date": "2022-05-19",
+      "value": 588.09
+    },
+    {
+      "date": "2022-05-20",
+      "value": 589.98
+    },
+    {
+      "date": "2022-05-23",
+      "value": 596.1
+    },
+    {
+      "date": "2022-05-24",
+      "value": 582.41
+    },
+    {
+      "date": "2022-05-25",
+      "value": 588.88
+    },
+    {
+      "date": "2022-05-26",
+      "value": 600.56
+    },
+    {
+      "date": "2022-05-27",
+      "value": 620.9
+    },
+    {
+      "date": "2022-05-31",
+      "value": 623.32
+    },
+    {
+      "date": "2022-06-01",
+      "value": 616.03
+    },
+    {
+      "date": "2022-06-02",
+      "value": 629.75
+    },
+    {
+      "date": "2022-06-03",
+      "value": 619.57
+    },
+    {
+      "date": "2022-06-06",
+      "value": 621.09
+    },
+    {
+      "date": "2022-06-07",
+      "value": 620.13
+    },
+    {
+      "date": "2022-06-08",
+      "value": 612.3
+    },
+    {
+      "date": "2022-06-09",
+      "value": 598.12
+    },
+    {
+      "date": "2022-06-10",
+      "value": 577.87
+    },
+    {
+      "date": "2022-06-13",
+      "value": 550.07
+    },
+    {
+      "date": "2022-06-14",
+      "value": 549.69
+    },
+    {
+      "date": "2022-06-15",
+      "value": 554.86
+    },
+    {
+      "date": "2022-06-16",
+      "value": 530.66
+    },
+    {
+      "date": "2022-06-17",
+      "value": 529.66
+    },
+    {
+      "date": "2022-06-21",
+      "value": 539.09
+    },
+    {
+      "date": "2022-06-22",
+      "value": 530.46
+    },
+    {
+      "date": "2022-06-23",
+      "value": 526.2
+    },
+    {
+      "date": "2022-06-24",
+      "value": 544.67
+    },
+    {
+      "date": "2022-06-27",
+      "value": 547.06
+    },
+    {
+      "date": "2022-06-28",
+      "value": 536.89
+    },
+    {
+      "date": "2022-06-29",
+      "value": 526.33
+    },
+    {
+      "date": "2022-06-30",
+      "value": 517.08
+    },
+    {
+      "date": "2022-07-01",
+      "value": 502.75
+    },
+    {
+      "date": "2022-07-05",
+      "value": 503.52
+    },
+    {
+      "date": "2022-07-06",
+      "value": 505.68
+    },
+    {
+      "date": "2022-07-07",
+      "value": 523.02
+    },
+    {
+      "date": "2022-07-08",
+      "value": 525.97
+    },
+    {
+      "date": "2022-07-11",
+      "value": 515.16
+    },
+    {
+      "date": "2022-07-12",
+      "value": 511.39
+    },
+    {
+      "date": "2022-07-13",
+      "value": 514.53
+    },
+    {
+      "date": "2022-07-14",
+      "value": 518.3
+    },
+    {
+      "date": "2022-07-15",
+      "value": 531.44
+    },
+    {
+      "date": "2022-07-18",
+      "value": 532.76
+    },
+    {
+      "date": "2022-07-19",
+      "value": 550.15
+    },
+    {
+      "date": "2022-07-20",
+      "value": 560.75
+    },
+    {
+      "date": "2022-07-21",
+      "value": 568.83
+    },
+    {
+      "date": "2022-07-22",
+      "value": 560.13
+    },
+    {
+      "date": "2022-07-25",
+      "value": 557.74
+    },
+    {
+      "date": "2022-07-26",
+      "value": 551.27
+    },
+    {
+      "date": "2022-07-27",
+      "value": 568.14
+    },
+    {
+      "date": "2022-07-28",
+      "value": 576.09
+    },
+    {
+      "date": "2022-07-29",
+      "value": 582.06
+    },
+    {
+      "date": "2022-08-01",
+      "value": 585.05
+    },
+    {
+      "date": "2022-08-02",
+      "value": 582.57
+    },
+    {
+      "date": "2022-08-03",
+      "value": 590.87
+    },
+    {
+      "date": "2022-08-04",
+      "value": 597.51
+    },
+    {
+      "date": "2022-08-05",
+      "value": 597.87
+    },
+    {
+      "date": "2022-08-08",
+      "value": 590.02
+    },
+    {
+      "date": "2022-08-09",
+      "value": 572.51
+    },
+    {
+      "date": "2022-08-10",
+      "value": 585.16
+    },
+    {
+      "date": "2022-08-11",
+      "value": 586.79
+    },
+    {
+      "date": "2022-08-12",
+      "value": 601.23
+    },
+    {
+      "date": "2022-08-15",
+      "value": 603.89
+    },
+    {
+      "date": "2022-08-16",
+      "value": 600.06
+    },
+    {
+      "date": "2022-08-17",
+      "value": 590.35
+    },
+    {
+      "date": "2022-08-18",
+      "value": 596.07
+    },
+    {
+      "date": "2022-08-19",
+      "value": 581.4
+    },
+    {
+      "date": "2022-08-22",
+      "value": 564.14
+    },
+    {
+      "date": "2022-08-23",
+      "value": 563.25
+    },
+    {
+      "date": "2022-08-24",
+      "value": 563.42
+    },
+    {
+      "date": "2022-08-25",
+      "value": 577.11
+    },
+    {
+      "date": "2022-08-26",
+      "value": 557.39
+    },
+    {
+      "date": "2022-08-29",
+      "value": 545.07
+    },
+    {
+      "date": "2022-08-30",
+      "value": 542.16
+    },
+    {
+      "date": "2022-08-31",
+      "value": 539.13
+    },
+    {
+      "date": "2022-09-01",
+      "value": 525.98
+    },
+    {
+      "date": "2022-09-02",
+      "value": 522.02
+    },
+    {
+      "date": "2022-09-06",
+      "value": 517.33
+    },
+    {
+      "date": "2022-09-07",
+      "value": 519.34
+    },
+    {
+      "date": "2022-09-08",
+      "value": 526.3
+    },
+    {
+      "date": "2022-09-09",
+      "value": 536.42
+    },
+    {
+      "date": "2022-09-12",
+      "value": 540.69
+    },
+    {
+      "date": "2022-09-13",
+      "value": 522.4
+    },
+    {
+      "date": "2022-09-14",
+      "value": 518.98
+    },
+    {
+      "date": "2022-09-15",
+      "value": 511.17
+    },
+    {
+      "date": "2022-09-16",
+      "value": 509.35
+    },
+    {
+      "date": "2022-09-19",
+      "value": 510.5
+    },
+    {
+      "date": "2022-09-20",
+      "value": 504.33
+    },
+    {
+      "date": "2022-09-21",
+      "value": 500.06
+    },
+    {
+      "date": "2022-09-22",
+      "value": 489.3
+    },
+    {
+      "date": "2022-09-23",
+      "value": 481.83
+    },
+    {
+      "date": "2022-09-26",
+      "value": 471.79
+    },
+    {
+      "date": "2022-09-27",
+      "value": 475.11
+    },
+    {
+      "date": "2022-09-28",
+      "value": 476.64
+    },
+    {
+      "date": "2022-09-29",
+      "value": 466.94
+    },
+    {
+      "date": "2022-09-30",
+      "value": 463.76
+    },
+    {
+      "date": "2022-10-03",
+      "value": 476.07
+    },
+    {
+      "date": "2022-10-04",
+      "value": 496.52
+    },
+    {
+      "date": "2022-10-05",
+      "value": 500.8
+    },
+    {
+      "date": "2022-10-06",
+      "value": 499.55
+    },
+    {
+      "date": "2022-10-07",
+      "value": 479.31
+    },
+    {
+      "date": "2022-10-10",
+      "value": 469.63
+    },
+    {
+      "date": "2022-10-11",
+      "value": 458.35
+    },
+    {
+      "date": "2022-10-12",
+      "value": 456.65
+    },
+    {
+      "date": "2022-10-13",
+      "value": 466.35
+    },
+    {
+      "date": "2022-10-14",
+      "value": 454.52
+    },
+    {
+      "date": "2022-10-17",
+      "value": 462.46
+    },
+    {
+      "date": "2022-10-18",
+      "value": 466.56
+    },
+    {
+      "date": "2022-10-19",
+      "value": 467.45
+    },
+    {
+      "date": "2022-10-20",
+      "value": 468.69
+    },
+    {
+      "date": "2022-10-21",
+      "value": 477.75
+    },
+    {
+      "date": "2022-10-24",
+      "value": 483.16
+    },
+    {
+      "date": "2022-10-25",
+      "value": 492.25
+    },
+    {
+      "date": "2022-10-26",
+      "value": 493.82
+    },
+    {
+      "date": "2022-10-27",
+      "value": 489.77
+    },
+    {
+      "date": "2022-10-28",
+      "value": 497.34
+    },
+    {
+      "date": "2022-10-31",
+      "value": 493.76
+    },
+    {
+      "date": "2022-11-01",
+      "value": 498.44
+    },
+    {
+      "date": "2022-11-02",
+      "value": 487.21
+    },
+    {
+      "date": "2022-11-03",
+      "value": 483.17
+    },
+    {
+      "date": "2022-11-04",
+      "value": 498.81
+    },
+    {
+      "date": "2022-11-07",
+      "value": 509.44
+    },
+    {
+      "date": "2022-11-08",
+      "value": 519.81
+    },
+    {
+      "date": "2022-11-09",
+      "value": 512.92
+    },
+    {
+      "date": "2022-11-10",
+      "value": 545.95
+    },
+    {
+      "date": "2022-11-11",
+      "value": 571.47
+    },
+    {
+      "date": "2022-11-14",
+      "value": 567.22
+    },
+    {
+      "date": "2022-11-15",
+      "value": 582.21
+    },
+    {
+      "date": "2022-11-16",
+      "value": 567.64
+    },
+    {
+      "date": "2022-11-17",
+      "value": 565.53
+    },
+    {
+      "date": "2022-11-18",
+      "value": 567.82
+    },
+    {
+      "date": "2022-11-21",
+      "value": 559.15
+    },
+    {
+      "date": "2022-11-22",
+      "value": 569.14
+    },
+    {
+      "date": "2022-11-23",
+      "value": 573.66
+    },
+    {
+      "date": "2022-11-25",
+      "value": 573.75
+    },
+    {
+      "date": "2022-11-28",
+      "value": 562.84
+    },
+    {
+      "date": "2022-11-29",
+      "value": 561.08
+    },
+    {
+      "date": "2022-11-30",
+      "value": 581.86
+    },
+    {
+      "date": "2022-12-01",
+      "value": 585.63
+    },
+    {
+      "date": "2022-12-02",
+      "value": 581.05
+    },
+    {
+      "date": "2022-12-05",
+      "value": 575.62
+    },
+    {
+      "date": "2022-12-06",
+      "value": 563.99
+    },
+    {
+      "date": "2022-12-07",
+      "value": 560.51
+    },
+    {
+      "date": "2022-12-08",
+      "value": 568.43
+    },
+    {
+      "date": "2022-12-09",
+      "value": 570.63
+    },
+    {
+      "date": "2022-12-12",
+      "value": 575.39
+    },
+    {
+      "date": "2022-12-13",
+      "value": 582.49
+    },
+    {
+      "date": "2022-12-14",
+      "value": 580.47
+    },
+    {
+      "date": "2022-12-15",
+      "value": 560.26
+    },
+    {
+      "date": "2022-12-16",
+      "value": 553.67
+    },
+    {
+      "date": "2022-12-19",
+      "value": 549.33
+    },
+    {
+      "date": "2022-12-20",
+      "value": 546.58
+    },
+    {
+      "date": "2022-12-21",
+      "value": 554.39
+    },
+    {
+      "date": "2022-12-22",
+      "value": 541.44
+    },
+    {
+      "date": "2022-12-23",
+      "value": 539.21
+    },
+    {
+      "date": "2022-12-27",
+      "value": 533.81
+    },
+    {
+      "date": "2022-12-28",
+      "value": 527.41
+    },
+    {
+      "date": "2022-12-29",
+      "value": 537.78
+    },
+    {
+      "date": "2022-12-30",
+      "value": 536.5
+    },
+    {
+      "date": "2023-01-03",
+      "value": 534.1
+    },
+    {
+      "date": "2023-01-04",
+      "value": 546.89
+    },
+    {
+      "date": "2023-01-05",
+      "value": 541.61
+    },
+    {
+      "date": "2023-01-06",
+      "value": 558.36
+    },
+    {
+      "date": "2023-01-09",
+      "value": 571.16
+    },
+    {
+      "date": "2023-01-10",
+      "value": 577.46
+    },
+    {
+      "date": "2023-01-11",
+      "value": 584.6
+    },
+    {
+      "date": "2023-01-12",
+      "value": 591.75
+    },
+    {
+      "date": "2023-01-13",
+      "value": 594.6
+    },
+    {
+      "date": "2023-01-17",
+      "value": 598.4
+    },
+    {
+      "date": "2023-01-18",
+      "value": 595.48
+    },
+    {
+      "date": "2023-01-19",
+      "value": 585.5
+    },
+    {
+      "date": "2023-01-20",
+      "value": 598.39
+    },
+    {
+      "date": "2023-01-23",
+      "value": 617.22
+    },
+    {
+      "date": "2023-01-24",
+      "value": 616.52
+    },
+    {
+      "date": "2023-01-25",
+      "value": 619.34
+    },
+    {
+      "date": "2023-01-26",
+      "value": 625.56
+    },
+    {
+      "date": "2023-01-27",
+      "value": 623.41
+    },
+    {
+      "date": "2023-01-30",
+      "value": 614.74
+    },
+    {
+      "date": "2023-01-31",
+      "value": 616.98
+    },
+    {
+      "date": "2023-02-01",
+      "value": 636.76
+    },
+    {
+      "date": "2023-02-02",
+      "value": 649.8
+    },
+    {
+      "date": "2023-02-03",
+      "value": 641.53
+    },
+    {
+      "date": "2023-02-06",
+      "value": 626.07
+    },
+    {
+      "date": "2023-02-07",
+      "value": 637.83
+    },
+    {
+      "date": "2023-02-08",
+      "value": 633.76
+    },
+    {
+      "date": "2023-02-09",
+      "value": 635.63
+    },
+    {
+      "date": "2023-02-10",
+      "value": 628.57
+    },
+    {
+      "date": "2023-02-13",
+      "value": 630.58
+    },
+    {
+      "date": "2023-02-14",
+      "value": 641.82
+    },
+    {
+      "date": "2023-02-15",
+      "value": 637.98
+    },
+    {
+      "date": "2023-02-16",
+      "value": 628.63
+    },
+    {
+      "date": "2023-02-17",
+      "value": 619.79
+    },
+    {
+      "date": "2023-02-21",
+      "value": 608.24
+    },
+    {
+      "date": "2023-02-22",
+      "value": 604.93
+    },
+    {
+      "date": "2023-02-23",
+      "value": 620.5
+    },
+    {
+      "date": "2023-02-24",
+      "value": 613.47
+    },
+    {
+      "date": "2023-02-27",
+      "value": 613.99
+    },
+    {
+      "date": "2023-02-28",
+      "value": 614.97
+    },
+    {
+      "date": "2023-03-01",
+      "value": 617.53
+    },
+    {
+      "date": "2023-03-02",
+      "value": 619.24
+    },
+    {
+      "date": "2023-03-03",
+      "value": 628.4
+    },
+    {
+      "date": "2023-03-06",
+      "value": 628.15
+    },
+    {
+      "date": "2023-03-07",
+      "value": 621.26
+    },
+    {
+      "date": "2023-03-08",
+      "value": 627.13
+    },
+    {
+      "date": "2023-03-09",
+      "value": 619.43
+    },
+    {
+      "date": "2023-03-10",
+      "value": 609.58
+    },
+    {
+      "date": "2023-03-13",
+      "value": 610.59
+    },
+    {
+      "date": "2023-03-14",
+      "value": 619.44
+    },
+    {
+      "date": "2023-03-15",
+      "value": 611.85
+    },
+    {
+      "date": "2023-03-16",
+      "value": 628.94
+    },
+    {
+      "date": "2023-03-17",
+      "value": 631.13
+    },
+    {
+      "date": "2023-03-20",
+      "value": 635.24
+    },
+    {
+      "date": "2023-03-21",
+      "value": 637.97
+    },
+    {
+      "date": "2023-03-22",
+      "value": 638.12
+    },
+    {
+      "date": "2023-03-23",
+      "value": 652.88
+    },
+    {
+      "date": "2023-03-24",
+      "value": 645.95
+    },
+    {
+      "date": "2023-03-27",
+      "value": 640.39
+    },
+    {
+      "date": "2023-03-28",
+      "value": 639.02
+    },
+    {
+      "date": "2023-03-29",
+      "value": 651.44
+    },
+    {
+      "date": "2023-03-30",
+      "value": 659.17
+    },
+    {
+      "date": "2023-03-31",
+      "value": 662.44
+    },
+    {
+      "date": "2023-04-03",
+      "value": 658.17
+    },
+    {
+      "date": "2023-04-04",
+      "value": 650.26
+    },
+    {
+      "date": "2023-04-05",
+      "value": 643.38
+    },
+    {
+      "date": "2023-04-06",
+      "value": 638.23
+    },
+    {
+      "date": "2023-04-10",
+      "value": 651.27
+    },
+    {
+      "date": "2023-04-11",
+      "value": 650.65
+    },
+    {
+      "date": "2023-04-12",
+      "value": 644.21
+    },
+    {
+      "date": "2023-04-13",
+      "value": 648.27
+    },
+    {
+      "date": "2023-04-14",
+      "value": 648.23
+    },
+    {
+      "date": "2023-04-17",
+      "value": 645.5
+    },
+    {
+      "date": "2023-04-18",
+      "value": 645.49
+    },
+    {
+      "date": "2023-04-19",
+      "value": 640.43
+    },
+    {
+      "date": "2023-04-20",
+      "value": 642.79
+    },
+    {
+      "date": "2023-04-21",
+      "value": 639.97
+    },
+    {
+      "date": "2023-04-24",
+      "value": 635.54
+    },
+    {
+      "date": "2023-04-25",
+      "value": 621.54
+    },
+    {
+      "date": "2023-04-26",
+      "value": 624.19
+    },
+    {
+      "date": "2023-04-27",
+      "value": 630.32
+    },
+    {
+      "date": "2023-04-28",
+      "value": 637.11
+    },
+    {
+      "date": "2023-05-01",
       "value": 638.94
     },
     {
+      "date": "2023-05-02",
+      "value": 634.32
+    },
+    {
+      "date": "2023-05-03",
+      "value": 630.83
+    },
+    {
+      "date": "2023-05-04",
+      "value": 629.86
+    },
+    {
+      "date": "2023-05-05",
+      "value": 639.98
+    },
+    {
+      "date": "2023-05-08",
+      "value": 643.76
+    },
+    {
+      "date": "2023-05-09",
+      "value": 638.09
+    },
+    {
+      "date": "2023-05-10",
+      "value": 639.88
+    },
+    {
+      "date": "2023-05-11",
+      "value": 637.92
+    },
+    {
       "date": "2023-05-12",
-      "value": 638.91
+      "value": 637.9
     },
     {
       "date": "2023-05-15",
-      "value": 648.78
+      "value": 647.68
     },
     {
       "date": "2023-05-16",
-      "value": 652.27
+      "value": 651.2
     },
     {
       "date": "2023-05-17",
-      "value": 664.72
+      "value": 663.62
     },
     {
       "date": "2023-05-18",
-      "value": 683.77
+      "value": 682.66
     },
     {
       "date": "2023-05-19",
-      "value": 686.27
+      "value": 685.19
     },
     {
       "date": "2023-05-22",
-      "value": 687.33
+      "value": 686.29
     },
     {
       "date": "2023-05-23",
-      "value": 680.05
+      "value": 679.0
     },
     {
       "date": "2023-05-24",
-      "value": 673.83
+      "value": 672.85
     },
     {
       "date": "2023-05-25",
-      "value": 708.42
+      "value": 707.41
     },
     {
       "date": "2023-05-26",
-      "value": 738.43
+      "value": 737.37
     },
     {
       "date": "2023-05-30",
-      "value": 741.93
+      "value": 740.88
     },
     {
       "date": "2023-05-31",
-      "value": 726.2
+      "value": 725.15
     },
     {
       "date": "2023-06-01",
-      "value": 733.55
+      "value": 732.51
     },
     {
       "date": "2023-06-02",
-      "value": 739.38
+      "value": 738.31
     },
     {
       "date": "2023-06-05",
-      "value": 733.51
+      "value": 732.53
     },
     {
       "date": "2023-06-06",
-      "value": 737.56
+      "value": 736.54
     },
     {
       "date": "2023-06-07",
-      "value": 734.07
+      "value": 732.97
     },
     {
       "date": "2023-06-08",
-      "value": 737.38
+      "value": 736.26
     },
     {
       "date": "2023-06-09",
-      "value": 743.89
+      "value": 742.78
     },
     {
       "date": "2023-06-12",
-      "value": 758.57
+      "value": 757.38
     },
     {
       "date": "2023-06-13",
-      "value": 770.25
+      "value": 769.13
     },
     {
       "date": "2023-06-14",
-      "value": 778.17
+      "value": 776.98
     },
     {
       "date": "2023-06-15",
-      "value": 775.22
+      "value": 774.06
     },
     {
       "date": "2023-06-16",
-      "value": 772.94
+      "value": 771.85
     },
     {
       "date": "2023-06-20",
-      "value": 765.35
+      "value": 764.27
     },
     {
       "date": "2023-06-21",
-      "value": 752.26
+      "value": 751.31
     },
     {
       "date": "2023-06-22",
-      "value": 752.5
+      "value": 751.42
     },
     {
       "date": "2023-06-23",
-      "value": 740.89
+      "value": 739.82
     },
     {
       "date": "2023-06-26",
-      "value": 739.61
+      "value": 738.5
     },
     {
       "date": "2023-06-27",
-      "value": 753.41
+      "value": 752.2
     },
     {
       "date": "2023-06-28",
-      "value": 751.61
+      "value": 750.53
     },
     {
       "date": "2023-06-29",
-      "value": 753.3
+      "value": 752.25
     },
     {
       "date": "2023-06-30",
-      "value": 756.59
+      "value": 755.55
     },
     {
       "date": "2023-07-03",
-      "value": 764.51
+      "value": 763.52
     },
     {
       "date": "2023-07-05",
-      "value": 752.43
+      "value": 751.55
     },
     {
       "date": "2023-07-06",
-      "value": 740.95
+      "value": 740.06
     },
     {
       "date": "2023-07-07",
-      "value": 738.15
+      "value": 737.27
     },
     {
       "date": "2023-07-10",
-      "value": 745.78
+      "value": 744.88
     },
     {
       "date": "2023-07-11",
-      "value": 751.72
+      "value": 750.91
     },
     {
       "date": "2023-07-12",
-      "value": 762.14
+      "value": 761.21
     },
     {
       "date": "2023-07-13",
-      "value": 777.3
+      "value": 776.38
     },
     {
       "date": "2023-07-14",
-      "value": 778.52
+      "value": 777.6
     },
     {
       "date": "2023-07-17",
-      "value": 786.04
+      "value": 785.1
     },
     {
       "date": "2023-07-18",
-      "value": 786.97
+      "value": 786.08
     },
     {
       "date": "2023-07-19",
-      "value": 779.37
+      "value": 778.52
     },
     {
       "date": "2023-07-20",
-      "value": 762.15
+      "value": 761.41
     },
     {
       "date": "2023-07-21",
-      "value": 759.97
+      "value": 759.08
     },
     {
       "date": "2023-07-24",
-      "value": 760.92
+      "value": 760.03
     },
     {
       "date": "2023-07-25",
-      "value": 768.14
+      "value": 767.21
     },
     {
       "date": "2023-07-26",
-      "value": 762.44
+      "value": 761.57
     },
     {
       "date": "2023-07-27",
-      "value": 777.3
+      "value": 776.26
     },
     {
       "date": "2023-07-28",
-      "value": 787.17
+      "value": 786.03
     },
     {
       "date": "2023-07-31",
-      "value": 786.13
+      "value": 785.01
     },
     {
       "date": "2023-08-01",
-      "value": 786.06
+      "value": 784.95
     },
     {
       "date": "2023-08-02",
-      "value": 761.91
+      "value": 760.87
     },
     {
       "date": "2023-08-03",
-      "value": 759.34
+      "value": 758.29
     },
     {
       "date": "2023-08-04",
-      "value": 759.43
+      "value": 758.39
     },
     {
       "date": "2023-08-07",
-      "value": 766.28
+      "value": 765.2
     },
     {
       "date": "2023-08-08",
-      "value": 752.44
+      "value": 751.4
     },
     {
       "date": "2023-08-09",
-      "value": 746.14
+      "value": 745.12
     },
     {
       "date": "2023-08-10",
-      "value": 744.46
+      "value": 743.45
     },
     {
       "date": "2023-08-11",
-      "value": 730.05
+      "value": 729.16
     },
     {
       "date": "2023-08-14",
-      "value": 739.31
+      "value": 738.34
     },
     {
       "date": "2023-08-15",
-      "value": 731.71
+      "value": 730.8
     },
     {
       "date": "2023-08-16",
-      "value": 722.32
+      "value": 721.42
     },
     {
       "date": "2023-08-17",
-      "value": 716.79
+      "value": 715.88
     },
     {
       "date": "2023-08-18",
-      "value": 718.45
+      "value": 717.51
     },
     {
       "date": "2023-08-21",
-      "value": 730.0
+      "value": 729.01
     },
     {
       "date": "2023-08-22",
-      "value": 729.28
+      "value": 728.36
     },
     {
       "date": "2023-08-23",
-      "value": 738.76
+      "value": 737.82
     },
     {
       "date": "2023-08-24",
-      "value": 730.22
+      "value": 729.38
     },
     {
       "date": "2023-08-25",
-      "value": 726.71
+      "value": 725.69
     },
     {
       "date": "2023-08-28",
-      "value": 734.06
+      "value": 733.09
     },
     {
       "date": "2023-08-29",
-      "value": 747.26
+      "value": 746.21
     },
     {
       "date": "2023-08-30",
-      "value": 752.18
+      "value": 751.19
     },
     {
       "date": "2023-08-31",
-      "value": 756.53
+      "value": 755.56
     },
     {
       "date": "2023-09-01",
-      "value": 759.63
+      "value": 758.62
     },
     {
       "date": "2023-09-05",
-      "value": 756.97
+      "value": 755.93
     },
     {
       "date": "2023-09-06",
-      "value": 753.29
+      "value": 752.28
     },
     {
       "date": "2023-09-07",
-      "value": 740.84
+      "value": 739.87
     },
     {
       "date": "2023-09-08",
-      "value": 735.58
+      "value": 734.59
     },
     {
       "date": "2023-09-11",
-      "value": 736.88
+      "value": 735.85
     },
     {
       "date": "2023-09-12",
-      "value": 733.47
+      "value": 732.4
     },
     {
       "date": "2023-09-13",
-      "value": 735.68
+      "value": 734.6
     },
     {
       "date": "2023-09-14",
-      "value": 743.63
+      "value": 742.59
     },
     {
       "date": "2023-09-15",
-      "value": 730.49
+      "value": 729.52
     },
     {
       "date": "2023-09-18",
-      "value": 728.83
+      "value": 727.8
     },
     {
       "date": "2023-09-19",
-      "value": 721.99
+      "value": 720.9
     },
     {
       "date": "2023-09-20",
-      "value": 712.28
+      "value": 711.19
     },
     {
       "date": "2023-09-21",
-      "value": 698.11
+      "value": 697.03
     },
     {
       "date": "2023-09-22",
-      "value": 702.19
+      "value": 701.09
     },
     {
       "date": "2023-09-25",
-      "value": 706.49
+      "value": 705.43
     },
     {
       "date": "2023-09-26",
-      "value": 694.42
+      "value": 693.4
     },
     {
       "date": "2023-09-27",
-      "value": 698.42
+      "value": 697.38
     },
     {
       "date": "2023-09-28",
-      "value": 705.12
+      "value": 704.03
     },
     {
       "date": "2023-09-29",
-      "value": 708.57
+      "value": 707.47
     },
     {
       "date": "2023-10-02",
-      "value": 708.64
+      "value": 707.5
     },
     {
       "date": "2023-10-03",
-      "value": 697.85
+      "value": 696.69
     },
     {
       "date": "2023-10-04",
-      "value": 704.5
+      "value": 703.26
     },
     {
       "date": "2023-10-05",
-      "value": 705.23
+      "value": 704.04
     },
     {
       "date": "2023-10-06",
-      "value": 715.57
+      "value": 714.35
     },
     {
       "date": "2023-10-09",
-      "value": 715.89
+      "value": 714.76
     },
     {
       "date": "2023-10-10",
-      "value": 725.18
+      "value": 724.08
     },
     {
       "date": "2023-10-11",
-      "value": 732.07
+      "value": 730.93
     },
     {
       "date": "2023-10-12",
-      "value": 736.92
+      "value": 735.73
     },
     {
       "date": "2023-10-13",
-      "value": 723.71
+      "value": 722.58
     },
     {
       "date": "2023-10-16",
-      "value": 726.61
+      "value": 725.43
     },
     {
       "date": "2023-10-17",
-      "value": 727.65
+      "value": 726.51
     },
     {
       "date": "2023-10-18",
-      "value": 717.8
+      "value": 716.69
     },
     {
       "date": "2023-10-19",
-      "value": 707.67
+      "value": 706.54
     },
     {
       "date": "2023-10-20",
-      "value": 698.95
+      "value": 697.8
     },
     {
       "date": "2023-10-23",
-      "value": 698.06
+      "value": 696.96
     },
     {
       "date": "2023-10-24",
-      "value": 706.31
+      "value": 705.21
     },
     {
       "date": "2023-10-25",
-      "value": 689.93
+      "value": 688.93
     },
     {
       "date": "2023-10-26",
-      "value": 679.9
+      "value": 678.87
     },
     {
       "date": "2023-10-27",
-      "value": 682.89
+      "value": 681.79
     },
     {
       "date": "2023-10-30",
-      "value": 685.41
+      "value": 684.29
     },
     {
       "date": "2023-10-31",
-      "value": 688.6
+      "value": 687.4
     },
     {
       "date": "2023-11-01",
-      "value": 702.87
+      "value": 701.6
     },
     {
       "date": "2023-11-02",
-      "value": 723.24
+      "value": 721.97
     },
     {
       "date": "2023-11-03",
-      "value": 736.18
+      "value": 734.86
     },
     {
       "date": "2023-11-06",
-      "value": 742.55
+      "value": 741.24
     },
     {
       "date": "2023-11-07",
-      "value": 741.07
+      "value": 739.74
     },
     {
       "date": "2023-11-08",
-      "value": 741.21
+      "value": 739.85
     },
     {
       "date": "2023-11-09",
-      "value": 741.13
+      "value": 739.76
     },
     {
       "date": "2023-11-10",
-      "value": 758.53
+      "value": 757.02
     },
     {
       "date": "2023-11-13",
-      "value": 756.52
+      "value": 755.04
     },
     {
       "date": "2023-11-14",
-      "value": 774.47
+      "value": 772.95
     },
     {
       "date": "2023-11-15",
-      "value": 785.85
+      "value": 784.36
     },
     {
       "date": "2023-11-16",
-      "value": 787.07
+      "value": 785.45
     },
     {
       "date": "2023-11-17",
-      "value": 792.03
+      "value": 790.46
     },
     {
       "date": "2023-11-20",
-      "value": 801.58
+      "value": 800.0
     },
     {
       "date": "2023-11-21",
-      "value": 797.04
+      "value": 795.55
     },
     {
       "date": "2023-11-22",
-      "value": 798.3
+      "value": 796.8
     },
     {
       "date": "2023-11-24",
-      "value": 797.55
+      "value": 796.08
     },
     {
       "date": "2023-11-27",
-      "value": 796.27
+      "value": 794.76
     },
     {
       "date": "2023-11-28",
-      "value": 795.19
+      "value": 793.73
     },
     {
       "date": "2023-11-29",
-      "value": 801.28
+      "value": 799.79
     },
     {
       "date": "2023-11-30",
-      "value": 798.27
+      "value": 796.78
     },
     {
       "date": "2023-12-01",
-      "value": 800.07
+      "value": 798.56
     },
     {
       "date": "2023-12-04",
-      "value": 792.75
+      "value": 791.28
     },
     {
       "date": "2023-12-05",
-      "value": 785.09
+      "value": 783.6
     },
     {
       "date": "2023-12-06",
-      "value": 782.86
+      "value": 781.4
     },
     {
       "date": "2023-12-07",
-      "value": 793.23
+      "value": 791.69
     },
     {
       "date": "2023-12-08",
-      "value": 801.5
+      "value": 800.01
     },
     {
       "date": "2023-12-11",
-      "value": 815.94
+      "value": 814.27
     },
     {
       "date": "2023-12-12",
-      "value": 825.87
+      "value": 824.22
     },
     {
       "date": "2023-12-13",
-      "value": 832.9
+      "value": 831.32
     },
     {
       "date": "2023-12-14",
-      "value": 851.67
+      "value": 850.04
     },
     {
       "date": "2023-12-15",
-      "value": 856.46
+      "value": 854.79
     },
     {
       "date": "2023-12-18",
-      "value": 853.29
+      "value": 851.64
     },
     {
       "date": "2023-12-19",
-      "value": 858.22
+      "value": 856.57
     },
     {
       "date": "2023-12-20",
-      "value": 845.28
+      "value": 843.72
     },
     {
       "date": "2023-12-21",
-      "value": 861.79
+      "value": 860.17
     },
     {
       "date": "2023-12-22",
-      "value": 866.16
+      "value": 864.57
     },
     {
       "date": "2023-12-26",
-      "value": 875.44
+      "value": 873.77
     },
     {
       "date": "2023-12-27",
-      "value": 879.82
+      "value": 878.14
     },
     {
       "date": "2023-12-28",
-      "value": 882.54
+      "value": 880.94
     },
     {
       "date": "2023-12-29",
-      "value": 877.56
+      "value": 875.93
     },
     {
       "date": "2024-01-02",
-      "value": 853.66
+      "value": 852.14
     },
     {
       "date": "2024-01-03",
-      "value": 837.82
+      "value": 836.36
     },
     {
       "date": "2024-01-04",
-      "value": 831.15
+      "value": 829.7
     },
     {
       "date": "2024-01-05",
-      "value": 831.08
+      "value": 829.58
     },
     {
       "date": "2024-01-08",
-      "value": 848.26
+      "value": 846.77
     },
     {
       "date": "2024-01-09",
-      "value": 848.86
+      "value": 847.41
     },
     {
       "date": "2024-01-10",
-      "value": 847.54
+      "value": 846.15
     },
     {
       "date": "2024-01-11",
-      "value": 851.78
+      "value": 850.37
     },
     {
       "date": "2024-01-12",
-      "value": 851.03
+      "value": 849.66
     },
     {
       "date": "2024-01-16",
-      "value": 852.42
+      "value": 850.97
     },
     {
       "date": "2024-01-17",
-      "value": 845.7
+      "value": 844.32
     },
     {
       "date": "2024-01-18",
-      "value": 868.34
+      "value": 866.84
     },
     {
       "date": "2024-01-19",
-      "value": 895.28
+      "value": 893.69
     },
     {
       "date": "2024-01-22",
-      "value": 900.09
+      "value": 898.51
     },
     {
       "date": "2024-01-23",
-      "value": 900.3
+      "value": 898.72
     },
     {
       "date": "2024-01-24",
-      "value": 912.1
+      "value": 910.37
     },
     {
       "date": "2024-01-25",
-      "value": 910.97
+      "value": 909.17
     },
     {
       "date": "2024-01-26",
-      "value": 896.11
+      "value": 894.43
     },
     {
       "date": "2024-01-29",
-      "value": 903.0
+      "value": 901.35
     },
     {
       "date": "2024-01-30",
-      "value": 897.83
+      "value": 896.23
     },
     {
       "date": "2024-01-31",
-      "value": 885.74
+      "value": 884.13
     },
     {
       "date": "2024-02-01",
-      "value": 888.85
+      "value": 887.19
     },
     {
       "date": "2024-02-02",
-      "value": 899.97
+      "value": 898.29
     },
     {
       "date": "2024-02-05",
-      "value": 899.03
+      "value": 897.33
     },
     {
       "date": "2024-02-06",
-      "value": 900.06
+      "value": 898.44
     },
     {
       "date": "2024-02-07",
-      "value": 912.21
+      "value": 910.61
     },
     {
       "date": "2024-02-08",
-      "value": 935.53
+      "value": 934.39
     },
     {
       "date": "2024-02-09",
-      "value": 947.28
+      "value": 945.98
     },
     {
       "date": "2024-02-12",
-      "value": 953.3
+      "value": 952.33
     },
     {
       "date": "2024-02-13",
-      "value": 940.65
+      "value": 939.62
     },
     {
       "date": "2024-02-14",
-      "value": 951.94
+      "value": 950.86
     },
     {
       "date": "2024-02-15",
-      "value": 957.54
+      "value": 956.51
     },
     {
       "date": "2024-02-16",
-      "value": 953.74
+      "value": 952.57
     },
     {
       "date": "2024-02-20",
-      "value": 946.79
+      "value": 945.64
     },
     {
       "date": "2024-02-21",
-      "value": 945.34
+      "value": 944.19
     },
     {
       "date": "2024-02-22",
-      "value": 984.86
+      "value": 983.67
     },
     {
       "date": "2024-02-23",
-      "value": 983.96
+      "value": 982.83
     },
     {
       "date": "2024-02-26",
-      "value": 993.71
+      "value": 992.6
     },
     {
       "date": "2024-02-27",
-      "value": 990.06
+      "value": 988.96
     },
     {
       "date": "2024-02-28",
-      "value": 983.96
+      "value": 982.84
     },
     {
       "date": "2024-02-29",
-      "value": 999.48
+      "value": 998.31
     },
     {
       "date": "2024-03-01",
-      "value": 1025.64
+      "value": 1024.41
     },
     {
       "date": "2024-03-04",
-      "value": 1040.56
+      "value": 1039.28
     },
     {
       "date": "2024-03-05",
-      "value": 1026.15
+      "value": 1024.91
     },
     {
       "date": "2024-03-06",
-      "value": 1042.57
+      "value": 1041.3
     },
     {
       "date": "2024-03-07",
-      "value": 1064.21
-    },
-    {
-      "date": "2024-03-08",
-      "value": 1045.6
-    },
-    {
-      "date": "2024-03-11",
-      "value": 1028.04
-    },
-    {
-      "date": "2024-03-12",
-      "value": 1041.75
-    },
-    {
-      "date": "2024-03-13",
-      "value": 1029.04
-    },
-    {
-      "date": "2024-03-14",
-      "value": 1016.63
-    },
-    {
-      "date": "2024-03-15",
-      "value": 1007.06
-    },
-    {
-      "date": "2024-03-18",
-      "value": 1012.99
-    },
-    {
-      "date": "2024-03-19",
-      "value": 1004.95
-    },
-    {
-      "date": "2024-03-20",
-      "value": 1018.11
-    },
-    {
-      "date": "2024-03-21",
-      "value": 1046.29
-    },
-    {
-      "date": "2024-03-22",
-      "value": 1044.12
-    },
-    {
-      "date": "2024-03-25",
-      "value": 1044.4
-    },
-    {
-      "date": "2024-03-26",
-      "value": 1042.55
-    },
-    {
-      "date": "2024-03-27",
-      "value": 1046.81
-    },
-    {
-      "date": "2024-03-28",
-      "value": 1045.02
-    },
-    {
-      "date": "2024-04-01",
-      "value": 1056.1
-    },
-    {
-      "date": "2024-04-02",
-      "value": 1046.62
-    },
-    {
-      "date": "2024-04-03",
-      "value": 1048.93
-    },
-    {
-      "date": "2024-04-04",
-      "value": 1034.78
-    },
-    {
-      "date": "2024-04-05",
-      "value": 1036.88
-    },
-    {
-      "date": "2024-04-08",
-      "value": 1038.19
-    },
-    {
-      "date": "2024-04-09",
-      "value": 1043.38
-    },
-    {
-      "date": "2024-04-10",
-      "value": 1035.03
-    },
-    {
-      "date": "2024-04-11",
-      "value": 1049.17
-    },
-    {
-      "date": "2024-04-12",
-      "value": 1025.82
-    },
-    {
-      "date": "2024-04-15",
-      "value": 1012.83
-    },
-    {
-      "date": "2024-04-16",
-      "value": 1008.16
-    },
-    {
-      "date": "2024-04-17",
-      "value": 984.26
-    },
-    {
-      "date": "2024-04-18",
-      "value": 977.17
-    },
-    {
-      "date": "2024-04-19",
-      "value": 939.47
-    },
-    {
-      "date": "2024-04-22",
-      "value": 948.06
-    },
-    {
-      "date": "2024-04-23",
-      "value": 962.41
-    },
-    {
-      "date": "2024-04-24",
-      "value": 974.03
-    },
-    {
-      "date": "2024-04-25",
-      "value": 975.78
-    },
-    {
-      "date": "2024-04-26",
-      "value": 995.26
-    },
-    {
-      "date": "2024-04-29",
-      "value": 998.3
-    },
-    {
-      "date": "2024-04-30",
-      "value": 983.25
-    },
-    {
-      "date": "2024-05-01",
-      "value": 965.42
-    },
-    {
-      "date": "2024-05-02",
-      "value": 975.94
-    },
-    {
-      "date": "2024-05-03",
-      "value": 994.77
-    },
-    {
-      "date": "2024-05-06",
-      "value": 1011.29
-    },
-    {
-      "date": "2024-05-07",
-      "value": 1015.8
-    },
-    {
-      "date": "2024-05-08",
-      "value": 1013.8
-    },
-    {
-      "date": "2024-05-09",
-      "value": 1008.87
-    },
-    {
-      "date": "2024-05-10",
-      "value": 1022.21
-    },
-    {
-      "date": "2024-05-13",
-      "value": 1023.9
-    },
-    {
-      "date": "2024-05-14",
-      "value": 1034.24
-    },
-    {
-      "date": "2024-05-15",
-      "value": 1053.53
-    },
-    {
-      "date": "2024-05-16",
-      "value": 1055.59
-    },
-    {
-      "date": "2024-05-17",
-      "value": 1047.12
-    },
-    {
-      "date": "2024-05-20",
-      "value": 1062.22
-    },
-    {
-      "date": "2024-05-21",
-      "value": 1059.5
-    },
-    {
-      "date": "2024-05-22",
-      "value": 1060.8
-    },
-    {
-      "date": "2024-05-23",
-      "value": 1066.31
-    },
-    {
-      "date": "2024-05-24",
-      "value": 1074.13
-    },
-    {
-      "date": "2024-05-28",
-      "value": 1092.7
-    },
-    {
-      "date": "2024-05-29",
-      "value": 1073.94
-    },
-    {
-      "date": "2024-05-30",
-      "value": 1063.68
-    },
-    {
-      "date": "2024-05-31",
-      "value": 1055.29
-    },
-    {
-      "date": "2024-06-03",
-      "value": 1067.71
-    },
-    {
-      "date": "2024-06-04",
-      "value": 1060.44
-    },
-    {
-      "date": "2024-06-05",
-      "value": 1094.87
-    },
-    {
-      "date": "2024-06-06",
-      "value": 1091.85
-    },
-    {
-      "date": "2024-06-07",
-      "value": 1095.29
-    },
-    {
-      "date": "2024-06-10",
-      "value": 1101.63
-    },
-    {
-      "date": "2024-06-11",
-      "value": 1102.56
-    },
-    {
-      "date": "2024-06-12",
-      "value": 1127.21
-    },
-    {
-      "date": "2024-06-13",
-      "value": 1138.16
-    },
-    {
-      "date": "2024-06-14",
-      "value": 1132.73
-    },
-    {
-      "date": "2024-06-17",
-      "value": 1145.63
-    },
-    {
-      "date": "2024-06-18",
-      "value": 1162.32
-    },
-    {
-      "date": "2024-06-20",
-      "value": 1150.49
-    },
-    {
-      "date": "2024-06-21",
-      "value": 1136.47
-    },
-    {
-      "date": "2024-06-24",
-      "value": 1114.21
-    },
-    {
-      "date": "2024-06-25",
-      "value": 1125.99
-    },
-    {
-      "date": "2024-06-26",
-      "value": 1130.52
-    },
-    {
-      "date": "2024-06-27",
-      "value": 1126.91
-    },
-    {
-      "date": "2024-06-28",
-      "value": 1132.16
-    },
-    {
-      "date": "2024-07-01",
-      "value": 1129.57
-    },
-    {
-      "date": "2024-07-02",
-      "value": 1137.28
-    },
-    {
-      "date": "2024-07-03",
-      "value": 1155.41
-    },
-    {
-      "date": "2024-07-05",
-      "value": 1165.77
-    },
-    {
-      "date": "2024-07-08",
-      "value": 1177.69
-    },
-    {
-      "date": "2024-07-09",
-      "value": 1178.77
-    },
-    {
-      "date": "2024-07-10",
-      "value": 1197.74
-    },
-    {
-      "date": "2024-07-11",
-      "value": 1178.69
-    },
-    {
-      "date": "2024-07-12",
-      "value": 1185.52
-    },
-    {
-      "date": "2024-07-15",
-      "value": 1181.53
-    },
-    {
-      "date": "2024-07-16",
-      "value": 1185.49
-    },
-    {
-      "date": "2024-07-17",
-      "value": 1126.97
-    },
-    {
-      "date": "2024-07-18",
-      "value": 1114.1
-    },
-    {
-      "date": "2024-07-19",
-      "value": 1094.03
-    },
-    {
-      "date": "2024-07-22",
-      "value": 1112.07
-    },
-    {
-      "date": "2024-07-23",
-      "value": 1111.1
-    },
-    {
-      "date": "2024-07-24",
-      "value": 1073.09
-    },
-    {
-      "date": "2024-07-25",
-      "value": 1050.45
-    },
-    {
-      "date": "2024-07-26",
-      "value": 1059.38
-    },
-    {
-      "date": "2024-07-29",
-      "value": 1055.68
-    },
-    {
-      "date": "2024-07-30",
-      "value": 1030.61
-    },
-    {
-      "date": "2024-07-31",
-      "value": 1086.57
-    },
-    {
-      "date": "2024-08-01",
-      "value": 1038.05
-    },
-    {
-      "date": "2024-08-02",
-      "value": 982.59
-    },
-    {
-      "date": "2024-08-05",
-      "value": 949.68
-    },
-    {
-      "date": "2024-08-06",
-      "value": 969.53
-    },
-    {
-      "date": "2024-08-07",
-      "value": 958.93
-    },
-    {
-      "date": "2024-08-08",
-      "value": 995.94
-    },
-    {
-      "date": "2024-08-09",
-      "value": 999.43
-    },
-    {
-      "date": "2024-08-12",
-      "value": 1005.76
-    },
-    {
-      "date": "2024-08-13",
-      "value": 1035.02
-    },
-    {
-      "date": "2024-08-14",
-      "value": 1042.53
-    },
-    {
-      "date": "2024-08-15",
-      "value": 1074.27
-    },
-    {
-      "date": "2024-08-16",
-      "value": 1085.85
-    },
-    {
-      "date": "2024-08-19",
-      "value": 1097.53
-    },
-    {
-      "date": "2024-08-20",
-      "value": 1092.93
-    },
-    {
-      "date": "2024-08-21",
-      "value": 1099.09
-    },
-    {
-      "date": "2024-08-22",
-      "value": 1077.34
-    },
-    {
-      "date": "2024-08-23",
-      "value": 1089.39
-    },
-    {
-      "date": "2024-08-26",
-      "value": 1071.01
-    },
-    {
-      "date": "2024-08-27",
-      "value": 1072.05
-    },
-    {
-      "date": "2024-08-28",
       "value": 1062.81
     },
     {
+      "date": "2024-03-08",
+      "value": 1044.25
+    },
+    {
+      "date": "2024-03-11",
+      "value": 1026.63
+    },
+    {
+      "date": "2024-03-12",
+      "value": 1040.24
+    },
+    {
+      "date": "2024-03-13",
+      "value": 1027.63
+    },
+    {
+      "date": "2024-03-14",
+      "value": 1015.27
+    },
+    {
+      "date": "2024-03-15",
+      "value": 1005.69
+    },
+    {
+      "date": "2024-03-18",
+      "value": 1011.67
+    },
+    {
+      "date": "2024-03-19",
+      "value": 1003.7
+    },
+    {
+      "date": "2024-03-20",
+      "value": 1016.85
+    },
+    {
+      "date": "2024-03-21",
+      "value": 1045.01
+    },
+    {
+      "date": "2024-03-22",
+      "value": 1042.84
+    },
+    {
+      "date": "2024-03-25",
+      "value": 1043.21
+    },
+    {
+      "date": "2024-03-26",
+      "value": 1041.35
+    },
+    {
+      "date": "2024-03-27",
+      "value": 1045.53
+    },
+    {
+      "date": "2024-03-28",
+      "value": 1043.72
+    },
+    {
+      "date": "2024-04-01",
+      "value": 1054.72
+    },
+    {
+      "date": "2024-04-02",
+      "value": 1045.26
+    },
+    {
+      "date": "2024-04-03",
+      "value": 1047.59
+    },
+    {
+      "date": "2024-04-04",
+      "value": 1033.57
+    },
+    {
+      "date": "2024-04-05",
+      "value": 1035.59
+    },
+    {
+      "date": "2024-04-08",
+      "value": 1036.92
+    },
+    {
+      "date": "2024-04-09",
+      "value": 1042.09
+    },
+    {
+      "date": "2024-04-10",
+      "value": 1033.77
+    },
+    {
+      "date": "2024-04-11",
+      "value": 1047.87
+    },
+    {
+      "date": "2024-04-12",
+      "value": 1024.67
+    },
+    {
+      "date": "2024-04-15",
+      "value": 1011.62
+    },
+    {
+      "date": "2024-04-16",
+      "value": 1006.87
+    },
+    {
+      "date": "2024-04-17",
+      "value": 983.0
+    },
+    {
+      "date": "2024-04-18",
+      "value": 975.96
+    },
+    {
+      "date": "2024-04-19",
+      "value": 938.13
+    },
+    {
+      "date": "2024-04-22",
+      "value": 946.77
+    },
+    {
+      "date": "2024-04-23",
+      "value": 961.08
+    },
+    {
+      "date": "2024-04-24",
+      "value": 972.67
+    },
+    {
+      "date": "2024-04-25",
+      "value": 974.32
+    },
+    {
+      "date": "2024-04-26",
+      "value": 993.86
+    },
+    {
+      "date": "2024-04-29",
+      "value": 996.88
+    },
+    {
+      "date": "2024-04-30",
+      "value": 981.94
+    },
+    {
+      "date": "2024-05-01",
+      "value": 964.22
+    },
+    {
+      "date": "2024-05-02",
+      "value": 974.68
+    },
+    {
+      "date": "2024-05-03",
+      "value": 993.44
+    },
+    {
+      "date": "2024-05-06",
+      "value": 1009.92
+    },
+    {
+      "date": "2024-05-07",
+      "value": 1014.54
+    },
+    {
+      "date": "2024-05-08",
+      "value": 1012.44
+    },
+    {
+      "date": "2024-05-09",
+      "value": 1007.47
+    },
+    {
+      "date": "2024-05-10",
+      "value": 1020.79
+    },
+    {
+      "date": "2024-05-13",
+      "value": 1022.58
+    },
+    {
+      "date": "2024-05-14",
+      "value": 1032.83
+    },
+    {
+      "date": "2024-05-15",
+      "value": 1051.98
+    },
+    {
+      "date": "2024-05-16",
+      "value": 1054.1
+    },
+    {
+      "date": "2024-05-17",
+      "value": 1045.62
+    },
+    {
+      "date": "2024-05-20",
+      "value": 1060.62
+    },
+    {
+      "date": "2024-05-21",
+      "value": 1057.92
+    },
+    {
+      "date": "2024-05-22",
+      "value": 1059.11
+    },
+    {
+      "date": "2024-05-23",
+      "value": 1064.74
+    },
+    {
+      "date": "2024-05-24",
+      "value": 1072.41
+    },
+    {
+      "date": "2024-05-28",
+      "value": 1090.98
+    },
+    {
+      "date": "2024-05-29",
+      "value": 1072.23
+    },
+    {
+      "date": "2024-05-30",
+      "value": 1061.96
+    },
+    {
+      "date": "2024-05-31",
+      "value": 1053.58
+    },
+    {
+      "date": "2024-06-03",
+      "value": 1066.03
+    },
+    {
+      "date": "2024-06-04",
+      "value": 1058.84
+    },
+    {
+      "date": "2024-06-05",
+      "value": 1093.14
+    },
+    {
+      "date": "2024-06-06",
+      "value": 1090.12
+    },
+    {
+      "date": "2024-06-07",
+      "value": 1093.55
+    },
+    {
+      "date": "2024-06-10",
+      "value": 1099.84
+    },
+    {
+      "date": "2024-06-11",
+      "value": 1100.79
+    },
+    {
+      "date": "2024-06-12",
+      "value": 1125.4
+    },
+    {
+      "date": "2024-06-13",
+      "value": 1136.32
+    },
+    {
+      "date": "2024-06-14",
+      "value": 1130.97
+    },
+    {
+      "date": "2024-06-17",
+      "value": 1143.71
+    },
+    {
+      "date": "2024-06-18",
+      "value": 1160.5
+    },
+    {
+      "date": "2024-06-20",
+      "value": 1148.64
+    },
+    {
+      "date": "2024-06-21",
+      "value": 1134.66
+    },
+    {
+      "date": "2024-06-24",
+      "value": 1112.43
+    },
+    {
+      "date": "2024-06-25",
+      "value": 1124.21
+    },
+    {
+      "date": "2024-06-26",
+      "value": 1128.88
+    },
+    {
+      "date": "2024-06-27",
+      "value": 1125.25
+    },
+    {
+      "date": "2024-06-28",
+      "value": 1130.41
+    },
+    {
+      "date": "2024-07-01",
+      "value": 1127.77
+    },
+    {
+      "date": "2024-07-02",
+      "value": 1135.51
+    },
+    {
+      "date": "2024-07-03",
+      "value": 1153.63
+    },
+    {
+      "date": "2024-07-05",
+      "value": 1164.08
+    },
+    {
+      "date": "2024-07-08",
+      "value": 1175.82
+    },
+    {
+      "date": "2024-07-09",
+      "value": 1176.89
+    },
+    {
+      "date": "2024-07-10",
+      "value": 1195.79
+    },
+    {
+      "date": "2024-07-11",
+      "value": 1176.9
+    },
+    {
+      "date": "2024-07-12",
+      "value": 1183.72
+    },
+    {
+      "date": "2024-07-15",
+      "value": 1179.7
+    },
+    {
+      "date": "2024-07-16",
+      "value": 1183.66
+    },
+    {
+      "date": "2024-07-17",
+      "value": 1125.31
+    },
+    {
+      "date": "2024-07-18",
+      "value": 1112.32
+    },
+    {
+      "date": "2024-07-19",
+      "value": 1092.57
+    },
+    {
+      "date": "2024-07-22",
+      "value": 1110.36
+    },
+    {
+      "date": "2024-07-23",
+      "value": 1109.54
+    },
+    {
+      "date": "2024-07-24",
+      "value": 1071.65
+    },
+    {
+      "date": "2024-07-25",
+      "value": 1048.95
+    },
+    {
+      "date": "2024-07-26",
+      "value": 1057.72
+    },
+    {
+      "date": "2024-07-29",
+      "value": 1054.08
+    },
+    {
+      "date": "2024-07-30",
+      "value": 1029.06
+    },
+    {
+      "date": "2024-07-31",
+      "value": 1085.01
+    },
+    {
+      "date": "2024-08-01",
+      "value": 1036.69
+    },
+    {
+      "date": "2024-08-02",
+      "value": 981.47
+    },
+    {
+      "date": "2024-08-05",
+      "value": 948.39
+    },
+    {
+      "date": "2024-08-06",
+      "value": 968.49
+    },
+    {
+      "date": "2024-08-07",
+      "value": 957.82
+    },
+    {
+      "date": "2024-08-08",
+      "value": 994.75
+    },
+    {
+      "date": "2024-08-09",
+      "value": 998.29
+    },
+    {
+      "date": "2024-08-12",
+      "value": 1004.54
+    },
+    {
+      "date": "2024-08-13",
+      "value": 1033.76
+    },
+    {
+      "date": "2024-08-14",
+      "value": 1041.31
+    },
+    {
+      "date": "2024-08-15",
+      "value": 1072.97
+    },
+    {
+      "date": "2024-08-16",
+      "value": 1084.71
+    },
+    {
+      "date": "2024-08-19",
+      "value": 1096.32
+    },
+    {
+      "date": "2024-08-20",
+      "value": 1091.78
+    },
+    {
+      "date": "2024-08-21",
+      "value": 1097.91
+    },
+    {
+      "date": "2024-08-22",
+      "value": 1076.32
+    },
+    {
+      "date": "2024-08-23",
+      "value": 1088.29
+    },
+    {
+      "date": "2024-08-26",
+      "value": 1069.94
+    },
+    {
+      "date": "2024-08-27",
+      "value": 1070.91
+    },
+    {
+      "date": "2024-08-28",
+      "value": 1061.72
+    },
+    {
       "date": "2024-08-29",
-      "value": 1060.88
+      "value": 1059.85
     },
     {
       "date": "2024-08-30",
-      "value": 1076.49
+      "value": 1075.32
     },
     {
       "date": "2024-09-03",
-      "value": 1022.38
+      "value": 1021.49
     },
     {
       "date": "2024-09-04",
-      "value": 1013.21
+      "value": 1012.34
     },
     {
       "date": "2024-09-05",
-      "value": 1002.49
+      "value": 1001.53
     },
     {
       "date": "2024-09-06",
-      "value": 972.52
+      "value": 971.57
     },
     {
       "date": "2024-09-09",
-      "value": 981.87
+      "value": 980.94
     },
     {
       "date": "2024-09-10",
-      "value": 988.34
+      "value": 987.44
     },
     {
       "date": "2024-09-11",
-      "value": 1018.95
+      "value": 1018.05
     },
     {
       "date": "2024-09-12",
-      "value": 1028.51
+      "value": 1027.77
     },
     {
       "date": "2024-09-13",
-      "value": 1040.28
+      "value": 1039.54
     },
     {
       "date": "2024-09-16",
-      "value": 1032.13
+      "value": 1031.37
     },
     {
       "date": "2024-09-17",
-      "value": 1032.15
+      "value": 1031.26
     },
     {
       "date": "2024-09-18",
-      "value": 1023.08
+      "value": 1022.27
     },
     {
       "date": "2024-09-19",
-      "value": 1048.54
+      "value": 1047.57
     },
     {
       "date": "2024-09-20",
-      "value": 1044.03
+      "value": 1043.22
     },
     {
       "date": "2024-09-23",
-      "value": 1051.93
+      "value": 1051.08
     },
     {
       "date": "2024-09-24",
-      "value": 1064.57
+      "value": 1063.65
     },
     {
       "date": "2024-09-25",
-      "value": 1073.09
+      "value": 1072.18
     },
     {
       "date": "2024-09-26",
-      "value": 1114.78
+      "value": 1113.76
     },
     {
       "date": "2024-09-27",
-      "value": 1111.58
+      "value": 1110.8
     },
     {
       "date": "2024-09-30",
-      "value": 1091.76
+      "value": 1090.99
     },
     {
       "date": "2024-10-01",
-      "value": 1074.21
+      "value": 1073.52
     },
     {
       "date": "2024-10-02",
-      "value": 1076.41
+      "value": 1075.58
     },
     {
       "date": "2024-10-03",
-      "value": 1079.65
+      "value": 1078.85
     },
     {
       "date": "2024-10-04",
-      "value": 1091.13
+      "value": 1090.31
     },
     {
       "date": "2024-10-07",
-      "value": 1095.7
+      "value": 1094.92
     },
     {
       "date": "2024-10-08",
-      "value": 1100.28
+      "value": 1099.54
     },
     {
       "date": "2024-10-09",
-      "value": 1110.79
+      "value": 1110.02
     },
     {
       "date": "2024-10-10",
-      "value": 1108.84
+      "value": 1108.14
     },
     {
       "date": "2024-10-11",
-      "value": 1117.96
+      "value": 1117.22
     },
     {
       "date": "2024-10-14",
-      "value": 1130.39
+      "value": 1129.61
     },
     {
       "date": "2024-10-15",
-      "value": 1095.7
+      "value": 1095.31
     },
     {
       "date": "2024-10-16",
-      "value": 1087.93
+      "value": 1087.59
     },
     {
       "date": "2024-10-17",
-      "value": 1100.0
+      "value": 1099.66
     },
     {
       "date": "2024-10-18",
-      "value": 1098.05
+      "value": 1097.66
     },
     {
       "date": "2024-10-21",
-      "value": 1099.18
+      "value": 1098.82
     },
     {
       "date": "2024-10-22",
-      "value": 1090.21
+      "value": 1089.8
     },
     {
       "date": "2024-10-23",
-      "value": 1079.51
+      "value": 1078.97
     },
     {
       "date": "2024-10-24",
-      "value": 1080.95
+      "value": 1080.39
     },
     {
       "date": "2024-10-25",
-      "value": 1089.58
+      "value": 1088.96
     },
     {
       "date": "2024-10-28",
-      "value": 1092.49
+      "value": 1092.0
     },
     {
       "date": "2024-10-29",
-      "value": 1106.51
+      "value": 1106.06
     },
     {
       "date": "2024-10-30",
-      "value": 1089.25
+      "value": 1089.03
     },
     {
       "date": "2024-10-31",
-      "value": 1062.14
+      "value": 1061.93
     },
     {
       "date": "2024-11-01",
-      "value": 1065.58
+      "value": 1065.24
     },
     {
       "date": "2024-11-04",
-      "value": 1067.59
+      "value": 1067.34
     },
     {
       "date": "2024-11-05",
-      "value": 1082.7
+      "value": 1082.54
     },
     {
       "date": "2024-11-06",
-      "value": 1100.65
+      "value": 1100.54
     },
     {
       "date": "2024-11-07",
-      "value": 1121.95
+      "value": 1121.76
     },
     {
       "date": "2024-11-08",
-      "value": 1117.86
+      "value": 1117.76
     },
     {
       "date": "2024-11-11",
-      "value": 1099.05
+      "value": 1099.04
     },
     {
       "date": "2024-11-12",
-      "value": 1079.89
+      "value": 1079.91
     },
     {
       "date": "2024-11-13",
-      "value": 1065.39
+      "value": 1065.52
     },
     {
       "date": "2024-11-14",
-      "value": 1058.54
+      "value": 1058.47
     },
     {
       "date": "2024-11-15",
-      "value": 1042.35
+      "value": 1042.45
     },
     {
       "date": "2024-11-18",
@@ -3984,355 +3984,355 @@
     },
     {
       "date": "2024-11-19",
-      "value": 1053.28
+      "value": 1053.49
     },
     {
       "date": "2024-11-20",
-      "value": 1047.44
+      "value": 1047.74
     },
     {
       "date": "2024-11-21",
-      "value": 1060.02
+      "value": 1060.33
     },
     {
       "date": "2024-11-22",
-      "value": 1063.86
+      "value": 1064.21
     },
     {
       "date": "2024-11-25",
-      "value": 1071.65
+      "value": 1072.02
     },
     {
       "date": "2024-11-26",
-      "value": 1063.13
+      "value": 1063.57
     },
     {
       "date": "2024-11-27",
-      "value": 1046.82
+      "value": 1047.29
     },
     {
       "date": "2024-11-29",
-      "value": 1055.17
+      "value": 1055.63
     },
     {
       "date": "2024-12-02",
-      "value": 1073.06
+      "value": 1073.41
     },
     {
       "date": "2024-12-03",
-      "value": 1081.82
+      "value": 1082.33
     },
     {
       "date": "2024-12-04",
-      "value": 1090.54
+      "value": 1091.22
     },
     {
       "date": "2024-12-05",
-      "value": 1079.68
+      "value": 1080.41
     },
     {
       "date": "2024-12-06",
-      "value": 1081.63
+      "value": 1082.34
     },
     {
       "date": "2024-12-09",
-      "value": 1073.29
+      "value": 1073.94
     },
     {
       "date": "2024-12-10",
-      "value": 1059.35
+      "value": 1060.09
     },
     {
       "date": "2024-12-11",
-      "value": 1074.79
+      "value": 1075.54
     },
     {
       "date": "2024-12-12",
-      "value": 1073.87
+      "value": 1074.69
     },
     {
       "date": "2024-12-13",
-      "value": 1090.81
+      "value": 1091.73
     },
     {
       "date": "2024-12-16",
-      "value": 1099.73
+      "value": 1100.66
     },
     {
       "date": "2024-12-17",
-      "value": 1093.2
+      "value": 1094.01
     },
     {
       "date": "2024-12-18",
-      "value": 1068.67
+      "value": 1069.44
     },
     {
       "date": "2024-12-19",
-      "value": 1041.68
+      "value": 1042.47
     },
     {
       "date": "2024-12-20",
-      "value": 1047.44
+      "value": 1048.21
     },
     {
       "date": "2024-12-23",
-      "value": 1065.3
+      "value": 1065.88
     },
     {
       "date": "2024-12-24",
-      "value": 1072.81
+      "value": 1073.44
     },
     {
       "date": "2024-12-26",
-      "value": 1073.17
+      "value": 1073.85
     },
     {
       "date": "2024-12-27",
-      "value": 1068.92
+      "value": 1069.6
     },
     {
       "date": "2024-12-30",
-      "value": 1054.2
+      "value": 1054.89
     },
     {
       "date": "2024-12-31",
-      "value": 1047.58
+      "value": 1048.23
     },
     {
       "date": "2025-01-02",
-      "value": 1052.97
+      "value": 1053.67
     },
     {
       "date": "2025-01-03",
-      "value": 1077.33
+      "value": 1078.11
     },
     {
       "date": "2025-01-06",
-      "value": 1114.84
+      "value": 1115.58
     },
     {
       "date": "2025-01-07",
-      "value": 1108.28
+      "value": 1109.0
     },
     {
       "date": "2025-01-08",
-      "value": 1101.36
+      "value": 1102.19
     },
     {
       "date": "2025-01-10",
-      "value": 1087.1
+      "value": 1087.99
     },
     {
       "date": "2025-01-13",
-      "value": 1074.78
+      "value": 1075.61
     },
     {
       "date": "2025-01-14",
-      "value": 1079.18
+      "value": 1079.93
     },
     {
       "date": "2025-01-15",
-      "value": 1098.57
+      "value": 1099.32
     },
     {
       "date": "2025-01-16",
-      "value": 1111.33
+      "value": 1112.07
     },
     {
       "date": "2025-01-17",
-      "value": 1130.12
+      "value": 1130.79
     },
     {
       "date": "2025-01-21",
-      "value": 1151.98
+      "value": 1152.89
     },
     {
       "date": "2025-01-22",
-      "value": 1173.01
+      "value": 1174.12
     },
     {
       "date": "2025-01-23",
-      "value": 1162.87
+      "value": 1163.94
     },
     {
       "date": "2025-01-24",
-      "value": 1152.6
+      "value": 1153.74
     },
     {
       "date": "2025-01-27",
-      "value": 1084.51
+      "value": 1085.39
     },
     {
       "date": "2025-01-28",
-      "value": 1086.09
+      "value": 1087.03
     },
     {
       "date": "2025-01-29",
-      "value": 1089.5
+      "value": 1090.39
     },
     {
       "date": "2025-01-30",
-      "value": 1110.59
+      "value": 1111.45
     },
     {
       "date": "2025-01-31",
-      "value": 1102.54
+      "value": 1103.52
     },
     {
       "date": "2025-02-03",
-      "value": 1080.66
+      "value": 1081.6
     },
     {
       "date": "2025-02-04",
-      "value": 1093.87
+      "value": 1094.86
     },
     {
       "date": "2025-02-05",
-      "value": 1112.66
+      "value": 1113.77
     },
     {
       "date": "2025-02-06",
-      "value": 1120.09
+      "value": 1121.24
     },
     {
       "date": "2025-02-07",
-      "value": 1106.39
+      "value": 1107.48
     },
     {
       "date": "2025-02-10",
-      "value": 1120.51
+      "value": 1121.58
     },
     {
       "date": "2025-02-11",
-      "value": 1121.31
+      "value": 1122.19
     },
     {
       "date": "2025-02-12",
-      "value": 1116.18
+      "value": 1116.95
     },
     {
       "date": "2025-02-13",
-      "value": 1136.54
+      "value": 1137.22
     },
     {
       "date": "2025-02-14",
-      "value": 1135.85
+      "value": 1136.6
     },
     {
       "date": "2025-02-18",
-      "value": 1152.99
+      "value": 1153.57
     },
     {
       "date": "2025-02-19",
-      "value": 1155.45
+      "value": 1155.87
     },
     {
       "date": "2025-02-20",
-      "value": 1152.15
+      "value": 1152.44
     },
     {
       "date": "2025-02-21",
-      "value": 1132.01
+      "value": 1132.37
     },
     {
       "date": "2025-02-24",
-      "value": 1112.05
+      "value": 1112.42
     },
     {
       "date": "2025-02-25",
-      "value": 1093.51
+      "value": 1093.81
     },
     {
       "date": "2025-02-26",
-      "value": 1109.44
+      "value": 1109.74
     },
     {
       "date": "2025-02-27",
-      "value": 1065.27
+      "value": 1065.75
     },
     {
       "date": "2025-02-28",
-      "value": 1064.26
+      "value": 1064.57
     },
     {
       "date": "2025-03-03",
-      "value": 1040.06
+      "value": 1040.34
     },
     {
       "date": "2025-03-04",
-      "value": 1044.83
+      "value": 1045.16
     },
     {
       "date": "2025-03-05",
-      "value": 1067.56
+      "value": 1067.82
     },
     {
       "date": "2025-03-06",
-      "value": 1044.34
+      "value": 1044.51
     },
     {
       "date": "2025-03-07",
-      "value": 1058.96
+      "value": 1059.09
     },
     {
       "date": "2025-03-10",
-      "value": 1023.32
+      "value": 1023.57
     },
     {
       "date": "2025-03-11",
-      "value": 1019.94
+      "value": 1020.29
     },
     {
       "date": "2025-03-12",
-      "value": 1041.58
+      "value": 1041.83
     },
     {
       "date": "2025-03-13",
-      "value": 1035.57
+      "value": 1035.74
     },
     {
       "date": "2025-03-14",
-      "value": 1062.6
+      "value": 1062.78
     },
     {
       "date": "2025-03-17",
-      "value": 1079.02
+      "value": 1079.2
     },
     {
       "date": "2025-03-18",
-      "value": 1070.11
+      "value": 1070.24
     },
     {
       "date": "2025-03-19",
-      "value": 1075.95
+      "value": 1076.1
     },
     {
       "date": "2025-03-20",
-      "value": 1075.62
+      "value": 1075.78
     },
     {
       "date": "2025-03-21",
-      "value": 1068.53
+      "value": 1068.76
     },
     {
       "date": "2025-03-24",
-      "value": 1084.83
+      "value": 1085.03
     },
     {
       "date": "2025-03-25",
-      "value": 1080.03
+      "value": 1080.25
     },
     {
       "date": "2025-03-26",
-      "value": 1059.9
+      "value": 1060.07
     },
     {
       "date": "2025-03-27",
-      "value": 1042.24
+      "value": 1042.37
     },
     {
       "date": "2025-03-28",
-      "value": 1015.03
+      "value": 1015.18
     },
     {
       "date": "2025-03-31",
@@ -4340,1711 +4340,1715 @@
     },
     {
       "date": "2025-04-01",
-      "value": 1008.58
+      "value": 1008.6
     },
     {
       "date": "2025-04-02",
-      "value": 1016.41
+      "value": 1016.5
     },
     {
       "date": "2025-04-03",
-      "value": 952.39
+      "value": 952.6
     },
     {
       "date": "2025-04-04",
-      "value": 893.01
+      "value": 893.24
     },
     {
       "date": "2025-04-07",
-      "value": 880.08
+      "value": 880.03
     },
     {
       "date": "2025-04-08",
-      "value": 870.13
+      "value": 870.42
     },
     {
       "date": "2025-04-09",
-      "value": 963.13
+      "value": 963.2
     },
     {
       "date": "2025-04-10",
-      "value": 945.63
+      "value": 946.05
     },
     {
       "date": "2025-04-11",
-      "value": 963.98
+      "value": 964.36
     },
     {
       "date": "2025-04-14",
-      "value": 972.67
+      "value": 972.97
     },
     {
       "date": "2025-04-15",
-      "value": 976.84
+      "value": 977.18
     },
     {
       "date": "2025-04-16",
-      "value": 947.42
+      "value": 947.83
     },
     {
       "date": "2025-04-17",
-      "value": 946.16
+      "value": 946.64
     },
     {
       "date": "2025-04-21",
-      "value": 928.96
+      "value": 929.35
     },
     {
       "date": "2025-04-22",
-      "value": 941.94
+      "value": 942.32
     },
     {
       "date": "2025-04-23",
-      "value": 972.02
+      "value": 972.33
     },
     {
       "date": "2025-04-24",
-      "value": 1002.57
+      "value": 1002.86
     },
     {
       "date": "2025-04-25",
-      "value": 1016.05
+      "value": 1016.48
     },
     {
       "date": "2025-04-28",
-      "value": 1012.52
+      "value": 1012.9
     },
     {
       "date": "2025-04-29",
-      "value": 1011.13
+      "value": 1011.6
     },
     {
       "date": "2025-04-30",
-      "value": 1015.0
+      "value": 1015.47
     },
     {
       "date": "2025-05-01",
-      "value": 1020.87
+      "value": 1021.57
     },
     {
       "date": "2025-05-02",
-      "value": 1050.08
+      "value": 1050.72
     },
     {
       "date": "2025-05-05",
-      "value": 1046.41
+      "value": 1047.05
     },
     {
       "date": "2025-05-06",
-      "value": 1039.0
+      "value": 1039.69
     },
     {
       "date": "2025-05-07",
-      "value": 1053.92
+      "value": 1054.51
     },
     {
       "date": "2025-05-08",
-      "value": 1060.8
+      "value": 1061.29
     },
     {
       "date": "2025-05-09",
-      "value": 1065.84
+      "value": 1066.28
     },
     {
       "date": "2025-05-12",
-      "value": 1112.75
+      "value": 1113.0
     },
     {
       "date": "2025-05-13",
-      "value": 1136.39
+      "value": 1136.59
     },
     {
       "date": "2025-05-14",
-      "value": 1151.61
+      "value": 1152.0
     },
     {
       "date": "2025-05-15",
-      "value": 1147.41
+      "value": 1147.81
     },
     {
       "date": "2025-05-16",
-      "value": 1147.69
+      "value": 1148.19
     },
     {
       "date": "2025-05-19",
-      "value": 1142.17
+      "value": 1142.65
     },
     {
       "date": "2025-05-20",
-      "value": 1142.03
+      "value": 1142.52
     },
     {
       "date": "2025-05-21",
-      "value": 1130.79
+      "value": 1131.29
     },
     {
       "date": "2025-05-22",
-      "value": 1125.02
+      "value": 1125.61
     },
     {
       "date": "2025-05-23",
-      "value": 1116.71
+      "value": 1117.4
     },
     {
       "date": "2025-05-27",
-      "value": 1145.17
+      "value": 1145.85
     },
     {
       "date": "2025-05-28",
-      "value": 1140.45
+      "value": 1141.11
     },
     {
       "date": "2025-05-29",
-      "value": 1142.66
+      "value": 1143.33
     },
     {
       "date": "2025-05-30",
-      "value": 1125.94
+      "value": 1126.62
     },
     {
       "date": "2025-06-02",
-      "value": 1139.26
+      "value": 1139.92
     },
     {
       "date": "2025-06-03",
-      "value": 1154.53
+      "value": 1155.07
     },
     {
       "date": "2025-06-04",
-      "value": 1170.37
+      "value": 1170.91
     },
     {
       "date": "2025-06-05",
-      "value": 1176.7
+      "value": 1177.34
     },
     {
       "date": "2025-06-06",
-      "value": 1182.43
+      "value": 1183.08
     },
     {
       "date": "2025-06-09",
-      "value": 1200.28
+      "value": 1200.88
     },
     {
       "date": "2025-06-10",
-      "value": 1215.28
+      "value": 1215.63
     },
     {
       "date": "2025-06-11",
-      "value": 1218.44
+      "value": 1218.89
     },
     {
       "date": "2025-06-12",
-      "value": 1221.46
+      "value": 1221.88
     },
     {
       "date": "2025-06-13",
-      "value": 1197.16
+      "value": 1197.63
     },
     {
       "date": "2025-06-16",
-      "value": 1227.3
+      "value": 1227.7
     },
     {
       "date": "2025-06-17",
-      "value": 1222.77
+      "value": 1223.28
     },
     {
       "date": "2025-06-18",
-      "value": 1226.51
+      "value": 1227.13
     },
     {
       "date": "2025-06-20",
-      "value": 1221.73
+      "value": 1222.46
     },
     {
       "date": "2025-06-23",
-      "value": 1223.21
+      "value": 1223.82
     },
     {
       "date": "2025-06-24",
-      "value": 1271.68
+      "value": 1272.27
     },
     {
       "date": "2025-06-25",
-      "value": 1282.29
+      "value": 1282.9
     },
     {
       "date": "2025-06-26",
-      "value": 1295.56
+      "value": 1296.32
     },
     {
       "date": "2025-06-27",
-      "value": 1300.25
+      "value": 1301.08
     },
     {
       "date": "2025-06-30",
-      "value": 1301.45
+      "value": 1302.36
     },
     {
       "date": "2025-07-01",
-      "value": 1292.68
+      "value": 1293.48
     },
     {
       "date": "2025-07-02",
-      "value": 1301.6
+      "value": 1302.22
     },
     {
       "date": "2025-07-03",
-      "value": 1314.61
+      "value": 1315.34
     },
     {
       "date": "2025-07-07",
-      "value": 1291.53
+      "value": 1292.21
     },
     {
       "date": "2025-07-08",
-      "value": 1306.41
+      "value": 1307.01
     },
     {
       "date": "2025-07-09",
-      "value": 1313.02
+      "value": 1313.56
     },
     {
       "date": "2025-07-10",
-      "value": 1327.32
+      "value": 1327.75
     },
     {
       "date": "2025-07-11",
-      "value": 1327.67
+      "value": 1328.1
     },
     {
       "date": "2025-07-14",
-      "value": 1319.7
+      "value": 1320.23
     },
     {
       "date": "2025-07-15",
-      "value": 1336.05
+      "value": 1336.56
     },
     {
       "date": "2025-07-16",
-      "value": 1329.91
+      "value": 1330.48
     },
     {
       "date": "2025-07-17",
-      "value": 1335.1
+      "value": 1335.79
     },
     {
       "date": "2025-07-18",
-      "value": 1333.86
+      "value": 1334.58
     },
     {
       "date": "2025-07-21",
-      "value": 1338.65
+      "value": 1339.33
     },
     {
       "date": "2025-07-22",
-      "value": 1320.38
+      "value": 1321.21
     },
     {
       "date": "2025-07-23",
-      "value": 1334.66
+      "value": 1335.74
     },
     {
       "date": "2025-07-24",
-      "value": 1341.47
+      "value": 1342.6
     },
     {
       "date": "2025-07-25",
-      "value": 1336.08
+      "value": 1337.3
     },
     {
       "date": "2025-07-28",
-      "value": 1346.28
+      "value": 1347.33
     },
     {
       "date": "2025-07-29",
-      "value": 1346.35
+      "value": 1347.45
     },
     {
       "date": "2025-07-30",
-      "value": 1357.93
+      "value": 1359.19
     },
     {
       "date": "2025-07-31",
-      "value": 1326.1
+      "value": 1327.46
     },
     {
       "date": "2025-08-01",
-      "value": 1294.08
+      "value": 1295.08
     },
     {
       "date": "2025-08-04",
-      "value": 1317.91
+      "value": 1318.96
     },
     {
       "date": "2025-08-05",
-      "value": 1315.45
+      "value": 1316.63
     },
     {
       "date": "2025-08-06",
-      "value": 1309.88
+      "value": 1311.14
     },
     {
       "date": "2025-08-07",
-      "value": 1329.39
+      "value": 1330.44
     },
     {
       "date": "2025-08-08",
-      "value": 1341.96
+      "value": 1343.04
     },
     {
       "date": "2025-08-11",
-      "value": 1344.3
+      "value": 1345.4
     },
     {
       "date": "2025-08-12",
-      "value": 1370.05
+      "value": 1371.02
     },
     {
       "date": "2025-08-13",
-      "value": 1384.18
+      "value": 1385.14
     },
     {
       "date": "2025-08-14",
-      "value": 1382.13
+      "value": 1382.93
     },
     {
       "date": "2025-08-15",
-      "value": 1365.36
+      "value": 1366.6
     },
     {
       "date": "2025-08-18",
-      "value": 1366.74
+      "value": 1368.01
     },
     {
       "date": "2025-08-19",
-      "value": 1348.93
+      "value": 1349.95
     },
     {
       "date": "2025-08-20",
-      "value": 1334.23
+      "value": 1335.24
     },
     {
       "date": "2025-08-21",
-      "value": 1326.75
+      "value": 1327.8
     },
     {
       "date": "2025-08-22",
-      "value": 1351.37
+      "value": 1352.38
     },
     {
       "date": "2025-08-25",
-      "value": 1357.48
+      "value": 1358.56
     },
     {
       "date": "2025-08-26",
-      "value": 1365.56
+      "value": 1366.69
     },
     {
       "date": "2025-08-27",
-      "value": 1369.34
+      "value": 1370.47
     },
     {
       "date": "2025-08-28",
-      "value": 1381.66
+      "value": 1382.88
     },
     {
       "date": "2025-08-29",
-      "value": 1355.95
+      "value": 1357.17
     },
     {
       "date": "2025-09-02",
-      "value": 1334.03
+      "value": 1335.25
     },
     {
       "date": "2025-09-03",
-      "value": 1334.38
+      "value": 1335.51
     },
     {
       "date": "2025-09-04",
-      "value": 1348.15
+      "value": 1349.32
     },
     {
       "date": "2025-09-05",
-      "value": 1368.33
+      "value": 1369.6
     },
     {
       "date": "2025-09-08",
-      "value": 1386.51
+      "value": 1387.94
     },
     {
       "date": "2025-09-09",
-      "value": 1397.65
+      "value": 1399.11
     },
     {
       "date": "2025-09-10",
-      "value": 1415.3
+      "value": 1416.59
     },
     {
       "date": "2025-09-11",
-      "value": 1433.87
+      "value": 1435.25
     },
     {
       "date": "2025-09-12",
-      "value": 1446.6
+      "value": 1448.05
     },
     {
       "date": "2025-09-15",
-      "value": 1461.88
+      "value": 1463.3
     },
     {
       "date": "2025-09-16",
-      "value": 1473.19
+      "value": 1474.52
     },
     {
       "date": "2025-09-17",
-      "value": 1469.79
+      "value": 1471.13
     },
     {
       "date": "2025-09-18",
-      "value": 1511.76
+      "value": 1512.79
     },
     {
       "date": "2025-09-19",
-      "value": 1505.83
+      "value": 1506.95
     },
     {
       "date": "2025-09-22",
-      "value": 1529.3
+      "value": 1530.53
     },
     {
       "date": "2025-09-23",
-      "value": 1532.91
+      "value": 1534.04
     },
     {
       "date": "2025-09-24",
-      "value": 1524.29
+      "value": 1525.34
     },
     {
       "date": "2025-09-25",
-      "value": 1519.79
+      "value": 1520.83
     },
     {
       "date": "2025-09-26",
-      "value": 1508.51
+      "value": 1509.35
     },
     {
       "date": "2025-09-29",
-      "value": 1518.12
+      "value": 1518.97
     },
     {
       "date": "2025-09-30",
-      "value": 1530.86
+      "value": 1531.84
     },
     {
       "date": "2025-10-01",
-      "value": 1560.34
+      "value": 1561.18
     },
     {
       "date": "2025-10-02",
-      "value": 1597.78
+      "value": 1598.61
     },
     {
       "date": "2025-10-03",
-      "value": 1598.35
+      "value": 1599.37
     },
     {
       "date": "2025-10-06",
-      "value": 1636.31
+      "value": 1637.32
     },
     {
       "date": "2025-10-07",
-      "value": 1618.28
+      "value": 1619.51
     },
     {
       "date": "2025-10-08",
-      "value": 1647.85
+      "value": 1649.01
     },
     {
       "date": "2025-10-09",
-      "value": 1646.03
+      "value": 1647.33
     },
     {
       "date": "2025-10-10",
-      "value": 1586.51
+      "value": 1587.8
     },
     {
       "date": "2025-10-13",
-      "value": 1634.42
+      "value": 1635.71
     },
     {
       "date": "2025-10-14",
-      "value": 1607.74
+      "value": 1608.98
     },
     {
       "date": "2025-10-15",
-      "value": 1645.74
+      "value": 1646.72
     },
     {
       "date": "2025-10-16",
-      "value": 1661.85
+      "value": 1662.82
     },
     {
       "date": "2025-10-17",
-      "value": 1656.36
+      "value": 1657.25
     },
     {
       "date": "2025-10-20",
-      "value": 1684.33
+      "value": 1685.22
     },
     {
       "date": "2025-10-21",
-      "value": 1671.26
+      "value": 1672.08
     },
     {
       "date": "2025-10-22",
-      "value": 1650.56
+      "value": 1651.52
     },
     {
       "date": "2025-10-23",
-      "value": 1665.26
+      "value": 1666.02
     },
     {
       "date": "2025-10-24",
-      "value": 1698.82
+      "value": 1699.71
     },
     {
       "date": "2025-10-27",
-      "value": 1738.42
+      "value": 1739.28
     },
     {
       "date": "2025-10-28",
-      "value": 1732.85
+      "value": 1733.67
     },
     {
       "date": "2025-10-29",
-      "value": 1763.09
+      "value": 1763.99
     },
     {
       "date": "2025-10-30",
-      "value": 1750.19
+      "value": 1751.08
     },
     {
       "date": "2025-10-31",
-      "value": 1754.84
+      "value": 1755.96
     },
     {
       "date": "2025-11-03",
-      "value": 1773.57
+      "value": 1774.52
     },
     {
       "date": "2025-11-04",
-      "value": 1718.99
+      "value": 1720.03
     },
     {
       "date": "2025-11-05",
-      "value": 1732.38
+      "value": 1732.93
     },
     {
       "date": "2025-11-06",
-      "value": 1711.93
+      "value": 1712.71
     },
     {
       "date": "2025-11-07",
-      "value": 1693.23
+      "value": 1693.98
     },
     {
       "date": "2025-11-10",
-      "value": 1736.18
+      "value": 1736.91
     },
     {
       "date": "2025-11-11",
-      "value": 1716.39
+      "value": 1717.11
     },
     {
       "date": "2025-11-12",
-      "value": 1730.91
+      "value": 1731.42
     },
     {
       "date": "2025-11-13",
-      "value": 1691.04
+      "value": 1691.7
     },
     {
       "date": "2025-11-14",
-      "value": 1675.37
+      "value": 1675.95
     },
     {
       "date": "2025-11-17",
-      "value": 1667.43
+      "value": 1668.17
     },
     {
       "date": "2025-11-18",
-      "value": 1626.57
+      "value": 1627.13
     },
     {
       "date": "2025-11-19",
-      "value": 1636.99
+      "value": 1637.45
     },
     {
       "date": "2025-11-20",
-      "value": 1598.75
+      "value": 1599.53
     },
     {
       "date": "2025-11-21",
-      "value": 1583.81
+      "value": 1584.32
     },
     {
       "date": "2025-11-24",
-      "value": 1629.02
+      "value": 1629.46
     },
     {
       "date": "2025-11-25",
-      "value": 1639.44
+      "value": 1639.77
     },
     {
       "date": "2025-11-26",
-      "value": 1672.09
+      "value": 1672.26
     },
     {
       "date": "2025-11-28",
-      "value": 1696.71
+      "value": 1696.84
     },
     {
       "date": "2025-12-01",
-      "value": 1698.2
+      "value": 1698.28
     },
     {
       "date": "2025-12-02",
-      "value": 1716.82
+      "value": 1716.6
     },
     {
       "date": "2025-12-03",
-      "value": 1740.74
+      "value": 1740.71
     },
     {
       "date": "2025-12-04",
-      "value": 1732.56
+      "value": 1732.73
     },
     {
       "date": "2025-12-05",
-      "value": 1751.61
+      "value": 1751.81
     },
     {
       "date": "2025-12-08",
-      "value": 1769.65
+      "value": 1769.76
     },
     {
       "date": "2025-12-09",
-      "value": 1768.37
+      "value": 1768.44
     },
     {
       "date": "2025-12-10",
-      "value": 1788.42
+      "value": 1788.39
     },
     {
       "date": "2025-12-11",
-      "value": 1779.56
+      "value": 1779.53
     },
     {
       "date": "2025-12-12",
-      "value": 1732.1
+      "value": 1732.13
     },
     {
       "date": "2025-12-15",
-      "value": 1715.63
+      "value": 1715.4
     },
     {
       "date": "2025-12-16",
-      "value": 1699.54
+      "value": 1699.27
     },
     {
       "date": "2025-12-17",
-      "value": 1664.52
+      "value": 1664.4
     },
     {
       "date": "2025-12-18",
-      "value": 1688.05
+      "value": 1687.77
     },
     {
       "date": "2025-12-19",
-      "value": 1718.52
+      "value": 1718.26
     },
     {
       "date": "2025-12-22",
-      "value": 1749.63
+      "value": 1749.64
     },
     {
       "date": "2025-12-23",
-      "value": 1758.64
+      "value": 1758.68
     },
     {
       "date": "2025-12-24",
-      "value": 1768.27
+      "value": 1768.31
     },
     {
       "date": "2025-12-26",
-      "value": 1777.71
+      "value": 1777.7
     },
     {
       "date": "2025-12-29",
-      "value": 1786.5
+      "value": 1786.46
     },
     {
       "date": "2025-12-30",
-      "value": 1787.57
+      "value": 1787.58
     },
     {
       "date": "2025-12-31",
-      "value": 1775.86
+      "value": 1775.89
     },
     {
       "date": "2026-01-02",
-      "value": 1840.08
+      "value": 1839.94
     },
     {
       "date": "2026-01-05",
-      "value": 1875.24
+      "value": 1874.98
     },
     {
       "date": "2026-01-06",
-      "value": 1912.42
+      "value": 1911.95
     },
     {
       "date": "2026-01-07",
-      "value": 1909.49
+      "value": 1909.08
     },
     {
       "date": "2026-01-08",
-      "value": 1888.06
+      "value": 1887.6
     },
     {
       "date": "2026-01-09",
-      "value": 1924.75
+      "value": 1923.97
     },
     {
       "date": "2026-01-12",
-      "value": 1938.37
+      "value": 1937.59
     },
     {
       "date": "2026-01-13",
-      "value": 1946.97
+      "value": 1946.07
     },
     {
       "date": "2026-01-14",
-      "value": 1945.21
+      "value": 1944.37
     },
     {
       "date": "2026-01-15",
-      "value": 1976.67
+      "value": 1975.63
     },
     {
       "date": "2026-01-16",
-      "value": 2002.77
+      "value": 2001.65
     },
     {
       "date": "2026-01-20",
-      "value": 1968.98
+      "value": 1967.79
     },
     {
       "date": "2026-01-21",
-      "value": 2014.14
+      "value": 2012.73
     },
     {
       "date": "2026-01-22",
-      "value": 2033.38
+      "value": 2032.21
     },
     {
       "date": "2026-01-23",
-      "value": 2030.17
+      "value": 2029.02
     },
     {
       "date": "2026-01-26",
-      "value": 2028.26
+      "value": 2027.02
     },
     {
       "date": "2026-01-27",
-      "value": 2079.11
+      "value": 2077.68
     },
     {
       "date": "2026-01-28",
-      "value": 2111.63
+      "value": 2109.93
     },
     {
       "date": "2026-01-29",
-      "value": 2108.83
+      "value": 2106.74
     },
     {
       "date": "2026-01-30",
-      "value": 2067.07
+      "value": 2065.28
     },
     {
       "date": "2026-02-02",
-      "value": 2058.05
+      "value": 2055.78
     },
     {
       "date": "2026-02-03",
-      "value": 2063.77
+      "value": 2061.76
     },
     {
       "date": "2026-02-04",
-      "value": 2001.08
+      "value": 1999.42
     },
     {
       "date": "2026-02-05",
-      "value": 1980.6
+      "value": 1978.93
     },
     {
       "date": "2026-02-06",
-      "value": 2053.33
+      "value": 2051.81
     },
     {
       "date": "2026-02-09",
-      "value": 2102.4
+      "value": 2101.02
     },
     {
       "date": "2026-02-10",
-      "value": 2100.97
+      "value": 2099.71
     },
     {
       "date": "2026-02-11",
-      "value": 2131.52
+      "value": 2129.84
     },
     {
       "date": "2026-02-12",
-      "value": 2119.48
+      "value": 2118.03
     },
     {
       "date": "2026-02-13",
-      "value": 2126.49
+      "value": 2124.95
     },
     {
       "date": "2026-02-17",
-      "value": 2121.14
+      "value": 2119.72
     },
     {
       "date": "2026-02-18",
-      "value": 2145.85
+      "value": 2144.55
     },
     {
       "date": "2026-02-19",
-      "value": 2147.89
+      "value": 2146.78
     },
     {
       "date": "2026-02-20",
-      "value": 2168.02
+      "value": 2166.6
     },
     {
       "date": "2026-02-23",
-      "value": 2159.5
+      "value": 2157.95
     },
     {
       "date": "2026-02-24",
-      "value": 2205.38
+      "value": 2203.74
     },
     {
       "date": "2026-02-25",
-      "value": 2242.85
+      "value": 2241.2
     },
     {
       "date": "2026-02-26",
-      "value": 2222.84
+      "value": 2221.34
     },
     {
       "date": "2026-02-27",
-      "value": 2202.21
+      "value": 2200.8
     },
     {
       "date": "2026-03-02",
-      "value": 2195.28
+      "value": 2193.96
     },
     {
       "date": "2026-03-03",
-      "value": 2093.64
+      "value": 2092.72
     },
     {
       "date": "2026-03-04",
-      "value": 2093.27
+      "value": 2092.06
     },
     {
       "date": "2026-03-05",
-      "value": 2101.85
+      "value": 2100.82
     },
     {
       "date": "2026-03-06",
-      "value": 2046.4
+      "value": 2045.97
     },
     {
       "date": "2026-03-09",
-      "value": 2054.51
+      "value": 2053.53
     },
     {
       "date": "2026-03-10",
-      "value": 2104.7
+      "value": 2103.72
     },
     {
       "date": "2026-03-11",
-      "value": 2123.58
+      "value": 2122.52
     },
     {
       "date": "2026-03-12",
-      "value": 2076.82
+      "value": 2075.92
     },
     {
       "date": "2026-03-13",
-      "value": 2063.38
+      "value": 2062.29
     },
     {
       "date": "2026-03-16",
-      "value": 2102.6
+      "value": 2101.65
     },
     {
       "date": "2026-03-17",
-      "value": 2119.44
+      "value": 2118.52
     },
     {
       "date": "2026-03-18",
-      "value": 2129.39
+      "value": 2128.44
     },
     {
       "date": "2026-03-19",
-      "value": 2116.45
+      "value": 2115.31
     },
     {
       "date": "2026-03-20",
-      "value": 2078.61
+      "value": 2077.56
     },
     {
       "date": "2026-03-23",
-      "value": 2073.02
+      "value": 2071.87
     },
     {
       "date": "2026-03-24",
-      "value": 2091.44
+      "value": 2090.1
     },
     {
       "date": "2026-03-25",
-      "value": 2131.53
+      "value": 2130.62
     },
     {
       "date": "2026-03-26",
-      "value": 2050.8
+      "value": 2050.33
     },
     {
       "date": "2026-03-27",
-      "value": 2021.34
+      "value": 2020.54
     },
     {
       "date": "2026-03-30",
-      "value": 1958.54
+      "value": 1957.77
     },
     {
       "date": "2026-03-31",
-      "value": 2008.79
+      "value": 2007.94
     },
     {
       "date": "2026-04-01",
-      "value": 2091.23
+      "value": 2090.57
     },
     {
       "date": "2026-04-02",
-      "value": 2071.75
+      "value": 2070.81
     },
     {
       "date": "2026-04-06",
-      "value": 2101.85
+      "value": 2100.97
     },
     {
       "date": "2026-04-07",
-      "value": 2124.55
+      "value": 2123.48
     },
     {
       "date": "2026-04-08",
-      "value": 2252.27
+      "value": 2250.86
     },
     {
       "date": "2026-04-09",
-      "value": 2267.47
+      "value": 2265.65
     },
     {
       "date": "2026-04-10",
-      "value": 2299.0
+      "value": 2297.19
     },
     {
       "date": "2026-04-13",
-      "value": 2323.33
+      "value": 2321.54
     },
     {
       "date": "2026-04-14",
-      "value": 2378.57
+      "value": 2377.04
     },
     {
       "date": "2026-04-15",
-      "value": 2386.29
+      "value": 2384.73
     },
     {
       "date": "2026-04-16",
-      "value": 2413.16
+      "value": 2411.55
     },
     {
       "date": "2026-04-17",
-      "value": 2433.06
+      "value": 2431.15
     },
     {
       "date": "2026-04-20",
-      "value": 2447.17
+      "value": 2445.59
     },
     {
       "date": "2026-04-21",
-      "value": 2463.9
+      "value": 2462.31
     },
     {
       "date": "2026-04-22",
-      "value": 2518.29
+      "value": 2516.81
     },
     {
       "date": "2026-04-23",
-      "value": 2526.25
+      "value": 2524.38
     },
     {
       "date": "2026-04-24",
-      "value": 2615.78
+      "value": 2613.26
     },
     {
       "date": "2026-04-27",
-      "value": 2628.84
+      "value": 2626.43
     },
     {
       "date": "2026-04-28",
-      "value": 2564.64
+      "value": 2562.03
     },
     {
       "date": "2026-04-29",
-      "value": 2591.6
+      "value": 2588.6
     },
     {
       "date": "2026-04-30",
-      "value": 2653.95
+      "value": 2650.44
     },
     {
       "date": "2026-05-01",
-      "value": 2667.92
+      "value": 2664.45
     },
     {
       "date": "2026-05-04",
-      "value": 2685.85
+      "value": 2682.37
     },
     {
       "date": "2026-05-05",
-      "value": 2750.44
+      "value": 2745.99
     },
     {
       "date": "2026-05-06",
-      "value": 2891.96
+      "value": 2887.03
     },
     {
       "date": "2026-05-07",
-      "value": 2873.78
+      "value": 2869.32
     },
     {
       "date": "2026-05-08",
-      "value": 2966.74
+      "value": 2961.72
     },
     {
       "date": "2026-05-11",
-      "value": 3032.91
+      "value": 3027.45
     },
     {
       "date": "2026-05-12",
-      "value": 2971.91
+      "value": 2967.2
     },
     {
       "date": "2026-05-13",
-      "value": 3026.93
+      "value": 3022.29
     },
     {
       "date": "2026-05-14",
-      "value": 3050.14
+      "value": 3045.74
     },
     {
       "date": "2026-05-15",
-      "value": 2928.39
+      "value": 2923.98
     },
     {
       "date": "2026-05-18",
-      "value": 2903.84
+      "value": 2899.84
     },
     {
       "date": "2026-05-19",
-      "value": 2871.47
+      "value": 2867.68
     },
     {
       "date": "2026-05-20",
-      "value": 2953.99
+      "value": 2950.04
     },
     {
       "date": "2026-05-21",
-      "value": 3034.37
+      "value": 3030.85
     },
     {
       "date": "2026-05-22",
-      "value": 3080.68
+      "value": 3076.85
     },
     {
       "date": "2026-05-26",
-      "value": 3206.78
+      "value": 3202.23
     },
     {
       "date": "2026-05-27",
-      "value": 3211.13
+      "value": 3206.54
     },
     {
       "date": "2026-05-28",
-      "value": 3223.9
+      "value": 3219.36
     },
     {
       "date": "2026-05-29",
-      "value": 3239.73
+      "value": 3235.6
     },
     {
       "date": "2026-06-01",
-      "value": 3293.97
+      "value": 3290.55
     },
     {
       "date": "2026-06-02",
-      "value": 3373.06
+      "value": 3369.46
     },
     {
       "date": "2026-06-03",
-      "value": 3408.19
+      "value": 3404.4
     },
     {
       "date": "2026-06-04",
-      "value": 3359.99
+      "value": 3356.78
     },
     {
       "date": "2026-06-05",
-      "value": 3123.95
+      "value": 3121.25
     },
     {
       "date": "2026-06-08",
-      "value": 3169.42
+      "value": 3165.45
     },
     {
       "date": "2026-06-10",
-      "value": 3097.83
+      "value": 3093.9
     },
     {
       "date": "2026-06-11",
-      "value": 3238.07
+      "value": 3233.18
     },
     {
       "date": "2026-06-12",
-      "value": 3308.71
+      "value": 3303.49
     },
     {
       "date": "2026-06-15",
-      "value": 3476.73
+      "value": 3471.56
     },
     {
       "date": "2026-06-16",
-      "value": 3416.86
+      "value": 3412.14
     },
     {
       "date": "2026-06-17",
-      "value": 3449.27
+      "value": 3444.8
     },
     {
       "date": "2026-06-18",
-      "value": 3564.08
+      "value": 3558.82
     },
     {
       "date": "2026-06-22",
-      "value": 3579.79
+      "value": 3573.57
     },
     {
       "date": "2026-06-23",
-      "value": 3369.96
+      "value": 3364.54
     },
     {
       "date": "2026-06-24",
-      "value": 3369.45
+      "value": 3363.73
     },
     {
       "date": "2026-06-25",
-      "value": 3472.12
+      "value": 3465.24
     },
     {
       "date": "2026-06-26",
-      "value": 3355.1
+      "value": 3349.22
     },
     {
       "date": "2026-06-29",
-      "value": 3427.44
+      "value": 3420.99
     },
     {
       "date": "2026-06-30",
-      "value": 3539.91
+      "value": 3532.58
     },
     {
       "date": "2026-07-01",
-      "value": 3405.6
+      "value": 3399.74
     },
     {
       "date": "2026-07-02",
-      "value": 3277.46
+      "value": 3272.12
     },
     {
       "date": "2026-07-06",
-      "value": 3351.36
+      "value": 3345.66
     },
     {
       "date": "2026-07-07",
-      "value": 3215.22
+      "value": 3210.13
     },
     {
       "date": "2026-07-08",
-      "value": 3206.63
+      "value": 3200.88
     },
     {
       "date": "2026-07-09",
-      "value": 3289.04
+      "value": 3283.13
     },
     {
       "date": "2026-07-10",
-      "value": 3295.27
+      "value": 3289.4
     },
     {
       "date": "2026-07-13",
-      "value": 3155.15
+      "value": 3149.42
     },
     {
       "date": "2026-07-14",
-      "value": 3193.85
+      "value": 3187.51
     },
     {
       "date": "2026-07-15",
-      "value": 3191.5
+      "value": 3185.45
     },
     {
       "date": "2026-07-16",
-      "value": 3070.36
+      "value": 3064.41
     },
     {
       "date": "2026-07-17",
-      "value": 2995.99
+      "value": 2990.07
     },
     {
       "date": "2026-07-20",
-      "value": 2981.85
+      "value": 2976.17
     },
     {
       "date": "2026-07-21",
-      "value": 3115.11
+      "value": 3108.91
     },
     {
       "date": "2026-07-22",
-      "value": 3112.33
+      "value": 3106.02
     },
     {
       "date": "2026-07-23",
-      "value": 3119.47
+      "value": 3113.35
     },
     {
       "date": "2026-07-24",
-      "value": 3011.29
+      "value": 3005.28
     },
     {
       "date": "2026-07-27",
-      "value": 2980.66
+      "value": 2975.32
     },
     {
       "date": "2026-07-28",
-      "value": 2837.34
+      "value": 2832.4
     },
     {
       "date": "2026-07-29",
-      "value": 2723.13
+      "value": 2718.88
     },
     {
       "date": "2026-07-30",
-      "value": 2857.34
+      "value": 2852.06
     },
     {
       "date": "2026-07-31",
-      "value": 2954.03
+      "value": 2949.24
     },
     {
       "date": "2026-08-03",
-      "value": 2976.83
+      "value": 2972.09
     },
     {
       "date": "2026-08-04",
-      "value": 3110.17
+      "value": 3105.14
     },
     {
       "date": "2026-08-05",
-      "value": 3094.99
+      "value": 3090.54
     },
     {
       "date": "2026-08-06",
-      "value": 3075.08
+      "value": 3070.65
     },
     {
       "date": "2026-08-07",
-      "value": 3126.22
+      "value": 3121.43
     },
     {
       "date": "2026-08-10",
-      "value": 3101.07
+      "value": 3096.59
     },
     {
       "date": "2026-08-11",
-      "value": 3118.26
+      "value": 3113.49
     },
     {
       "date": "2026-08-12",
-      "value": 3195.54
+      "value": 3190.49
     },
     {
       "date": "2026-08-13",
-      "value": 3226.38
+      "value": 3221.27
     },
     {
       "date": "2026-08-14",
-      "value": 3241.98
+      "value": 3237.01
     },
     {
       "date": "2026-08-17",
-      "value": 3279.2
+      "value": 3274.25
     },
     {
       "date": "2026-08-18",
-      "value": 3169.72
+      "value": 3164.96
     },
     {
       "date": "2026-08-19",
-      "value": 3088.93
+      "value": 3084.43
     },
     {
       "date": "2026-08-20",
-      "value": 3116.89
+      "value": 3112.29
     },
     {
       "date": "2026-08-21",
-      "value": 3134.06
+      "value": 3129.33
     },
     {
       "date": "2026-08-24",
-      "value": 3060.11
+      "value": 3055.42
     },
     {
       "date": "2026-08-25",
-      "value": 3093.32
+      "value": 3088.65
     },
     {
       "date": "2026-08-26",
-      "value": 3110.32
+      "value": 3105.64
     },
     {
       "date": "2026-08-27",
-      "value": 3161.25
+      "value": 3156.65
     },
     {
       "date": "2026-08-28",
-      "value": 3099.56
+      "value": 3095.03
     },
     {
       "date": "2026-08-31",
-      "value": 3109.62
+      "value": 3105.1
     },
     {
       "date": "2026-09-01",
-      "value": 3065.27
+      "value": 3060.67
     },
     {
       "date": "2026-09-02",
-      "value": 3050.03
+      "value": 3045.17
     },
     {
       "date": "2026-09-03",
-      "value": 3066.27
+      "value": 3061.79
     },
     {
       "date": "2026-09-04",
-      "value": 3123.27
+      "value": 3118.25
     },
     {
       "date": "2026-09-08",
-      "value": 3196.79
+      "value": 3191.25
     },
     {
       "date": "2026-09-09",
-      "value": 3192.88
+      "value": 3187.32
     },
     {
       "date": "2026-09-10",
-      "value": 3139.5
+      "value": 3134.35
     },
     {
       "date": "2026-09-11",
-      "value": 3153.36
+      "value": 3147.86
     },
     {
       "date": "2026-09-14",
-      "value": 3026.88
+      "value": 3021.76
     },
     {
       "date": "2026-09-15",
-      "value": 3014.7
+      "value": 3009.6
     },
     {
       "date": "2026-09-16",
-      "value": 3049.83
+      "value": 3044.91
     },
     {
       "date": "2026-09-17",
-      "value": 3097.34
+      "value": 3092.27
     },
     {
       "date": "2026-09-18",
-      "value": 3166.14
+      "value": 3160.72
     },
     {
       "date": "2026-09-21",
-      "value": 3269.54
+      "value": 3263.7
     },
     {
       "date": "2026-09-22",
-      "value": 3319.93
+      "value": 3313.68
     },
     {
       "date": "2026-09-23",
-      "value": 3298.39
+      "value": 3292.27
     },
     {
       "date": "2026-09-24",
-      "value": 3293.67
+      "value": 3287.47
     },
     {
       "date": "2026-09-25",
-      "value": 3322.72
+      "value": 3316.48
     },
     {
       "date": "2026-09-28",
-      "value": 3269.31
+      "value": 3262.83
     },
     {
       "date": "2026-09-29",
-      "value": 3302.58
+      "value": 3295.91
     },
     {
       "date": "2026-09-30",
-      "value": 3303.07
+      "value": 3296.45
     },
     {
       "date": "2026-10-01",
-      "value": 3340.32
+      "value": 3333.89
     },
     {
       "date": "2026-10-02",
-      "value": 3406.65
+      "value": 3399.79
     },
     {
       "date": "2026-10-05",
-      "value": 3436.55
+      "value": 3429.89
     },
     {
       "date": "2026-10-06",
-      "value": 3440.75
+      "value": 3434.74
     },
     {
       "date": "2026-10-07",
-      "value": 3397.66
+      "value": 3391.81
     },
     {
       "date": "2026-10-08",
-      "value": 3299.27
+      "value": 3293.35
     },
     {
       "date": "2026-10-09",
-      "value": 3302.71
+      "value": 3296.95
     },
     {
       "date": "2026-10-12",
-      "value": 3242.38
+      "value": 3236.56
     },
     {
       "date": "2026-10-13",
-      "value": 3179.72
+      "value": 3173.91
     },
     {
       "date": "2026-10-14",
-      "value": 3097.52
+      "value": 3091.88
     },
     {
       "date": "2026-10-15",
-      "value": 3015.75
+      "value": 3010.05
     },
     {
       "date": "2026-10-16",
-      "value": 2970.5
+      "value": 2965.29
     },
     {
       "date": "2026-10-19",
-      "value": 2991.57
+      "value": 2986.05
     },
     {
       "date": "2026-10-20",
-      "value": 2962.9
+      "value": 2957.47
     },
     {
       "date": "2026-10-21",
-      "value": 3033.28
+      "value": 3027.71
     },
     {
       "date": "2026-10-22",
-      "value": 2879.14
+      "value": 2874.19
     },
     {
       "date": "2026-10-23",
-      "value": 2911.58
+      "value": 2906.74
     },
     {
       "date": "2026-10-26",
-      "value": 2950.12
+      "value": 2944.93
     },
     {
       "date": "2026-10-27",
-      "value": 3028.66
+      "value": 3023.4
     },
     {
       "date": "2026-10-28",
-      "value": 3107.07
+      "value": 3101.65
     },
     {
       "date": "2026-10-29",
-      "value": 3081.32
+      "value": 3075.71
     },
     {
       "date": "2026-10-30",
-      "value": 2915.35
+      "value": 2910.68
     },
     {
       "date": "2026-11-02",
-      "value": 2876.31
+      "value": 2871.89
     },
     {
       "date": "2026-11-03",
-      "value": 2887.61
+      "value": 2883.15
     },
     {
       "date": "2026-11-04",
-      "value": 2848.76
+      "value": 2844.45
     },
     {
       "date": "2026-11-05",
-      "value": 2589.36
+      "value": 2586.23
     },
     {
       "date": "2026-11-06",
-      "value": 2624.18
+      "value": 2620.49
     },
     {
       "date": "2026-11-09",
-      "value": 2751.87
+      "value": 2747.34
     },
     {
       "date": "2026-11-10",
-      "value": 2784.2
+      "value": 2779.68
     },
     {
       "date": "2026-11-11",
-      "value": 2894.41
+      "value": 2889.59
     },
     {
       "date": "2026-11-12",
-      "value": 2873.89
+      "value": 2869.03
     },
     {
       "date": "2026-11-13",
-      "value": 2815.79
+      "value": 2811.13
     },
     {
       "date": "2026-11-16",
-      "value": 2679.6
+      "value": 2675.17
     },
     {
       "date": "2026-11-17",
-      "value": 2658.78
+      "value": 2654.5
     },
     {
       "date": "2026-11-18",
-      "value": 2677.35
+      "value": 2672.98
     },
     {
       "date": "2026-11-19",
-      "value": 2634.07
+      "value": 2630.07
     },
     {
       "date": "2026-11-20",
-      "value": 2409.7
+      "value": 2406.25
     },
     {
       "date": "2026-11-23",
-      "value": 2608.92
+      "value": 2604.41
     },
     {
       "date": "2026-11-24",
-      "value": 2542.0
+      "value": 2538.4
     },
     {
       "date": "2026-11-25",
-      "value": 2467.54
+      "value": 2463.71
     },
     {
       "date": "2026-11-27",
-      "value": 2588.46
+      "value": 2584.8
     },
     {
       "date": "2026-11-30",
-      "value": 2677.11
+      "value": 2673.55
     },
     {
       "date": "2026-12-01",
-      "value": 2752.06
+      "value": 2747.99
     },
     {
       "date": "2026-12-02",
-      "value": 2728.01
+      "value": 2724.55
     },
     {
       "date": "2026-12-03",
-      "value": 2807.91
+      "value": 2804.13
     },
     {
       "date": "2026-12-04",
-      "value": 2670.15
+      "value": 2666.57
     },
     {
       "date": "2026-12-07",
-      "value": 2596.25
+      "value": 2593.08
     },
     {
       "date": "2026-12-08",
-      "value": 2609.32
+      "value": 2606.51
     },
     {
       "date": "2026-12-09",
-      "value": 2645.8
+      "value": 2642.81
     },
     {
       "date": "2026-12-10",
-      "value": 2584.08
+      "value": 2581.76
     },
     {
       "date": "2026-12-11",
-      "value": 2601.47
+      "value": 2598.82
+    },
+    {
+      "date": "2026-12-14",
+      "value": 2570.33
     }
   ],
   "divergence_vs_mcap_composite": {
@@ -6052,186 +6056,186 @@
     "months_flagged": 0,
     "per_day_sample": [
       {
-        "date": "2026-10-30",
-        "bw": 2915.35,
-        "mcap": 3007.67,
-        "divergence_pct": -3.069
-      },
-      {
         "date": "2026-11-02",
-        "bw": 2876.31,
-        "mcap": 2961.16,
-        "divergence_pct": -2.865
+        "bw": 2871.89,
+        "mcap": 2958.27,
+        "divergence_pct": -2.92
       },
       {
         "date": "2026-11-03",
-        "bw": 2887.61,
-        "mcap": 2972.95,
-        "divergence_pct": -2.871
+        "bw": 2883.15,
+        "mcap": 2969.9,
+        "divergence_pct": -2.921
       },
       {
         "date": "2026-11-04",
-        "bw": 2848.76,
-        "mcap": 2940.28,
-        "divergence_pct": -3.113
-      },
-      {
-        "date": "2026-11-05",
-        "bw": 2589.36,
-        "mcap": 2662.46,
-        "divergence_pct": -2.746
-      },
-      {
-        "date": "2026-11-06",
-        "bw": 2624.18,
-        "mcap": 2704.71,
-        "divergence_pct": -2.977
-      },
-      {
-        "date": "2026-11-09",
-        "bw": 2751.87,
-        "mcap": 2841.31,
-        "divergence_pct": -3.148
-      },
-      {
-        "date": "2026-11-10",
-        "bw": 2784.2,
-        "mcap": 2874.8,
-        "divergence_pct": -3.152
-      },
-      {
-        "date": "2026-11-11",
-        "bw": 2894.41,
-        "mcap": 2992.73,
-        "divergence_pct": -3.285
-      },
-      {
-        "date": "2026-11-12",
-        "bw": 2873.89,
-        "mcap": 2971.21,
-        "divergence_pct": -3.275
-      },
-      {
-        "date": "2026-11-13",
-        "bw": 2815.79,
-        "mcap": 2907.33,
-        "divergence_pct": -3.149
-      },
-      {
-        "date": "2026-11-16",
-        "bw": 2679.6,
-        "mcap": 2765.79,
-        "divergence_pct": -3.116
-      },
-      {
-        "date": "2026-11-17",
-        "bw": 2658.78,
-        "mcap": 2743.17,
-        "divergence_pct": -3.076
-      },
-      {
-        "date": "2026-11-18",
-        "bw": 2677.35,
-        "mcap": 2765.03,
-        "divergence_pct": -3.171
-      },
-      {
-        "date": "2026-11-19",
-        "bw": 2634.07,
-        "mcap": 2718.23,
-        "divergence_pct": -3.096
-      },
-      {
-        "date": "2026-11-20",
-        "bw": 2409.7,
-        "mcap": 2481.76,
-        "divergence_pct": -2.904
-      },
-      {
-        "date": "2026-11-23",
-        "bw": 2608.92,
-        "mcap": 2694.45,
+        "bw": 2844.45,
+        "mcap": 2937.69,
         "divergence_pct": -3.174
       },
       {
-        "date": "2026-11-24",
-        "bw": 2542.0,
-        "mcap": 2616.1,
-        "divergence_pct": -2.832
+        "date": "2026-11-05",
+        "bw": 2586.23,
+        "mcap": 2661.01,
+        "divergence_pct": -2.81
       },
       {
-        "date": "2026-11-25",
-        "bw": 2467.54,
-        "mcap": 2540.18,
-        "divergence_pct": -2.86
+        "date": "2026-11-06",
+        "bw": 2620.49,
+        "mcap": 2702.73,
+        "divergence_pct": -3.043
       },
       {
-        "date": "2026-11-27",
-        "bw": 2588.46,
-        "mcap": 2670.45,
-        "divergence_pct": -3.07
+        "date": "2026-11-09",
+        "bw": 2747.34,
+        "mcap": 2838.57,
+        "divergence_pct": -3.214
       },
       {
-        "date": "2026-11-30",
-        "bw": 2677.11,
-        "mcap": 2766.59,
+        "date": "2026-11-10",
+        "bw": 2779.68,
+        "mcap": 2872.15,
+        "divergence_pct": -3.22
+      },
+      {
+        "date": "2026-11-11",
+        "bw": 2889.59,
+        "mcap": 2989.8,
+        "divergence_pct": -3.352
+      },
+      {
+        "date": "2026-11-12",
+        "bw": 2869.03,
+        "mcap": 2968.27,
+        "divergence_pct": -3.343
+      },
+      {
+        "date": "2026-11-13",
+        "bw": 2811.13,
+        "mcap": 2904.52,
+        "divergence_pct": -3.215
+      },
+      {
+        "date": "2026-11-16",
+        "bw": 2675.17,
+        "mcap": 2763.21,
+        "divergence_pct": -3.186
+      },
+      {
+        "date": "2026-11-17",
+        "bw": 2654.5,
+        "mcap": 2740.61,
+        "divergence_pct": -3.142
+      },
+      {
+        "date": "2026-11-18",
+        "bw": 2672.98,
+        "mcap": 2762.51,
+        "divergence_pct": -3.241
+      },
+      {
+        "date": "2026-11-19",
+        "bw": 2630.07,
+        "mcap": 2715.96,
+        "divergence_pct": -3.162
+      },
+      {
+        "date": "2026-11-20",
+        "bw": 2406.25,
+        "mcap": 2479.94,
+        "divergence_pct": -2.971
+      },
+      {
+        "date": "2026-11-23",
+        "bw": 2604.41,
+        "mcap": 2691.44,
         "divergence_pct": -3.234
       },
       {
+        "date": "2026-11-24",
+        "bw": 2538.4,
+        "mcap": 2614.16,
+        "divergence_pct": -2.898
+      },
+      {
+        "date": "2026-11-25",
+        "bw": 2463.71,
+        "mcap": 2537.86,
+        "divergence_pct": -2.922
+      },
+      {
+        "date": "2026-11-27",
+        "bw": 2584.8,
+        "mcap": 2668.45,
+        "divergence_pct": -3.135
+      },
+      {
+        "date": "2026-11-30",
+        "bw": 2673.55,
+        "mcap": 2764.85,
+        "divergence_pct": -3.302
+      },
+      {
         "date": "2026-12-01",
-        "bw": 2752.06,
-        "mcap": 2846.48,
-        "divergence_pct": -3.317
+        "bw": 2747.99,
+        "mcap": 2844.25,
+        "divergence_pct": -3.384
       },
       {
         "date": "2026-12-02",
-        "bw": 2728.01,
-        "mcap": 2818.39,
-        "divergence_pct": -3.207
+        "bw": 2724.55,
+        "mcap": 2816.86,
+        "divergence_pct": -3.277
       },
       {
         "date": "2026-12-03",
-        "bw": 2807.91,
-        "mcap": 2901.48,
-        "divergence_pct": -3.225
+        "bw": 2804.13,
+        "mcap": 2899.65,
+        "divergence_pct": -3.294
       },
       {
         "date": "2026-12-04",
-        "bw": 2670.15,
-        "mcap": 2757.0,
-        "divergence_pct": -3.15
+        "bw": 2666.57,
+        "mcap": 2755.4,
+        "divergence_pct": -3.224
       },
       {
         "date": "2026-12-07",
-        "bw": 2596.25,
-        "mcap": 2678.7,
-        "divergence_pct": -3.078
+        "bw": 2593.08,
+        "mcap": 2677.47,
+        "divergence_pct": -3.152
       },
       {
         "date": "2026-12-08",
-        "bw": 2609.32,
-        "mcap": 2691.87,
-        "divergence_pct": -3.067
+        "bw": 2606.51,
+        "mcap": 2690.96,
+        "divergence_pct": -3.138
       },
       {
         "date": "2026-12-09",
-        "bw": 2645.8,
-        "mcap": 2733.36,
-        "divergence_pct": -3.203
+        "bw": 2642.81,
+        "mcap": 2732.28,
+        "divergence_pct": -3.275
       },
       {
         "date": "2026-12-10",
-        "bw": 2584.08,
-        "mcap": 2667.07,
-        "divergence_pct": -3.112
+        "bw": 2581.76,
+        "mcap": 2666.73,
+        "divergence_pct": -3.186
       },
       {
         "date": "2026-12-11",
-        "bw": 2601.47,
-        "mcap": 2688.08,
-        "divergence_pct": -3.222
+        "bw": 2598.82,
+        "mcap": 2687.3,
+        "divergence_pct": -3.293
+      },
+      {
+        "date": "2026-12-14",
+        "bw": 2570.33,
+        "mcap": 2652.95,
+        "divergence_pct": -3.114
       }
     ]
   },
-  "calculated_at": "2026-12-13T19:51:01.999231+00:00"
+  "calculated_at": "2026-12-15T16:00:53.102151+00:00"
 }
