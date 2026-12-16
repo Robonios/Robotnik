@@ -2,11 +2,11 @@
   "_meta": {
     "resolved_at": "2026-08-17T10:36:00.757103+00:00Z",
     "criterion": "validity (eod/latest returns a bar) on v2; freshness is the floor's job",
-    "fresh": 304,
+    "fresh": 305,
     "stale": 1,
-    "unresolved": 22,
-    "total": 327,
-    "partial_update": "2026-08-20: +10 admitted names resolved surgically; existing entries untouched"
+    "unresolved": 23,
+    "total": 329,
+    "partial_update": "2026-08-20: +10 admitted names resolved surgically; existing entries untouched; 2026-12-16: +2 listings (NTH, 688801 C1) resolved surgically; existing entries untouched"
   },
   "symbols": {
     "ALGM": {
@@ -3286,6 +3286,26 @@
       "last_date": null,
       "candidates_tried": [
         "688795.SS"
+      ],
+      "country": "China"
+    },
+    "NTH": {
+      "symbol": "NTH",
+      "version": "v2",
+      "status": "fresh",
+      "last_date": "2026-12-15",
+      "candidates_tried": [
+        "NTH"
+      ],
+      "country": "United States"
+    },
+    "688801 C1": {
+      "symbol": null,
+      "version": "v2",
+      "status": "unresolved",
+      "last_date": null,
+      "candidates_tried": [
+        "688801.SS"
       ],
       "country": "China"
     }

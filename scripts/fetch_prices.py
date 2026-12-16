@@ -476,6 +476,13 @@ EQUITIES = [
     # admits it, entering on its first trading day, follows once its data is in the
     # caches. Routes to Yahoo via data_source_overrides.json.
     ("AGLT", "Agility Robotics", "Robotics", "United States"),   # Nasdaq, first trade 2026-11-05 (de-SPAC)
+
+    # ── Listings in progress, 16 December 2026: DATA-FETCH stage, as for Agility
+    # Robotics. The registry holds both as private; the registry change that admits
+    # them, entering on their first trading days, follows once their data is in the
+    # caches.
+    ("NTH", "Nth Cycle", "Materials", "United States"),           # NYSE, first trade 2026-12-04 (de-SPAC)
+    ("688801 C1", "Enflame", "Semiconductors", "China"),         # SSE STAR, first trade 2026-09-11
 ]
 
 

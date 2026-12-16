@@ -24,12 +24,14 @@
     "E10_deferred": {
       "note": "Listed companies whose admission to the public universe is decided but deferred. Remove an entry in the pull request that admits the company.",
       "names": {
-        "enflame": "Enflame - listed on the Shanghai STAR Market on 2026-09-02 (funding data, added 2026-10-18). Robert decided on 2026-10-22 to admit it once the private-preview setup is complete."
+        "enflame": "Enflame - listed on the Shanghai STAR Market as 688801 on 2026-09-11 (SSE company record; the funding data's 2026-09-02 is the IPO pricing date). Robert decided on 2026-10-22 to admit it. Held as private from 2026-12-16 while its history is collected on a Yahoo route (688801.SS); admission follows the next nightly run, entering on its first trading day. Until then E10 reports it, as a private entry with a completed funding IPO."
       }
     },
     "E11_deferred": {
       "note": "Listed companies the registry still holds as pre-IPO, whose admission is in progress. Remove an entry in the pull request that admits the company.",
-      "names": {}
+      "names": {
+        "nth-cycle": "Nth Cycle - listed on the NYSE (NTH) on 2026-12-04, after its merger with Kensington Capital Acquisition Corp. VI closed on 2026-12-03 (SEC 8-K, 2026-12-09); found by E11 on 2026-12-15. Held as private from 2026-12-16 while its history is collected on MarketStack v2, which serves NTH fresh; admission follows the next nightly run, entering on its first trading day."
+      }
     },
     "E11_false_match": {
       "note": "SEC matches checked and found to be a different company. Each is acknowledged as entity:TICKER, so a new registrant matching the same entity still reds the run.",
@@ -86,6 +88,7 @@
     "enflame"
   ],
   "E11": [
+    "nth-cycle",
     "positron:POSC"
   ],
   "E12": [

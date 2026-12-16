@@ -721,5 +721,14 @@
     ],
     "reason": "Agility Robotics, Nasdaq AGLT, first trade 2026-11-05 after its merger with Churchill Capital Corp XI closed on 2026-11-04 (SEC 8-K, 2026-11-06). Added at the data-fetch stage with no MarketStack resolution attempted, as for the October listings: recent listings have lagged MarketStack's catalogue. Yahoo serves the listing. E2 flags the override if MarketStack v2 serves it fresh.",
     "added_date": "2026-11-10"
+  },
+  "688801 C1": {
+    "provider": "yahoo",
+    "yahoo_symbol": "688801.SS",
+    "applies_to_vendors": [
+      "marketstack"
+    ],
+    "reason": "Enflame (Shanghai Enflame Technology), SSE STAR 688801, first trade 2026-09-11 (SSE company record). MarketStack v2 short-suffix .SS returns HTTP 422 no_valid_symbol (resolved 2026-12-16) while v2 serves 688801.XSHG, which resolve_marketstack_symbols.candidates_for (china_suffix -> .SS) never tries: the STAR ladder gap of 688795 C1, 688825 C1 and 688820 C1, removable if the China ladder gains a .XSHG fallback. Yahoo 688801.SS returns a clean CNY close from the listing day; USD via daily FX.",
+    "added_date": "2026-12-16"
   }
 }
