@@ -46,7 +46,7 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           # Seed runs need full history to reach the pre-untrack commit that still
           # carries data/prices/history/; normal runs restore history from the cache
@@ -61,7 +61,7 @@ jobs:
       # newest prior cache. Caches evict after 7 days idle / under the 10GB repo cap,
       # so a long gap trips the fail-closed guard below and needs a re-seed.
       - name: Restore price-history cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: |
             data/prices/history
@@ -110,7 +110,7 @@ jobs:
           echo "Price-history OK: ${N} files present (>= ${MIN})."
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
 
@@ -136,7 +136,7 @@ jobs:
       # so in CI it found nothing and one unpriced name halted the index (23 October).
       # Its 14-day age floor still bounds the carry-forward.
       - name: Restore the previous run's assembled prices
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: data/prices/all_prices.json
           key: robotnik-all-prices-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -150,7 +150,7 @@ jobs:
           python scripts/run_step.py -- python scripts/assemble_all_prices.py
 
       - name: Save the assembled prices for the next run
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: data/prices/all_prices.json
           key: robotnik-all-prices-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -197,7 +197,7 @@ jobs:
       # never loses the freshly-fetched history. Unique run-id key => always saves.
       - name: Save price-history cache
         if: success()
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: |
             data/prices/history
@@ -286,7 +286,7 @@ jobs:
         run: python scripts/run_step.py -- python scripts/build_index_summary.py
 
       - name: Install dependencies for news
-        run: pip install feedparser
+        run: pip install feedparser==6.0.14
 
       - name: Fetch news (RSS feeds — daily)
         run: python scripts/run_step.py -- python scripts/fetch_news.py
@@ -336,12 +336,12 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
 
@@ -382,8 +382,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - name: Run quarantine health check

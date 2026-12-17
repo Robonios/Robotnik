@@ -39,12 +39,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out the pull request
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
       - name: Check out main's published index files
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
           path: base
@@ -52,7 +52,7 @@ jobs:
           sparse-checkout: data/index
 
       - name: Restore the price history and market caps
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: |
             data/prices/history
@@ -62,7 +62,7 @@ jobs:
             robotnik-price-history-v1-
 
       - name: Restore the assembled prices
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: data/prices/all_prices.json
           key: robotnik-all-prices-v1-dryrun-${{ github.run_id }}
@@ -78,7 +78,7 @@ jobs:
           fi
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
 
