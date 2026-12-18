@@ -12,6 +12,9 @@ days either side, so one call covers them all. Yahoo is fetched once per member 
 The fetched bars are put on the stored history's basis before anything is added: the median
 ratio of stored to fetched close on the days both hold in the padded window scales them, and
 the ratios must agree within 0.5% on at least two days, or the window is skipped and recorded.
+The basis is set on native closes wherever both sides carry them on at least half the common
+days, so a stored bar converted at another day's rate can't block a refill; a skipped window is
+diagnosed (dated a session off, a step inside the window, or disagreement) and counted by kind.
 Only missing sessions are added; no stored bar is ever replaced. Each added bar carries
 `_source` ("refill:MarketStack" or "refill:Yahoo") and its native close, so the reference-rate
 conversion (convert_history_fx.py) covers it.
@@ -118,50 +121,115 @@ def _ratio(stored, fetched, field, days):
     return rs
 
 
+def _num(v):
+    return isinstance(v, (int, float)) and v > 0
+
+
+def _worst(rs):
+    k = statistics.median(rs)
+    return k, max(abs(r / k - 1) for r in rs)
+
+
+def _diagnose(stored, got, field, days):
+    """Why a window's stored and fetched closes disagree (each test at BASIS_TOL, never looser):
+    "offset" when the fetched bars match the stored ones a session earlier or later (a dating
+    fault in one of the two series), "step" when the ratios hold two levels either side of one
+    date (a corporate action, or a stored seam, inside the window), else "noise"."""
+    gd = sorted(got)
+    pos = {d: i for i, d in enumerate(gd)}
+    for lag in (-1, 1):
+        rs = []
+        for d in days:
+            j = pos[d] + lag
+            if 0 <= j < len(gd):
+                a, b = stored[d].get(field), got[gd[j]].get(field)
+                if _num(a) and _num(b):
+                    rs.append(a / b)
+        if len(rs) >= max(MIN_OVERLAP, len(days) // 2) and _worst(rs)[1] <= BASIS_TOL:
+            return "offset", lag
+    rs = [(d, stored[d][field] / got[d][field]) for d in days
+          if _num(stored[d].get(field)) and _num(got[d].get(field))]
+    for i in range(MIN_OVERLAP, len(rs) - MIN_OVERLAP + 1):
+        lo, hi = [r for _, r in rs[:i]], [r for _, r in rs[i:]]
+        k1, w1 = _worst(lo)
+        k2, w2 = _worst(hi)
+        if w1 <= BASIS_TOL and w2 <= BASIS_TOL and abs(k2 / k1 - 1) > BASIS_TOL:
+            return "step", rs[i][0]
+    return "noise", None
+
+
 def merge(series, fetched, want, source):
     """(new series, dates added, status). series: the stored rows; fetched: the source's rows
     in USD with native_close over the padded window; want: the missing ISO dates. status is
-    "ok", "nothing" (the source has none of them) or why the window is skipped."""
+    "ok", "nothing" (the source has none of them) or why the window is skipped.
+
+    The basis is set in the listing's own currency wherever it can be: on the common days whose
+    stored and fetched bars both carry a native close, when they are at least half the common
+    days (and MIN_OVERLAP). A stored bar converted at another day's rate (a store not yet
+    re-derived at the reference rates), or one that lacks a native close, then can't block a
+    refill the prices themselves agree on. Only when native closes are too few do US dollar
+    closes decide. The tolerance is the same either way."""
     stored = {str(r["date"])[:10]: r for r in series if r.get("date")}
     got = {str(r["date"])[:10]: r for r in fetched
            if r.get("date") and isinstance(r.get("close"), (int, float)) and r["close"] > 0}
     add = [d for d in want if d in got and d not in stored]
     if not add:
         return series, [], "nothing"
-    overlap = sorted(d for d in set(stored) & set(got)
-                     if isinstance(stored[d].get("close"), (int, float)) and stored[d]["close"] > 0)
+    overlap = sorted(d for d in set(stored) & set(got) if _num(stored[d].get("close")))
     ratios = _ratio(stored, got, "close", overlap)
     if len(ratios) < MIN_OVERLAP:
         return series, [], "fewer than {} days in common to set the basis".format(MIN_OVERLAP)
     k = statistics.median(ratios)
-    nratios = _ratio(stored, got, "native_close", overlap)
-    kn = statistics.median(nratios) if len(nratios) >= MIN_OVERLAP else None
-    # Compare in the listing's own currency where both sides carry native closes on every
-    # common day: a stored bar converted at another day's rate (a store not yet re-derived at
-    # the reference rates, or one converted by Yahoo's rates keyed by UTC date, a day off in
-    # British summer time) then can't block a refill the prices themselves agree on.
-    native = kn is not None and len(nratios) == len(ratios)
-    rs, kk = (nratios, kn) if native else (ratios, k)
-    worst = max(abs(r / kk - 1) for r in rs)
+    ndays = [d for d in overlap if _num(stored[d].get("native_close")) and _num(got[d].get("native_close"))]
+    native = len(ndays) >= max(MIN_OVERLAP, (len(overlap) + 1) // 2)
+    kn = statistics.median(_ratio(stored, got, "native_close", ndays)) if len(ndays) >= MIN_OVERLAP else None
+    field, days = ("native_close", ndays) if native else ("close", overlap)
+    kk, worst = _worst(_ratio(stored, got, field, days))
     if worst > BASIS_TOL:
-        usd_worst = max(abs(r / k - 1) for r in ratios)
+        kind, at = _diagnose(stored, got, field, days)
+        what = "native" if native else "US dollar"
+        if kind == "offset":
+            return series, [], ("{} closes match the stored ones only a session {} (a dating fault in one "
+                                "of the two; not filled)").format(
+                                    what, "earlier" if at < 0 else "later")
+        if kind == "step":
+            return series, [], ("{} closes step by more than {:.1%} against the stored ones on {} (a "
+                                "corporate action or a stored seam inside the window; not filled)").format(
+                                    what, BASIS_TOL, at)
         return series, [], ("stored and fetched bars disagree by more than {:.1%} around the hole "
                             "({} closes, up to {:.1%}{})").format(
-            BASIS_TOL, "native" if native else "US dollar", worst,
-            "" if native else "; native closes on {} of {} common days".format(len(nratios), len(ratios))
-            if usd_worst == worst else "")
+            BASIS_TOL, what, worst,
+            "" if native else "; native closes on {} of {} common days".format(len(ndays), len(overlap)))
+    # On a native basis the fetched US dollar bars (at the reference rates) are scaled by the
+    # native factor; on a US dollar basis by the US dollar factor, as before.
+    scale = kn if native else k
     for d in add:
         src = got[d]
         row = {"date": d}
         for f in PRICE_FIELDS:
             v = src.get(f)
-            row[f] = v * k if isinstance(v, (int, float)) else None
+            row[f] = v * scale if isinstance(v, (int, float)) else None
         row["volume"] = src.get("volume")
-        if kn is not None and isinstance(src.get("native_close"), (int, float)):
+        if kn is not None and _num(src.get("native_close")):
             row["native_close"] = src["native_close"] * kn
         row["_source"] = "refill:" + source
         stored[d] = row
     return [stored[d] for d in sorted(stored)], add, "ok"
+
+
+def skip_kind(status):
+    """The category of a skipped window's status, for the run's summary."""
+    if "session" in status and "dating fault" in status:
+        return "dated a session off"
+    if "step by" in status:
+        return "step inside the window"
+    if "date-keying" in status or "date keying" in status:
+        return "stored bars on closed days"
+    if "native closes" in status:
+        return "native closes disagree"
+    if "US dollar closes" in status:
+        return "US dollar closes disagree"
+    return "other"
 
 
 class Sources:
@@ -191,6 +259,7 @@ class Sources:
         self.ms_start = ms.call_count()
         self.yahoo_calls = 0
         self._yahoo = {}
+        self._yahoo_err = {}
 
     def ms_calls(self):
         return self.ms.call_count() - self.ms_start
@@ -230,23 +299,40 @@ class Sources:
         return out
 
     def yahoo(self, ysym, a, today):
-        """All of the member's Yahoo bars (one call per member per run)."""
-        if ysym not in self._yahoo:
-            size = "compact" if (today - a).days <= 90 else "5y"
+        """The member's Yahoo bars from a onwards. One call per member per run, sized by the
+        oldest window asked for: a member first asked for a recent window and then an older
+        one is fetched again at five years, once. A failed fetch is not retried this run."""
+        err = self._yahoo_err.get(ysym)
+        if err is not None:
+            raise err
+        size = "compact" if (today - a).days <= 90 else "5y"
+        have = self._yahoo.get(ysym)
+        if have is None or (have[0] == "compact" and size == "5y"):
             self.yahoo_calls += 1
             time.sleep(0.1)
-            # Keyed by the exchange's own date, as every Yahoo fetch now is. A stored history
-            # still keyed a day off its sessions (the ASX's before the fix of December 2026)
-            # is caught by the stray-bar rule below and left for a rebuild.
-            data = self.fy.fetch_yahoo_daily(ysym, output_size=size, local_dates=True)
+            try:
+                # Keyed by the exchange's own date, as every Yahoo fetch now is. A stored history
+                # still keyed a day off its sessions (the ASX's before the fix of December 2026)
+                # is caught by the stray-bar rule below and left for a rebuild.
+                data = self.fy.fetch_yahoo_daily(ysym, output_size=size, local_dates=True)
+            except Exception as ex:
+                self._yahoo_err[ysym] = ex
+                raise
             ccy = data.get("currency")
             rows = []
             for d in sorted(data.get("series") or {}):
                 pt = data["series"][d]
                 rows.append({"date": d, **{f: self.cc.to_usd(pt.get(f), ccy, d) for f in PRICE_FIELDS},
                              "volume": pt.get("volume"), "native_close": pt.get("close")})
-            self._yahoo[ysym] = rows
-        return self._yahoo[ysym]
+            self._yahoo[ysym] = (size, rows)
+        return self._yahoo[ysym][1]
+
+    def yahoo_cached(self, ysym, a, today):
+        """Whether yahoo() can answer for a without a new call."""
+        if ysym in self._yahoo_err:
+            return True
+        have = self._yahoo.get(ysym)
+        return have is not None and not (have[0] == "compact" and (today - a).days > 90)
 
     def is_auth_error(self, e):
         return isinstance(e, self.ms.AuthError)
@@ -293,14 +379,16 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
                     ent["tries"] = (ent.get("tries") or 0) + 1
                     ent["last_tried"] = t_iso
                     ent["outcome"] = text
-                skipped.append("{} {}..{} (date keying)".format(ticker, s, e))
+                skipped.append(("stored bars on closed days", "{} {}..{}".format(ticker, s, e)))
                 continue
         attempts = []
         route = src.own_marketstack(ticker, country)
         if route and src.ms_calls() < ms_budget:
             attempts.append(("MarketStack", lambda: src.marketstack(ticker, country, route, wa, wb)))
         ysym = src.yahoo_symbol(ticker, country)
-        if ysym and (src.yahoo_calls < yahoo_budget or ysym in getattr(src, "_yahoo", {})):
+        cached = src.yahoo_cached(ysym, wa, today) if ysym and hasattr(src, "yahoo_cached") \
+            else ysym in getattr(src, "_yahoo", {})
+        if ysym and (src.yahoo_calls < yahoo_budget or cached):
             attempts.append(("Yahoo", lambda: [r for r in src.yahoo(ysym, wa, today)
                                               if wa.isoformat() <= r["date"] <= wb.isoformat()]))
         if not attempts:
@@ -329,7 +417,7 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
                 outcome.append("{} has no bar".format(name))
             else:
                 outcome.append("{}: {}".format(name, status))
-                skipped.append("{} {}..{}".format(ticker, s, e))
+                skipped.append((skip_kind(status), "{} {}..{} ({})".format(ticker, s, e, name)))
         text = "no source has a bar ({})".format("; ".join(outcome)) if all(
             o.endswith("has no bar") for o in outcome) and outcome else "; ".join(outcome) or None
         entries = reg.setdefault("gaps", {}).setdefault(ticker, {})
@@ -393,13 +481,20 @@ def main(argv=None):
     res = run(args.history, rows, countries, src, reg, today, sessions=c["sessions"])
     hg.save_register(args.history, reg)
     open_ = sum(len(v) for v in reg["gaps"].values())
+    kinds = {}
+    for kind, label in res["skipped"]:
+        kinds.setdefault(kind, []).append(label)
     print("RESULT: refilled {} names with {} bars{}; {} windows tried, {} left for a later run, {} skipped "
           "on the basis check{}; {} holes still open".format(
               res["names"], res["filled"],
               " ({})".format(", ".join("{} from {}".format(v, k) for k, v in sorted(res["by_source"].items())))
               if res["by_source"] else "",
               res["tried"], res["left"], len(res["skipped"]),
-              " ({})".format("; ".join(res["skipped"][:20])) if res["skipped"] else "", open_))
+              " ({})".format("; ".join("{}: {}".format(k, len(v)) for k, v in sorted(kinds.items())))
+              if kinds else "", open_))
+    # Each category with its first examples, so a run's log says why windows were skipped.
+    for k, v in sorted(kinds.items()):
+        print("  skipped, {} ({}): {}{}".format(k, len(v), "; ".join(v[:8]), "; ..." if len(v) > 8 else ""))
     print("Yahoo calls used: {}".format(src.yahoo_calls))
     print("API calls used: {}".format(src.ms_calls()))
     return 0

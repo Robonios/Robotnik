@@ -116,8 +116,54 @@ class MergeTest(unittest.TestCase):
             r["native_close"] *= 1.2
         new, added, status = rf.merge(stored, fetched, [self.hole], "MarketStack")
         self.assertEqual(added, [])
-        self.assertIn("disagree", status)
-        self.assertIn("native closes", status)
+        self.assertIn("native closes step by more than 0.5%", status)
+        self.assertIn(self.ds[13], status)                      # the date of the step
+        self.assertEqual(rf.skip_kind(status), "step inside the window")
+
+    def test_scattered_disagreement_skips(self):
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        fetched = bars(self.ds)
+        for i, r in enumerate(fetched):
+            if i % 5 == 2:                                      # another venue's closes, now and then
+                r["close"] *= 1.012
+                r["native_close"] *= 1.012
+        new, added, status = rf.merge(stored, fetched, [self.hole], "Yahoo")
+        self.assertEqual(added, [])
+        self.assertIn("disagree by more than 0.5%", status)
+        self.assertEqual(rf.skip_kind(status), "native closes disagree")
+
+    def test_a_source_dated_a_session_off_is_named_not_filled(self):
+        """The fetched series carries each session's close a session late: every ratio is a day's
+        move, so the window fails, and matching a session earlier names the dating fault."""
+        ds = days("2026-09-01", 30)
+        level = [100.0]
+        for i in range(1, len(ds)):
+            level.append(level[-1] * (1.02 if i % 2 else 0.985))
+        stored = [{"date": d, "open": v, "high": v, "low": v, "close": v, "volume": 1,
+                   "native_close": v * 7} for d, v in zip(ds, level) if d != ds[12]]
+        late = [{"date": d, "open": v, "high": v, "low": v, "close": v, "volume": 1,
+                 "native_close": v * 7} for d, v in zip(ds[1:], level[:-1])]
+        new, added, status = rf.merge(stored, late, [ds[12]], "Yahoo")
+        self.assertEqual(added, [])
+        self.assertIn("match the stored ones only a session", status)
+        self.assertEqual(rf.skip_kind(status), "dated a session off")
+
+    def test_native_closes_decide_when_some_stored_bars_lack_one(self):
+        """A stored bar without a native close (a bar refilled before the store was converted)
+        and at another day's rate no longer forces the comparison into US dollars."""
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        for r in stored[3:6]:
+            r.pop("native_close")
+            r["close"] *= 1.009                                 # converted at another day's rate
+        fetched = bars(self.ds, scale=0.5)
+        new, added, status = rf.merge(stored, fetched, [self.hole], "Yahoo")
+        self.assertEqual((status, added), ("ok", [self.hole]))
+        row = {r["date"]: r for r in new}[self.hole]
+        self.assertAlmostEqual(row["close"], 112.0)             # fetched US dollars x the native factor
+        self.assertAlmostEqual(row["native_close"], 112.0 * 7)
+        for r in stored:                                        # too few native closes: US dollars decide
+            r.pop("native_close", None)
+        self.assertIn("US dollar closes", rf.merge(stored, fetched, [self.hole], "Yahoo")[2])
 
     def test_a_stored_conversion_at_another_days_rate_does_not_block(self):
         """The prices agree in the listing's currency; only the stored US dollar bars were
@@ -206,6 +252,50 @@ class KeyingTest(RunTest):
         self.assertEqual(res["filled"], 0)
         self.assertEqual(src.ms_calls(), 0)
         self.assertIn("date-keying", reg["gaps"]["AAA"][self.holes[0]]["outcome"])
+
+
+class YahooSizingTest(unittest.TestCase):
+    """Sources.yahoo with a stubbed fetcher: sized by the oldest window, a failure not retried."""
+
+    def make(self, fail=False):
+        class FY:
+            def __init__(self):
+                self.calls = []
+
+            def fetch_yahoo_daily(self, sym, output_size="full", local_dates=True):
+                self.calls.append(output_size)
+                if fail:
+                    raise RuntimeError("HTTP 404")
+                first = "2026-07-01" if output_size == "compact" else "2021-12-20"
+                return {"currency": "USD", "series": {first: {"close": 1.0}, "2026-10-29": {"close": 2.0}}}
+
+        class CC:
+            @staticmethod
+            def to_usd(v, ccy, d):
+                return v
+
+        s = object.__new__(rf.Sources)
+        s.fy, s.cc, s.yahoo_calls, s._yahoo, s._yahoo_err = FY(), CC(), 0, {}, {}
+        return s
+
+    def test_an_older_window_after_a_recent_one_fetches_five_years_once(self):
+        s = self.make()
+        s.yahoo("X", TODAY - timedelta(days=20), TODAY)          # newest window first: compact
+        self.assertFalse(s.yahoo_cached("X", date(2025, 6, 1), TODAY))
+        rows = s.yahoo("X", date(2025, 6, 1), TODAY)             # an older one: five years
+        self.assertEqual(s.fy.calls, ["compact", "5y"])
+        self.assertEqual(rows[0]["date"], "2021-12-20")
+        s.yahoo("X", date(2025, 1, 1), TODAY)
+        s.yahoo("X", TODAY - timedelta(days=5), TODAY)
+        self.assertEqual((s.fy.calls, s.yahoo_calls), (["compact", "5y"], 2))
+
+    def test_a_failed_fetch_is_not_retried_in_the_run(self):
+        s = self.make(fail=True)
+        for _ in range(3):
+            with self.assertRaises(RuntimeError):
+                s.yahoo("X", date(2025, 6, 1), TODAY)
+        self.assertEqual(s.fy.calls, ["5y"])
+        self.assertTrue(s.yahoo_cached("X", date(2025, 6, 1), TODAY))
 
 
 class MainTest(unittest.TestCase):
