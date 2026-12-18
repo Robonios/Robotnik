@@ -58,6 +58,7 @@ SHIFT_PCT, HOLD = 2.0, 5
 FAR_BP, FAR_SHARE, VENDOR_AGREE = 50.0, 0.10, 0.80
 REBUILD_AGREE = 0.90
 SPLITLIKE = (0.55, 1.8)
+MOVE_CONFIRM = 0.02   # a split-like one-day move the second vendor shows within 2% is a market move
 YAHOO_SHORT = {"DE", "F", "PA", "AS", "MI", "SW", "TW", "TWO", "T", "KS", "KQ", "HK", "SS",
                "SZ", "AX", "TO", "ST", "OL", "HE", "VI", "L", "TA", "BR", "KL", "NS", "BO"}
 
@@ -329,9 +330,21 @@ def rebuild(tickers, apply):
         doc = dict(h, yahoo_symbol=_yahoo_symbol(h)) if pn == "Yahoo" else h
         closed = off_session_dates(t, doc, [r["date"] for r in new])
         new = [r for r in new if r["date"] not in closed]
-        steps = [(new[i]["date"], new[i]["native_close"] / new[i - 1]["native_close"])
+        steps = [(new[i - 1]["date"], new[i]["date"], new[i]["native_close"] / new[i - 1]["native_close"])
                  for i in range(1, len(new))]
-        splitlike = [d for d, s in steps if not SPLITLIKE[0] <= s <= SPLITLIKE[1]]
+        # A one-day move outside SPLITLIKE that the second vendor shows too, within 2%, is a
+        # market move (a crash or a jump on news), not an unadjusted split: it is reported, not
+        # failed. Unconfirmed, or with no second vendor, it fails the rebuild as before.
+        splitlike, moves = [], []
+        for a, d, s in steps:
+            if SPLITLIKE[0] <= s <= SPLITLIKE[1]:
+                continue
+            pa, pd = (sb or {}).get(a), (sb or {}).get(d)
+            if pa and pd and pa.get("close") and pd.get("close") and \
+                    abs(math.log((float(pd["close"]) / float(pa["close"])) / s)) <= MOVE_CONFIRM:
+                moves.append(d)
+            else:
+                splitlike.append(d)
         agree, lagged = None, {}
         if sb:
             agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new}, sb)
@@ -344,7 +357,9 @@ def rebuild(tickers, apply):
             "not in the source ({} on days the exchange was closed); {} source bars on closed days left "
             "out; split-like steps {}; agreement with {} {}{}; {}".format(
                 t, pn, len(new), len(old), changed, FAR_BP, dropped, len(off_old), len(closed),
-                splitlike[:5] or "none", sn, "{:.0%}".format(agree) if agree is not None else "n/a",
+                (splitlike[:5] or "none") if not moves else "{} (market moves both vendors show: {})".format(
+                    splitlike[:5] or "none", moves[:5]),
+                sn, "{:.0%}".format(agree) if agree is not None else "n/a",
                 lag_note(sn, lagged), ("written" if apply else "dry run") if good else "NOT written"),
             None if good else "error")
         if good and apply:
@@ -359,6 +374,31 @@ def rebuild(tickers, apply):
     return ok_all
 
 
+def two_owners(tickers):
+    """Members whose history both history fetchers write: a fresh MarketStack symbol (so the
+    MarketStack refresh writes the file) and an active Yahoo override that
+    fetch_yahoo_overrides --history-overrides writes after it. Such a file mixes the two
+    vendors' bars on every run and names whichever wrote last as its source."""
+    try:
+        from marketstack_client import route_for_ticker
+        from guard_corporate_actions import load_route
+        from fetch_prices import EQUITIES
+        ov = json.loads((ROOT / "data" / "registries" / "data_source_overrides.json").read_text())
+    except Exception:
+        return []
+    ca = set(load_route())
+    country = {t: c for t, _n, _s, c in EQUITIES}
+    out = []
+    for t in tickers:
+        e = ov.get(t)
+        if not (isinstance(e, dict) and e.get("provider") != "skip" and e.get("yahoo_symbol")
+                and {"marketstack", "eodhd"} & set(e.get("applies_to_vendors") or [])) or t in ca:
+            continue
+        if route_for_ticker(t, country.get(t, ""))[2]:
+            out.append(t)
+    return sorted(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tickers", default="")
@@ -371,6 +411,11 @@ def main():
         sys.exit(0 if ok else 1)
     tickers = [t.strip() for t in a.tickers.split(",") if t.strip()] or members()
     print("History integrity: {} members".format(len(tickers)))
+    both = two_owners(tickers)
+    if both:
+        say("{} members' histories are written by both history fetchers (a fresh MarketStack symbol "
+            "and an active Yahoo override), so each run mixes the two vendors' bars: {}".format(
+                len(both), ", ".join(both)), "warning")
     failed = check(tickers)
     print("History integrity: {} of {} members failed{}".format(
         len(failed), len(tickers), (": " + ", ".join(failed)) if failed else ""))
