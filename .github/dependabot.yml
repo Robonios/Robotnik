@@ -7,6 +7,9 @@ updates:
       day: monday
     commit-message:
       prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: pip
     directory: /
     schedule:
@@ -14,3 +17,6 @@ updates:
       day: monday
     commit-message:
       prefix: deps
+    groups:
+      python:
+        patterns: ["*"]
