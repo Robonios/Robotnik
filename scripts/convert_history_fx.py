@@ -94,7 +94,8 @@ def _native_closes(h):
                 for r in apply_split_adjustment(rows, sym) if r.get("close")}
     if h.get("yahoo_symbol"):
         from fetch_yahoo import fetch_yahoo_daily
-        data = fetch_yahoo_daily(h["yahoo_symbol"], output_size="5y")
+        # Keyed by UTC date, as the stored bars this one-off explains were keyed.
+        data = fetch_yahoo_daily(h["yahoo_symbol"], output_size="5y", local_dates=False)
         return {d: float(b["close"]) for d, b in data["series"].items() if b.get("close")}
     return {}
 
@@ -107,7 +108,7 @@ def _yahoo_fx_utc(ccy):
     if ccy not in _YAHOO_FX:
         try:
             from fetch_yahoo import fetch_yahoo_daily
-            s = fetch_yahoo_daily("{}USD=X".format(ccy), output_size="5y")["series"]
+            s = fetch_yahoo_daily("{}USD=X".format(ccy), output_size="5y", local_dates=False)["series"]
             _YAHOO_FX[ccy] = {d: b["close"] for d, b in s.items() if b.get("close")}
         except Exception:
             _YAHOO_FX[ccy] = {}

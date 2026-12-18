@@ -223,8 +223,9 @@ class Sources:
             size = "compact" if (today - a).days <= 90 else "5y"
             self.yahoo_calls += 1
             time.sleep(0.1)
-            # Keyed by the exchange's own date: the stored histories' UTC keying matches it
-            # everywhere but Australia and New Zealand in their summer (see the README).
+            # Keyed by the exchange's own date, as every Yahoo fetch now is. A stored history
+            # still keyed a day off its sessions (the ASX's before the fix of December 2026)
+            # is caught by the stray-bar rule below and left for a rebuild.
             data = self.fy.fetch_yahoo_daily(ysym, output_size=size, local_dates=True)
             ccy = data.get("currency")
             rows = []

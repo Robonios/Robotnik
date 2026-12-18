@@ -50,6 +50,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import currency_convert as cc            # noqa: E402
 from fetch_fx import fetch_fx_daily      # noqa: E402
+from history_gaps import off_session_dates  # noqa: E402
 
 HIST = ROOT / "data" / "prices" / "history"
 ACKS = ROOT / "data" / "registries" / "history_integrity_acks.json"
@@ -87,9 +88,21 @@ def _ms(h):
     return sym, ver
 
 
+def _override(h):
+    """The member's Yahoo override in data_source_overrides.json, or None."""
+    try:
+        ov = json.loads((ROOT / "data" / "registries" / "data_source_overrides.json").read_text())
+    except (OSError, ValueError):
+        return None
+    e = ov.get(h.get("ticker") or "")
+    return e if isinstance(e, dict) and e.get("provider") == "yahoo" and e.get("yahoo_symbol") else None
+
+
 def _yahoo_symbol(h):
     if h.get("yahoo_symbol"):
         return h["yahoo_symbol"]
+    if _override(h):
+        return _override(h)["yahoo_symbol"]
     ms = h.get("marketstack_symbol") or ""
     if "." in ms and ms.rsplit(".", 1)[1] in YAHOO_SHORT:
         return ms
@@ -119,7 +132,7 @@ def fetch_yahoo(h):
 def sources(h):
     """(primary name, primary bars, secondary name, secondary bars): the member's own
     route first, the other vendor second."""
-    own_yahoo = bool(h.get("yahoo_symbol")) or "Yahoo" in (h.get("source") or "")
+    own_yahoo = bool(h.get("yahoo_symbol")) or "Yahoo" in (h.get("source") or "") or bool(_override(h))
     order = [("Yahoo", fetch_yahoo), ("MarketStack", fetch_ms)] if own_yahoo else \
             [("MarketStack", fetch_ms), ("Yahoo", fetch_yahoo)]
     got = []
@@ -241,6 +254,50 @@ def check(tickers):
     return failed
 
 
+def aligned_agreement(prim, sec):
+    """Share of the primary's bars within FAR_BP of the second vendor's, month by month at the
+    best of three alignments: the same date, or the second vendor's bar one calendar day
+    earlier or later. A vendor that keys a market's bars a day off its sessions for part of
+    the year (MarketStack's ASX bars in Australian daylight time) then still confirms the
+    rebuild. Returns (share or None, {month: lag in days} for the months that needed one)."""
+    from datetime import timedelta
+    by_month = {}
+    for d in prim:
+        by_month.setdefault(d[:7], []).append(d)
+    hit = tot = 0
+    lagged = {}
+    for m, ds in sorted(by_month.items()):
+        best = None
+        for lag in (0, -1, 1):
+            k = n = 0
+            for d in ds:
+                s = (date.fromisoformat(d) + timedelta(days=lag)).isoformat()
+                if s in sec and sec[s].get("close") and prim[d].get("close"):
+                    n += 1
+                    k += abs(math.log(float(sec[s]["close"]) / float(prim[d]["close"]))) * 1e4 <= FAR_BP
+            if n and (best is None or k / n > best[0] + 1e-9):
+                best = (k / n, k, n, lag)
+        if best:
+            hit += best[1]
+            tot += best[2]
+            if best[3]:
+                lagged[m] = best[3]
+    return (hit / tot if tot else None), lagged
+
+
+def lag_note(sn, lagged):
+    """' (MarketStack matches only a day off in N months: ...)' for the months that needed it."""
+    if not lagged:
+        return ""
+    parts = []
+    for lag in (-1, 1):
+        ms = sorted(m for m, v in lagged.items() if v == lag)
+        if ms:
+            parts.append("{} months with its bar dated a day {} ({} to {})".format(
+                len(ms), "earlier" if lag < 0 else "later", ms[0], ms[-1]))
+    return " ({} matches only {})".format(sn, "; ".join(parts))
+
+
 def rebuild(tickers, apply):
     """Replace a member's stored series with its source's full history at reference rates."""
     ok_all = True
@@ -268,28 +325,34 @@ def rebuild(tickers, apply):
             row["native_close"] = float(b["close"])
             new.append(row)
         new = [r for r in new if r["date"] >= min(old)] if old else new
+        # A bar the source dates on a day the exchange was closed (a holiday bar) is left out.
+        doc = dict(h, yahoo_symbol=_yahoo_symbol(h)) if pn == "Yahoo" else h
+        closed = off_session_dates(t, doc, [r["date"] for r in new])
+        new = [r for r in new if r["date"] not in closed]
         steps = [(new[i]["date"], new[i]["native_close"] / new[i - 1]["native_close"])
                  for i in range(1, len(new))]
         splitlike = [d for d, s in steps if not SPLITLIKE[0] <= s <= SPLITLIKE[1]]
-        agree = None
+        agree, lagged = None, {}
         if sb:
-            common = [r["date"] for r in new if r["date"] in sb]
-            k = sum(abs(math.log(float(sb[d]["close"]) / float(pb[d]["close"]))) * 1e4 <= FAR_BP
-                    for d in common)
-            agree = k / len(common) if common else None
+            agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new}, sb)
         changed = sum(1 for r in new if r["date"] in old and old[r["date"]].get("close")
                       and abs(math.log(r["close"] / old[r["date"]]["close"])) * 1e4 > FAR_BP)
         dropped = len(set(old) - {r["date"] for r in new})
         good = not splitlike and (agree is None or agree >= REBUILD_AGREE) and len(new) >= 0.95 * len(old)
+        off_old = sorted(off_session_dates(t, h, old))
         say("{}: rebuilt from {}: {} bars ({} stored), {} change by more than {:.0f} bp, {} stored dates "
-            "not in the source; split-like steps {}; agreement with {} {}; {}".format(
-                t, pn, len(new), len(old), changed, FAR_BP, dropped, splitlike[:5] or "none",
-                sn, "{:.0%}".format(agree) if agree is not None else "n/a",
-                ("written" if apply else "dry run") if good else "NOT written"),
+            "not in the source ({} on days the exchange was closed); {} source bars on closed days left "
+            "out; split-like steps {}; agreement with {} {}{}; {}".format(
+                t, pn, len(new), len(old), changed, FAR_BP, dropped, len(off_old), len(closed),
+                splitlike[:5] or "none", sn, "{:.0%}".format(agree) if agree is not None else "n/a",
+                lag_note(sn, lagged), ("written" if apply else "dry run") if good else "NOT written"),
             None if good else "error")
         if good and apply:
             h["series"] = new
             h["rebuilt"] = {"date": date.today().isoformat(), "source": pn}
+            if pn == "Yahoo" and _yahoo_symbol(h):
+                h["yahoo_symbol"] = _yahoo_symbol(h)
+                h["source"] = "Yahoo (override, USD via daily FX)"
             p.write_text(json.dumps(h, indent=2))
         ok_all = ok_all and good
         time.sleep(0.4)

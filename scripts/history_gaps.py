@@ -126,6 +126,55 @@ def load_store(history_dir, tickers):
 
 
 _SESSIONS = {}
+_BOUNDS = {}
+
+
+def calendar_bounds(code):
+    """(first, last) ISO session of calendar `code`, or None when it is unknown."""
+    if code not in _BOUNDS:
+        try:
+            import exchange_calendars as xc
+            cal = xc.get_calendar(code)
+            _BOUNDS[code] = (cal.first_session.date().isoformat(), cal.last_session.date().isoformat())
+        except Exception:
+            _BOUNDS[code] = None
+    return _BOUNDS[code]
+
+
+def off_session_dates(ticker, doc, dates):
+    """The dates among `dates` on which the ticker's exchange held no session, by its trading
+    calendar: a bar keyed on such a day belongs to a neighbouring session (a date-keying
+    fault, such as an ASX bar stamped at the open in UTC during Australian daylight time).
+    Empty when the exchange has no calendar or the dates fall outside it."""
+    code = CALENDAR_BY_SUFFIX.get(exchange_from_doc(ticker, doc or {}))
+    bounds = calendar_bounds(code) if code else None
+    ds = sorted({str(d)[:10] for d in dates if d})
+    if not bounds or not ds:
+        return set()
+    inside = [d for d in ds if bounds[0] <= d <= bounds[1]]
+    if not inside:
+        return set()
+    ses = calendar_sessions(code, date.fromisoformat(inside[0]), date.fromisoformat(inside[-1]))
+    if ses is None:
+        return set()
+    return {d for d in inside if d not in ses}
+
+
+def drop_closed_days(ticker, doc, series, window):
+    """`series` (bar dicts) without the bars dated on days the ticker's exchange was closed
+    inside `window` (first, last ISO date): the refreshed span, whose bars the fetch has just
+    replaced. A fetcher's merge calls it so a vendor's bar on a holiday, or a bar keyed a day
+    off its session, can't enter or outlive a refresh. Returns (series, dropped dates).
+    Without a calendar (or exchange_calendars) the series comes back unchanged."""
+    lo, hi = window
+    inside = [str(r.get("date"))[:10] for r in series if lo <= str(r.get("date"))[:10] <= hi]
+    try:
+        closed = off_session_dates(ticker, doc, inside)
+    except Exception:
+        closed = set()
+    if not closed:
+        return series, []
+    return [r for r in series if str(r.get("date"))[:10] not in closed], sorted(closed)
 
 
 def calendar_sessions(code, start, end):
@@ -151,13 +200,14 @@ def census(store, today=None):
 
     Returns {"gaps": {ticker: [ISO dates]}, "ends": {suffix: ISO latest data date},
              "sessions": {suffix: sorted ISO sessions up to its end}, "fallback": [suffixes],
-             "no_member": {(suffix, date)}: sessions on which no live member of the exchange holds a bar}.
+             "no_member": {(suffix, date)}: sessions on which no live member of the exchange holds a bar,
+             "off_session": {ticker: [ISO dates]}: bars dated on days the exchange held no session}.
     """
     today = today or date.today()
     by_sfx = defaultdict(list)
     for t in store:
         by_sfx[suffix_of(t)].append(t)
-    gaps, ends, sess_out, fallback, no_member = {}, {}, {}, [], set()
+    gaps, ends, sess_out, fallback, no_member, off_session = {}, {}, {}, [], set(), {}
     for sfx, members in sorted(by_sfx.items()):
         have = {t: set(store[t]) for t in members}
         first = min(store[t][0] for t in members)
@@ -165,6 +215,14 @@ def census(store, today=None):
         lo, hi = date.fromisoformat(first), min(date.fromisoformat(last), today)
         code = CALENDAR_BY_SUFFIX.get(sfx)
         sessions = calendar_sessions(code, lo, hi) if code else None
+        if sessions is not None:
+            # Bars on days the exchange was closed, inside the calendar's span: date-keying faults.
+            bounds = calendar_bounds(code) or ("", "")
+            for t in members:
+                odd = [d for d in store[t] if lo.isoformat() <= d <= hi.isoformat()
+                       and bounds[0] <= d <= bounds[1] and d not in sessions]
+                if odd:
+                    off_session[t] = odd
         counts = defaultdict(int)
         for t in members:
             for d in store[t]:
@@ -209,7 +267,7 @@ def census(store, today=None):
             if live_by_day[d] >= 1 and counts[d] == 0:
                 no_member.add((sfx, d))
     return {"gaps": gaps, "ends": ends, "sessions": sess_out, "fallback": fallback,
-            "no_member": no_member}
+            "no_member": no_member, "off_session": off_session}
 
 
 def summary_lines(c, index_members=None):
@@ -232,6 +290,18 @@ def summary_lines(c, index_members=None):
         lines.append("  by year: " + ", ".join("{} {}".format(k, v) for k, v in sorted(by_year.items())))
     if c["fallback"]:
         lines.append("  no calendar, fell back to the other members' days: " + ", ".join(sorted(c["fallback"])))
+    off = c.get("off_session") or {}
+    n_off = sum(len(v) for v in off.values())
+    off_idx = sum(len(v) for t, v in off.items() if index_members is not None and t in index_members)
+    if off:
+        by = defaultdict(int)
+        for t, ds in off.items():
+            by[suffix_of(t)] += len(ds)
+        lines.append("bars dated on closed days: {} at {} companies ({} at index members); by exchange: {}".format(
+            n_off, len(off), off_idx if index_members is not None else "n/a",
+            ", ".join("{} {}".format(k, v) for k, v in sorted(by.items()))))
+    else:
+        lines.append("bars dated on closed days: none")
     return lines, total, idx
 
 
@@ -313,6 +383,7 @@ def index_members(path=WEIGHTS):
 def check(c, reg, acks, members, today):
     """Alerts for the weekly check: [(kind, text)]. Kinds: recent (a recent hole at an index
     member still open after the refill's tries, or open ALERT_AGE_DAYS when no refill ran),
+    off_session (an index member holds bars dated on days its exchange was closed),
     growth (index company-days up by more than CENSUS_GROWTH_LIMIT in a week)."""
     alerts = []
     recent = {sfx: set(s[-RECENT_SESSIONS:]) for sfx, s in c["sessions"].items()}
@@ -341,6 +412,16 @@ def check(c, reg, acks, members, today):
             if tries >= ALERT_TRIES or (tries == 0 and age >= ALERT_AGE_DAYS):
                 alerts.append(("recent", "{} {}: open since {}, tried {} times{}".format(
                     t, d, first, tries, " ({})".format(e["outcome"]) if e.get("outcome") else "")))
+    # A bar dated on a day its exchange was closed holds a neighbouring session's price, so the
+    # member's moves sit on the wrong days. Any at an index member fails the check.
+    for t, ds in sorted((c.get("off_session") or {}).items()):
+        if t not in members or t in acks:
+            continue
+        ds = [d for d in ds if "{} {}".format(suffix_of(t), d) not in acks]
+        if ds:
+            alerts.append(("off_session", "{}: {} bars dated on days {} was closed, {} to {}; rebuild it "
+                           "from source (fetch-data.yml input rebuild_histories)".format(
+                               t, len(ds), suffix_of(t), ds[0], ds[-1])))
     log = sorted(reg.get("census_log", []), key=lambda e: e.get("date", ""))
     week_ago = (today - timedelta(days=7)).isoformat()
     base = [e for e in log if e.get("date", "") <= week_ago]
@@ -368,6 +449,23 @@ def index_impact(c, members, index_dates):
                 by_day[d][0] += w
                 by_day[d][1] += 1
     return sorted(((d, round(v[0], 3), v[1]) for d, v in by_day.items()), key=lambda x: x[0])
+
+
+def index_shift_impact(c, members, index_dates):
+    """[(date, weight_pct, n members)] for each published index day in an ISO week in which an
+    index member held a bar dated on a closed day: that week's bars for the member may hold a
+    neighbouring session's price. By today's weights; read-only, nothing is recomputed."""
+    by_day = defaultdict(lambda: [0.0, 0])
+    for t, ds in (c.get("off_session") or {}).items():
+        w = members.get(t)
+        if w is None:
+            continue
+        weeks = {date.fromisoformat(d).isocalendar()[:2] for d in ds}
+        for d in index_dates:
+            if date.fromisoformat(d).isocalendar()[:2] in weeks:
+                by_day[d][0] += w
+                by_day[d][1] += 1
+    return sorted(((d, round(v[0], 4), v[1]) for d, v in by_day.items()), key=lambda x: x[0])
 
 
 def load_index_dates(path=INDEX_SERIES):
@@ -415,6 +513,17 @@ def main(argv=None):
                 print("  {}: {}% of index weight, {} members".format(d, w, n))
         else:
             print("index impact: every published index day has a bar for every member")
+        shifted = index_shift_impact(c, members, load_index_dates())
+        if shifted:
+            years = defaultdict(int)
+            for d, _w, _n in shifted:
+                years[d[:4]] += 1
+            print("index impact, bars on closed days: {} published index days fall in weeks in which a member's "
+                  "bars are dated on a closed day ({}); largest weight {}% ({} members)".format(
+                      len(shifted), ", ".join("{} {}".format(k, v) for k, v in sorted(years.items())),
+                      max(r[1] for r in shifted), max(r[2] for r in shifted)))
+        else:
+            print("index impact, bars on closed days: none")
     if args.check:
         alerts = check(c, reg, load_acks(args.acks, today), members, today)
         for kind, text in alerts:
