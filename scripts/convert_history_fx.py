@@ -24,6 +24,16 @@ where more than a tenth of the bars match nothing). A bar the fetch does not exp
 (another venue, an unrepaired corporate action) keeps no native close and is left as
 it is; the weekly history check reports those.
 
+Anchored record (same one-off): a bar the own source has no close for (a session that
+source missed, refilled from the other vendor), or one its own source's close doesn't
+explain at any candidate rate while the two vendors agree on that day within 50 bp (a
+bar refilled at another day's rate), takes a native close on its neighbours' basis: the
+source's close times the median ratio of stored to source native closes over up to ten
+bars either side that already carry one, provided at least three, on both sides where
+there are bars on both sides, agree within 0.5%. Its US dollar bar is then re-derived at
+the reference rate like every other. A history where more than a tenth of the bars match
+nothing is left for a rebuild, unanchored.
+
 Public-log safe: counts only, never a price or a rate.
 
 Usage:
@@ -48,6 +58,10 @@ from fetch_fx import fetch_fx_daily    # noqa: E402
 
 HISTORY_DIR = ROOT / "data" / "prices" / "history"
 TOL_BP = 5.0
+ANCHOR_SPAN = 10      # bars either side whose native closes set an anchored bar's basis
+ANCHOR_MIN = 3
+ANCHOR_TOL = 0.005    # the refill's basis tolerance
+AGREE_BP = 50.0       # the two vendors agree on a day (the weekly check's FAR_BP)
 PRICE_FIELDS = ("open", "high", "low", "close")
 
 
@@ -98,6 +112,74 @@ def _native_closes(h):
         data = fetch_yahoo_daily(h["yahoo_symbol"], output_size="5y", local_dates=False)
         return {d: float(b["close"]) for d, b in data["series"].items() if b.get("close")}
     return {}
+
+
+def _second_natives(h):
+    """Native closes {date: close} from the other vendor: Yahoo for a MarketStack history
+    (keyed by the exchange's own date), MarketStack for a Yahoo one. {} when there is none."""
+    try:
+        from check_history_integrity import _yahoo_symbol, _ms, fetch_ms
+    except Exception:
+        return {}
+    if h.get("marketstack_symbol") and not h.get("yahoo_symbol"):
+        ys = _yahoo_symbol(h)
+        if not ys:
+            return {}
+        from fetch_yahoo import fetch_yahoo_daily
+        data = fetch_yahoo_daily(ys, output_size="5y", local_dates=True)
+        return {d: float(b["close"]) for d, b in data["series"].items() if b.get("close")}
+    sym, _ver = _ms(h)
+    if not sym:
+        return {}
+    return {d: float(r["close"]) for d, r in (fetch_ms(h) or {}).items() if r.get("close")}
+
+
+def anchor_natives(series, own, second, strict_files=False):
+    """Record native closes on the bars that still lack one, on their neighbours' basis
+    (see the module docstring). own, second: {date: native close} from the two vendors.
+    Returns a Counter of anchored_own, anchored_second and unanchored."""
+    out = Counter()
+    if strict_files:
+        out["unanchored"] = sum(1 for b in series if b.get("native_close") is None)
+        return out
+    have = [b.get("native_close") is not None for b in series]      # before this pass
+    for i, bar in enumerate(series):
+        if have[i]:
+            continue
+        d = bar.get("date")
+        if d in own and not (d in second and _bp(own[d], second[d]) <= AGREE_BP):
+            src, name = None, None          # own source's close unconfirmed by the other vendor
+        elif d in own:
+            src, name = own, "own"
+        elif d in second:
+            src, name = second, "second"
+        else:
+            src, name = None, None
+        if src is None:
+            out["unanchored"] += 1
+            continue
+        sides = []
+        for step in (-1, 1):
+            rs, j = [], i + step
+            while 0 <= j < len(series) and len(rs) < ANCHOR_SPAN:
+                nb = series[j]
+                if have[j] and nb.get("date") in src and src[nb["date"]] > 0 and nb["native_close"] > 0:
+                    rs.append(nb["native_close"] / src[nb["date"]])
+                j += step
+            sides.append(rs)
+        rs = sides[0] + sides[1]
+        both = (i > 0 and i < len(series) - 1)
+        if len(rs) < ANCHOR_MIN or (both and not (sides[0] and sides[1])):
+            out["unanchored"] += 1
+            continue
+        k = sorted(rs)[len(rs) // 2]
+        if max(abs(r / k - 1) for r in rs) > ANCHOR_TOL:
+            out["unanchored"] += 1
+            continue
+        bar["native_close"] = src[d] * k
+        bar["native_from"] = "anchored:" + name
+        out["anchored_" + name] += 1
+    return out
 
 
 _YAHOO_FX = {}
@@ -171,6 +253,15 @@ def backfill_native(h, path):
         out["noisy_files"] += 1
         print("  {}: stored closes disagree with today's fetch on more than 10% of days; "
               "only exact same-day matches recorded".format(h.get("ticker") or path.stem))
+    # Bars still without a native close: the own source missed the session (no_fetch) or its
+    # close doesn't explain the stored one (unexplained). Anchor them on their neighbours.
+    if (out["no_fetch"] or out["unexplained"]) and not noisy:
+        try:
+            second = _second_natives(h)
+        except Exception:
+            second = {}
+            out["second_fetch_failed"] += 1
+        out.update(anchor_natives(h.get("series", []), native, second))
     return out
 
 
@@ -195,7 +286,7 @@ def main():
         if a.backfill_native and not a.check:
             b = backfill_native(h, path)
             totals.update({"backfill_" + k: v for k, v in b.items()})
-            dirty = b["recorded"] > 0
+            dirty = (b["recorded"] + b["anchored_own"] + b["anchored_second"]) > 0
             time.sleep(0.3)
         try:
             have, changed, missing = convert_series(h.get("series", []), ccy)
@@ -221,6 +312,11 @@ def main():
                   totals["backfill_recorded"], totals["backfill_unexplained"],
                   totals["backfill_no_fetch"], totals["backfill_fetch_failed"],
                   totals["backfill_noisy_files"]))
+        print("  backfill: anchored on their neighbours' basis, {} from the own source (the other vendor "
+              "agreeing), {} from the other vendor; {} left without a native close; {} files whose "
+              "second fetch failed".format(
+                  totals["backfill_anchored_own"], totals["backfill_anchored_second"],
+                  totals["backfill_unanchored"], totals["backfill_second_fetch_failed"]))
     ccys = sorted({c for c, _ in per_ccy})
     print("  by currency, rewritten / without a native close: " + ", ".join(
         "{} {}/{}".format(c, per_ccy[(c, "changed")], per_ccy[(c, "without")]) for c in ccys))
