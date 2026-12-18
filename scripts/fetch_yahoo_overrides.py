@@ -40,6 +40,7 @@ from fetch_yahoo import fetch_yahoo_daily, fetch_latest_from_yahoo, YahooFetchEr
 from fetch_fx import fetch_fx_daily   # ECB-primary FX (CI-resilient); override PRICES stay on Yahoo
 import currency_convert as cc
 from history_rebase import note_rebase, rebase_stored
+from history_gaps import drop_closed_days
 
 OVERRIDES_PATH = ROOT / "data" / "registries" / "data_source_overrides.json"
 EQUITIES_PATH  = ROOT / "data" / "prices" / "equities.json"
@@ -216,6 +217,16 @@ def cmd_history_overrides(backfill=False):
                     series_rows = [by_date[d] for d in sorted(by_date)]
                 except Exception:
                     pass
+            # Bars keyed on days the exchange was closed, inside the span just fetched: a
+            # vendor's holiday bar, or a stored bar keyed a day off its session before Yahoo
+            # bars were keyed by the exchange's own date (history_gaps.drop_closed_days).
+            if data["series"]:
+                window = (min(data["series"]), max(data["series"]))
+                series_rows, closed = drop_closed_days(
+                    ticker, {"yahoo_symbol": yahoo_sym}, series_rows, window)
+                if closed:
+                    print("  {:14s} dropped {} bars dated on closed days, {} to {}".format(
+                        ticker, len(closed), closed[0], closed[-1]))
             out = {
                 "ticker": ticker,
                 "yahoo_symbol": yahoo_sym,

@@ -113,9 +113,26 @@ class MergeTest(unittest.TestCase):
         fetched = bars(self.ds)
         for r in fetched[13:]:
             r["close"] *= 1.2                                   # a level shift (a missed split)
+            r["native_close"] *= 1.2
         new, added, status = rf.merge(stored, fetched, [self.hole], "MarketStack")
         self.assertEqual(added, [])
         self.assertIn("disagree", status)
+        self.assertIn("native closes", status)
+
+    def test_a_stored_conversion_at_another_days_rate_does_not_block(self):
+        """The prices agree in the listing's currency; only the stored US dollar bars were
+        converted at a rate a day off (Yahoo's rates keyed by UTC date in British summer)."""
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        for i, r in enumerate(stored):
+            r["close"] *= 1.0 + (0.008 if i % 2 else -0.008)
+        fetched = bars(self.ds)
+        new, added, status = rf.merge(stored, fetched, [self.hole], "Yahoo")
+        self.assertEqual((status, added), ("ok", [self.hole]))
+        for r in stored:
+            r.pop("native_close")                           # no native closes: US dollars decide
+        new, added, status = rf.merge(stored, fetched, [self.hole], "Yahoo")
+        self.assertEqual(added, [])
+        self.assertIn("US dollar closes", status)
 
     def test_nothing_when_the_source_lacks_the_day(self):
         stored = [r for r in bars(self.ds) if r["date"] != self.hole]

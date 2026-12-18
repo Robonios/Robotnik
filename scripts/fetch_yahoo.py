@@ -71,17 +71,22 @@ def _http_get_json(url, timeout=30, max_retries=3):
     raise YahooFetchError(f"Yahoo request failed after {max_retries} retries: {last_err!r}")
 
 
-def fetch_yahoo_daily(symbol, output_size="full", local_dates=False):
+def fetch_yahoo_daily(symbol, output_size="full", local_dates=True):
     """Fetch daily OHLCV for one Yahoo symbol in native currency.
 
     Args:
         symbol: Yahoo-format symbol, e.g. "012450.KS" for Hanwha Aerospace.
         output_size: "full" (10y), "compact" (100d), or any raw Yahoo range token.
-        local_dates: key each bar by its date in the exchange's own time zone
-            (meta.exchangeTimezoneName). Currency bars are stamped at London midnight,
-            which is 23:00 UTC in summer, so the default UTC keying moves them to the
-            previous day; fetch_fx.py's Yahoo fallback passes True. Equity callers keep
-            the default, which their stored histories are keyed by.
+        local_dates: key each bar by its trading date in the exchange's own time zone
+            (meta.exchangeTimezoneName), the default. Yahoo stamps a daily bar at the
+            regular session's open (currency bars at London midnight). Keyed by the UTC
+            date instead, a session that opens before midnight UTC lands on the previous
+            day: the ASX in Australian daylight time (10:00 AEDT is 23:00 UTC, early
+            October to early April, so Monday's bar was keyed Sunday and Friday's
+            Thursday), New Zealand all year, and currency bars in British summer time.
+            Every other exchange the registry uses opens on its own UTC date, so local
+            keying changes nothing there (scripts/exchange_dates_test.py proves both).
+            False keeps the UTC date, for a caller comparing with an old UTC-keyed store.
 
     Returns:
         {
@@ -146,7 +151,7 @@ def fetch_yahoo_daily(symbol, output_size="full", local_dates=False):
         if close is None:
             skipped_null += 1
             continue
-        # UTC by default (see local_dates); the exchange's zone when asked.
+        # The exchange's own trading date (see local_dates).
         d = datetime.fromtimestamp(ts, tz=tz).strftime("%Y-%m-%d")
         series[d] = {
             "open":   opens[i] if i < len(opens) else None,

@@ -37,6 +37,7 @@ from fetch_prices import EQUITIES
 from guard_corporate_actions import load_route as load_ca_route
 import currency_convert as cc
 from history_rebase import note_rebase, rebase_stored
+from history_gaps import drop_closed_days
 from fetch_fx import fetch_fx_daily   # ECB-primary FX (CI-resilient), Yahoo fallback for TWD
 
 HISTORY_DIR = ROOT / "data" / "prices" / "history"
@@ -217,6 +218,15 @@ def main():
             existing = dict(existing, series=stored)
             note_rebase(ticker, factor)
         merged_series = merge_series(existing, conv_rows)
+        # Bars dated on days the exchange was closed, inside the span just fetched (a
+        # vendor's holiday bar): history_gaps.drop_closed_days.
+        if conv_rows:
+            merged_series, closed = drop_closed_days(
+                ticker, {"marketstack_symbol": sym}, merged_series,
+                (min(r["date"] for r in conv_rows), max(r["date"] for r in conv_rows)))
+            if closed:
+                print("  {}: dropped {} bars dated on closed days, {} to {}".format(
+                    ticker, len(closed), closed[0], closed[-1]))
         out = {
             "ticker": ticker,
             "marketstack_symbol": sym,

@@ -328,8 +328,32 @@ def route_for_ticker(ticker: str, country: str):
     """
     info = _load_resolved().get(ticker)
     if info and info.get("status") == "fresh" and info.get("symbol"):
+        if not date_safe_symbol(info["symbol"]):
+            # Exchange-local dates can't be recovered from this vendor for the listing
+            # (see PREVIOUS_UTC_DAY_SUFFIXES): route it to its Yahoo override.
+            return "UNAVAILABLE", "v2", False
         return info["symbol"], info.get("version", "v2"), True
     return "UNAVAILABLE", "v2", False
+
+
+# Listings whose regular session opens on the previous UTC day: the ASX in Australian
+# daylight time (10:00 AEDT is 23:00 UTC, early October to early April) and the NZX all
+# year. MarketStack sends each bar's date as "YYYY-MM-DDT00:00:00+0000", the vendor's own
+# date with no time to recover the session from, and its ASX dates don't match the
+# exchange's sessions in the Australian summer: the 22 August 2026 store held Sunday-dated
+# bars for LYC AU and ARU AU each summer to March 2025, and from October 2025 lacked most
+# Monday sessions. Yahoo stamps each bar with a timestamp and the exchange's time zone,
+# so fetch_yahoo_daily keys it by the exchange's own trading date. These listings take
+# their prices from Yahoo (data_source_overrides.json); history_gaps.py fails the weekly
+# check on any bar dated on a day its exchange was closed.
+PREVIOUS_UTC_DAY_SUFFIXES = {"AX", "NZ"}
+
+
+def date_safe_symbol(symbol):
+    """False for a MarketStack symbol on an exchange whose session opens on the previous
+    UTC day (PREVIOUS_UTC_DAY_SUFFIXES), whose bar dates this vendor can't key locally."""
+    s = str(symbol or "")
+    return not ("." in s and s.rsplit(".", 1)[1].upper() in PREVIOUS_UTC_DAY_SUFFIXES)
 
 
 _RESOLVED_PATH = Path(__file__).resolve().parent.parent / "data" / "registries" / "marketstack_symbols.json"

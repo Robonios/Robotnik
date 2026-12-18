@@ -134,10 +134,22 @@ def merge(series, fetched, want, source):
     if len(ratios) < MIN_OVERLAP:
         return series, [], "fewer than {} days in common to set the basis".format(MIN_OVERLAP)
     k = statistics.median(ratios)
-    if max(abs(r / k - 1) for r in ratios) > BASIS_TOL:
-        return series, [], "stored and fetched bars disagree by more than {:.1%} around the hole".format(BASIS_TOL)
     nratios = _ratio(stored, got, "native_close", overlap)
     kn = statistics.median(nratios) if len(nratios) >= MIN_OVERLAP else None
+    # Compare in the listing's own currency where both sides carry native closes on every
+    # common day: a stored bar converted at another day's rate (a store not yet re-derived at
+    # the reference rates, or one converted by Yahoo's rates keyed by UTC date, a day off in
+    # British summer time) then can't block a refill the prices themselves agree on.
+    native = kn is not None and len(nratios) == len(ratios)
+    rs, kk = (nratios, kn) if native else (ratios, k)
+    worst = max(abs(r / kk - 1) for r in rs)
+    if worst > BASIS_TOL:
+        usd_worst = max(abs(r / k - 1) for r in ratios)
+        return series, [], ("stored and fetched bars disagree by more than {:.1%} around the hole "
+                            "({} closes, up to {:.1%}{})").format(
+            BASIS_TOL, "native" if native else "US dollar", worst,
+            "" if native else "; native closes on {} of {} common days".format(len(nratios), len(ratios))
+            if usd_worst == worst else "")
     for d in add:
         src = got[d]
         row = {"date": d}
@@ -223,8 +235,9 @@ class Sources:
             size = "compact" if (today - a).days <= 90 else "5y"
             self.yahoo_calls += 1
             time.sleep(0.1)
-            # Keyed by the exchange's own date: the stored histories' UTC keying matches it
-            # everywhere but Australia and New Zealand in their summer (see the README).
+            # Keyed by the exchange's own date, as every Yahoo fetch now is. A stored history
+            # still keyed a day off its sessions (the ASX's before the fix of December 2026)
+            # is caught by the stray-bar rule below and left for a rebuild.
             data = self.fy.fetch_yahoo_daily(ysym, output_size=size, local_dates=True)
             ccy = data.get("currency")
             rows = []

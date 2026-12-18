@@ -91,7 +91,10 @@ FROZEN_TOLERANCE_TDAYS = 10   # trading days a series may legitimately go withou
 KEEP_REASONS = ("wrong instrument", "sciclone", "jl mag", "double-convert", "bounces",
                 "bad instrument", "ticker-reuse", "ticker reuse", "corrupt", "alternating",
                 "cap", "₩", "plausibility", "legacy entity", "raw-jpy", "wrong-instrument",
-                "predecessor")
+                "predecessor",
+                # an exchange whose session opens on the previous UTC day: MarketStack's
+                # dates can't be keyed locally (marketstack_client.PREVIOUS_UTC_DAY_SUFFIXES)
+                "previous_utc_day")
 
 
 # ── shared helpers ─────────────────────────────────────────────────────────

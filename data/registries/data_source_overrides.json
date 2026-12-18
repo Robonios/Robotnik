@@ -730,5 +730,23 @@
     ],
     "reason": "Enflame (Shanghai Enflame Technology), SSE STAR 688801, first trade 2026-09-11 (SSE company record). MarketStack v2 short-suffix .SS returns HTTP 422 no_valid_symbol (resolved 2026-12-16) while v2 serves 688801.XSHG, which resolve_marketstack_symbols.candidates_for (china_suffix -> .SS) never tries: the STAR ladder gap of 688795 C1, 688825 C1 and 688820 C1, removable if the China ladder gains a .XSHG fallback. Yahoo 688801.SS returns a clean CNY close from the listing day; USD via daily FX.",
     "added_date": "2026-12-16"
+  },
+  "ARU AU": {
+    "provider": "yahoo",
+    "yahoo_symbol": "ARU.AX",
+    "applies_to_vendors": [
+      "marketstack"
+    ],
+    "reason": "Arafura Rare Earths: ASX listing. MarketStack's ASX bar dates don't match the exchange's sessions in Australian daylight time (Sunday-dated bars each summer to March 2025, most Monday sessions missing from October 2025), and its dates carry no time to re-key them by. Yahoo stamps each bar with a timestamp in the exchange's time zone, so the bar is keyed by its trading date (fetch_yahoo_daily, local_dates). Routed by marketstack_client.PREVIOUS_UTC_DAY_SUFFIXES.",
+    "added_date": "2026-12-18"
+  },
+  "LYC AU": {
+    "provider": "yahoo",
+    "yahoo_symbol": "LYC.AX",
+    "applies_to_vendors": [
+      "marketstack"
+    ],
+    "reason": "Lynas Rare Earths: ASX listing. MarketStack's ASX bar dates don't match the exchange's sessions in Australian daylight time (Sunday-dated bars each summer to March 2025, most Monday sessions missing from October 2025), and its dates carry no time to re-key them by. Yahoo stamps each bar with a timestamp in the exchange's time zone, so the bar is keyed by its trading date (fetch_yahoo_daily, local_dates). Routed by marketstack_client.PREVIOUS_UTC_DAY_SUFFIXES.",
+    "added_date": "2026-12-18"
   }
 }
