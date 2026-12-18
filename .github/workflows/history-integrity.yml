@@ -7,10 +7,21 @@ name: History integrity
 # "Failed: History integrity" issue (failure-alert.yml). Tickers, dates, percentages
 # and shares only in the log.
 
+#
+# It also checks the store for missing sessions (scripts/history_gaps.py): the census by
+# exchange and year, and a failure when a hole at an index member in its exchange's last 30
+# sessions stays open after the daily refill has tried it twice (or for 14 days when the
+# refill is off), or when the index's missing company-days rose by more than 20 in a week.
+
 on:
   schedule:
     - cron: '43 8 * * 6'   # Saturdays 08:43 UTC, after Friday's data run
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      index_impact:
+        description: 'Also list, for each published Public Equities index day, the index weight of members without a bar (read-only)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -53,3 +64,9 @@ jobs:
       - name: Check every member's stored history
         run: python scripts/check_history_integrity.py 2>&1 | grep -vE "^  \[yahoo\]"; exit ${PIPESTATUS[0]}
         shell: bash
+
+      # Reads the register the daily data run keeps in the cached store. Counts, tickers,
+      # dates and index weights only.
+      - name: Check the history for missing sessions
+        if: ${{ !cancelled() }}
+        run: python scripts/run_step.py -- python scripts/history_gaps.py --check ${{ (github.event_name == 'workflow_dispatch' && inputs.index_impact) && '--index-impact' || '' }}

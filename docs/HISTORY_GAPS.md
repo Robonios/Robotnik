@@ -1,0 +1,50 @@
+# Missing sessions in the price history
+
+The stored price history (`data/prices/history/`, gitignored, kept in the Actions cache) can lack a member's bar on a day its exchange traded. The daily refresh re-pulls a rolling 45-day window from MarketStack, so a bar MarketStack lacked inside those 45 days was never asked for again, and Yahoo served only the names routed to it. Until December 2026 no check looked for such holes: the staleness monitor checks the latest day, the weekly integrity check (`check_history_integrity.py`) looks for seams and vendor disagreement, and the Sunday gap-fill surface (`gap_fill_from_yahoo.py --dry`) counts only holes longer than seven calendar days. The census below replaces that blind spot.
+
+A snapshot of the store from 22 August 2026 held 3,182 missing company-days on 888 exchange-days, 1,895 of them at index members. The Public Equities index carries a member's last close across a day it has no bar, so on such a day that member's move waits for its next bar.
+
+## The census
+
+`scripts/history_gaps.py` lists, for every name the pipeline fetches, each session of its exchange from its first stored bar to the exchange's latest data date on which it has no bar with a positive close.
+
+- **Sessions** come from each exchange's trading calendar in `exchange_calendars` (4.13.4, pinned in `requirements.txt`). Weekends and holidays are not sessions; half-days are. `CALENDAR_BY_SUFFIX` maps each exchange suffix to its calendar. A ticker without a suffix takes the exchange its history's symbol shows (`6594`, fetched as `6594.T`, is Tokyo), and otherwise counts as a US listing.
+- **The latest data date** of an exchange is its latest session on which at least half of its members hold a bar, so a day the vendors haven't delivered yet is the refresh's business, not a hole.
+- **No calendar:** a listing whose exchange has none falls back to the weekdays on which at least half of the other members of its exchange hold a bar.
+
+The census prints counts by exchange and by year. It never prints a price.
+
+## The register
+
+`data/prices/history/_register/gaps.json` records each open hole: when the census first saw it, how often the refill has tried it, when last, and with what outcome. It also logs the census totals. The register lives in a subdirectory of the store, which every reader of the store skips (they list `*.json` in the store itself), so it travels with the cache and never enters git.
+
+## The refill
+
+`scripts/refill_history_gaps.py` runs in every data run, after the refresh and the seam repairs and before the conversion at reference rates.
+
+1. It takes the census and brings the register up to date.
+2. When `data/registries/history_refill.json` sets `public_refill` to true, it refills the holes that are due: never tried, or last tried seven or more days ago, so a hole no source has costs one try a week.
+3. Index members come first, then the newest holes. A member's holes within 10 days of one another form one window of at most 31 days, fetched with 10 days either side.
+4. Each window asks the member's own route (MarketStack, or Yahoo for the names routed there), then Yahoo under the symbol the pipeline's own mapper gives the name. Yahoo is fetched once per member per run and keyed by the exchange's own date.
+5. The fetched bars are put on the stored basis by the median ratio of stored to fetched close on the days both hold; the ratios must agree within 0.5% on at least two days, or the window is skipped and recorded. Only missing sessions are added; no stored bar is replaced. Each added bar carries `_source` (`refill:MarketStack` or `refill:Yahoo`) and its native close.
+6. A window whose stored bars fall on two or more days the exchange was closed is a date-keying fault and is not refilled (see below).
+7. Budgets per run: 600 MarketStack calls and 1,500 Yahoo calls. Holes left over wait for the next run.
+
+**Why the switch.** The Public Equities index and its sub-indices are rebuilt from the stored history on every run, so a refilled bar moves their published series on the days filled. The switch stays off until that restatement is accepted; meanwhile the census and the register run, and no vendor call is spent on holes. To see what the restatement would touch first, run the History integrity workflow by hand with **index_impact** ticked: it lists, for each published index day, the index weight (by today's weights) of members without a bar. Nothing is recomputed.
+
+The private preview (Robonios/Robotnik-preview) runs the same scripts on its own store with the refill always on, since it publishes no index.
+
+## The weekly check
+
+The History integrity workflow (Saturdays) runs `history_gaps.py --check` and fails, so the failure alert opens an issue, when:
+
+- a hole at an index member, within its exchange's last 30 sessions, is still open after the refill has tried it twice, or after 14 days when the refill hasn't tried it; or
+- the index members' missing company-days rose by more than 20 since the census of a week before.
+
+A day on which no member of an exchange holds a bar, and the refill found no source with one, is a closure the calendar lacks (a typhoon day, an unscheduled holiday) and doesn't alert.
+
+To acknowledge a hole no source will ever have, add it to `data/registries/history_integrity_acks.json` with a reason and a lapse date, keyed by the ticker or by `<suffix> <YYYY-MM-DD>` for an exchange closure.
+
+## Known fault: Australian dates
+
+The stored histories of the Australian listings are keyed one day early during the Australian summer: a bar stamped at the session's open in UTC falls on the previous day when Sydney is 11 hours ahead. In the 22 August 2026 snapshot, ILU AU (from Yahoo) held 122 Sunday-dated bars from October to March and 3 Friday bars; LYC AU and ARU AU (from MarketStack) held 97 Sunday-dated bars each. The census shows those Fridays as missing, and the refill leaves them, since adding them to a history keyed a day early would double a move. Re-keying those histories by the exchange's own date (`fetch_yahoo_daily(..., local_dates=True)`) is a separate fix.

@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""
+Unit tests for scripts/refill_history_gaps.py. Synthetic fixtures and a fake source only
+(no vendor calls, no vendor data).
+
+Run:  python3 scripts/refill_history_gaps_test.py      (verbose: add -v)
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import date, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import history_gaps as hg  # noqa: E402
+import refill_history_gaps as rf  # noqa: E402
+
+TODAY = date(2026, 10, 30)
+
+
+def days(start, n):
+    out, d = [], date.fromisoformat(start)
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d.isoformat())
+        d += timedelta(days=1)
+    return out
+
+
+def bars(ds, level=100.0, step=1.0, scale=1.0):
+    return [{"date": d, "open": (level + i * step) * scale, "high": (level + i * step) * scale,
+             "low": (level + i * step) * scale, "close": (level + i * step) * scale, "volume": 10,
+             "native_close": (level + i * step) * scale * 7} for i, d in enumerate(ds)]
+
+
+class FakeSources:
+    """MarketStack and Yahoo answer from dicts of rows; counts calls like the real one."""
+
+    def __init__(self, ms=None, yahoo=None, routed_ms=True):
+        self.ms_rows, self.y_rows, self.routed_ms = ms or {}, yahoo or {}, routed_ms
+        self._ms, self.yahoo_calls, self._yahoo = 0, 0, {}
+
+    def ms_calls(self):
+        return self._ms
+
+    def own_marketstack(self, ticker, country):
+        return ("SYM", "v2") if self.routed_ms else None
+
+    def marketstack(self, ticker, country, route, a, b):
+        self._ms += 1
+        return [r for r in self.ms_rows.get(ticker, []) if a.isoformat() <= r["date"] <= b.isoformat()]
+
+    def yahoo_symbol(self, ticker, country):
+        return ticker + ".Y"
+
+    def yahoo(self, ysym, a, today):
+        if ysym not in self._yahoo:
+            self.yahoo_calls += 1
+            self._yahoo[ysym] = self.y_rows.get(ysym[:-2], [])
+        return self._yahoo[ysym]
+
+    def is_auth_error(self, e):
+        return False
+
+
+class WindowsTest(unittest.TestCase):
+    def test_windows_cluster_within_ten_days_and_31_at_most(self):
+        w = rf.windows(["2026-09-01", "2026-09-08", "2026-09-30", "2026-10-02", "2026-10-03"])
+        self.assertEqual([(s, e) for s, e, _ in w], [("2026-09-01", "2026-09-08"), ("2026-09-30", "2026-10-03")])
+        long = days("2026-01-05", 40)
+        for s, e, _ in rf.windows(long):
+            self.assertLessEqual((date.fromisoformat(e) - date.fromisoformat(s)).days + 1, 31)
+
+    def test_plan_order_and_due(self):
+        gaps = {"OUT": ["2026-10-20"], "IDX": ["2026-03-02", "2026-10-01"], "WAIT": ["2026-10-28"]}
+        reg = {"gaps": {"WAIT": {"2026-10-28": {"last_tried": "2026-10-27"}}}}
+        rows = rf.plan(gaps, reg, {"IDX", "WAIT"}, TODAY)
+        self.assertEqual([(t, s) for t, s, _e, _w in rows],
+                         [("IDX", "2026-10-01"), ("IDX", "2026-03-02"), ("OUT", "2026-10-20")])
+        # the manual override takes holes inside its ranges whatever their last try
+        rows = rf.plan(gaps, reg, set(), TODAY, [(date(2026, 10, 25), date(2026, 10, 29))])
+        self.assertEqual([(t, s) for t, s, _e, _w in rows], [("WAIT", "2026-10-28")])
+
+    def test_parse_ranges(self):
+        self.assertEqual(rf.parse_ranges("2026-06-08:2026-06-12", TODAY), [(date(2026, 6, 8), date(2026, 6, 12))])
+        for bad in ("2026-06-12:2026-06-08", "2026-01-01:2026-03-01", "x", "2026-12-01:2026-12-02"):
+            with self.assertRaises(ValueError):
+                rf.parse_ranges(bad, TODAY)
+
+
+class MergeTest(unittest.TestCase):
+    def setUp(self):
+        self.ds = days("2026-09-01", 30)
+        self.hole = self.ds[12]
+
+    def test_basis_scaled_added_once_never_overwrites(self):
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        fetched = bars(self.ds, scale=0.5)                      # same moves, another basis
+        fetched[3]["close"] *= 1.004                            # a small disagreement, within 0.5%
+        new, added, status = rf.merge(stored, fetched, [self.hole], "Yahoo")
+        self.assertEqual((status, added), ("ok", [self.hole]))
+        row = {r["date"]: r for r in new}[self.hole]
+        self.assertAlmostEqual(row["close"], 112.0)
+        self.assertAlmostEqual(row["native_close"], 112.0 * 7)
+        self.assertEqual(row["_source"], "refill:Yahoo")
+        before = {r["date"]: r["close"] for r in stored}
+        after = {r["date"]: r["close"] for r in new}
+        self.assertTrue(all(after[d] == v for d, v in before.items()))
+
+    def test_basis_disagreement_skips(self):
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        fetched = bars(self.ds)
+        for r in fetched[13:]:
+            r["close"] *= 1.2                                   # a level shift (a missed split)
+        new, added, status = rf.merge(stored, fetched, [self.hole], "MarketStack")
+        self.assertEqual(added, [])
+        self.assertIn("disagree", status)
+
+    def test_nothing_when_the_source_lacks_the_day(self):
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        fetched = [r for r in bars(self.ds) if r["date"] != self.hole]
+        self.assertEqual(rf.merge(stored, fetched, [self.hole], "Yahoo")[2], "nothing")
+
+
+class RunTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.ds = days("2026-09-01", 40)
+        self.holes = [self.ds[30], self.ds[31]]
+
+    def write(self, ticker, rows):
+        with open(hg.history_path(self.dir, ticker), "w") as f:
+            json.dump({"ticker": ticker, "series": rows}, f)
+
+    def read(self, ticker):
+        with open(hg.history_path(self.dir, ticker)) as f:
+            return {r["date"] for r in json.load(f)["series"]}
+
+    def test_marketstack_then_yahoo_and_the_register(self):
+        self.write("AAA", [r for r in bars(self.ds) if r["date"] not in self.holes])
+        self.write("BBB", [r for r in bars(self.ds) if r["date"] not in self.holes])
+        src = FakeSources(ms={"AAA": bars(self.ds), "BBB": [r for r in bars(self.ds) if r["date"] not in self.holes]},
+                          yahoo={"BBB": [r for r in bars(self.ds) if r["date"] != self.holes[1]]})
+        reg = {"gaps": {}}
+        plan = rf.plan({"AAA": self.holes, "BBB": self.holes}, reg, {"AAA", "BBB"}, TODAY)
+        res = rf.run(self.dir, plan, {}, src, reg, TODAY)
+        self.assertEqual(res["filled"], 3)
+        self.assertEqual(res["by_source"], {"MarketStack": 2, "Yahoo": 1})
+        self.assertTrue(set(self.holes) <= self.read("AAA"))
+        self.assertIn(self.holes[0], self.read("BBB"))
+        self.assertNotIn("AAA", reg["gaps"])
+        ent = reg["gaps"]["BBB"][self.holes[1]]
+        self.assertEqual((ent["tries"], ent["last_tried"]), (1, "2026-10-30"))
+        self.assertTrue(ent["outcome"].startswith("no source has a bar"))
+
+    def test_budgets_leave_windows_for_later(self):
+        for t in ("AAA", "BBB", "CCC"):
+            self.write(t, [r for r in bars(self.ds) if r["date"] not in self.holes])
+        src = FakeSources(ms={}, yahoo={}, routed_ms=True)
+        reg = {"gaps": {}}
+        plan = rf.plan({t: self.holes for t in ("AAA", "BBB", "CCC")}, reg, set(), TODAY)
+        res = rf.run(self.dir, plan, {}, src, reg, TODAY, ms_budget=1, yahoo_budget=1)
+        self.assertEqual((res["tried"], res["left"]), (1, 2))
+        self.assertEqual(src.ms_calls(), 1)
+
+    def test_a_source_failure_is_recorded_not_raised(self):
+        self.write("AAA", [r for r in bars(self.ds) if r["date"] not in self.holes])
+
+        class Broken(FakeSources):
+            def marketstack(self, *a):
+                raise RuntimeError("boom")
+        src = Broken(yahoo={"AAA": bars(self.ds)})
+        reg = {"gaps": {}}
+        res = rf.run(self.dir, rf.plan({"AAA": self.holes}, reg, set(), TODAY), {}, src, reg, TODAY)
+        self.assertEqual(res["by_source"], {"Yahoo": 2})
+
+
+class KeyingTest(RunTest):
+    def test_a_window_with_stored_bars_on_closed_days_is_not_refilled(self):
+        rows = [r for r in bars(self.ds) if r["date"] not in self.holes]
+        # two stored bars on a Sunday-keyed basis, as Australia's in its summer
+        rows += [{"date": "2026-10-04", "close": 1.0}, {"date": "2026-10-11", "close": 1.0}]
+        self.write("AAA", rows)
+        src = FakeSources(ms={"AAA": bars(self.ds)})
+        reg = {"gaps": {}}
+        res = rf.run(self.dir, rf.plan({"AAA": self.holes}, reg, set(), TODAY), {}, src, reg, TODAY,
+                     sessions={"US": self.ds})
+        self.assertEqual(res["filled"], 0)
+        self.assertEqual(src.ms_calls(), 0)
+        self.assertIn("date-keying", reg["gaps"]["AAA"][self.holes[0]]["outcome"])
+
+
+class MainTest(unittest.TestCase):
+    def test_policy_off_runs_the_census_only(self):
+        d = tempfile.mkdtemp()
+        pol = os.path.join(d, "policy.json")
+        with open(pol, "w") as f:
+            json.dump({"public_refill": False}, f)
+        hist = os.path.join(d, "history")
+        os.makedirs(hist)
+        rc = rf.main(["--history", hist, "--policy", pol])
+        self.assertEqual(rc, 0)
+        self.assertTrue(os.path.isfile(os.path.join(hist, "_register", "gaps.json")))
+
+
+if __name__ == "__main__":
+    unittest.main()
