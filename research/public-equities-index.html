@@ -45,7 +45,7 @@
       "description": "How Robotnik's public-equities index weights the listed frontier stack by market value, built as a live blend of its four sector sub-indices.",
       "url": "https://robotnik.world/research/public-equities-index",
       "datePublished": "2026-06-27",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-18",
       "image": "https://robotnik.world/og/default.png",
       "author": { "@type": "Organization", "@id": "https://robotnik.world/#organization", "name": "Robotnik" },
       "publisher": { "@id": "https://robotnik.world/#organization" }
@@ -208,6 +208,14 @@
     <p>The index steps forward only on a genuine trading session. A day counts as a session only if at least half of the eligible names actually traded; weekends, holidays, and thin partial days are dropped, not published. On a normal session, a name with a missing price simply does not move the index that day. If too many prices are missing, the day fails the threshold and prints nothing.</p>
 
     <p>This is the honest-gap discipline the membership methodology refers to. The index will not put out a number built on a partial, unrepresentative day; publishing nothing is better than publishing a figure a handful of stale prices would distort.</p>
+
+    <h2>Corrections to the price history</h2>
+
+    <p>The series is recomputed daily from the stored price history, so a correction to that history revises the published series on the days it touches. A stored price is corrected only when it is shown to be wrong or missing against the vendors' own records, and each correction is dated here.</p>
+
+    <p><strong>18 December 2026.</strong> A check of every member's history against its exchange's trading calendar found two faults. Some company-days had no price, mostly on Tokyo, Frankfurt, Paris and Seoul listings in 2025 and 2026, where the primary vendor had not delivered a price within its refresh window. They are filled over the following runs from the primary vendor or a second source, each checked against the stored prices around the gap. Separately, the prices of the two Australian listings, Lynas Rare Earths and Arafura Rare Earths (together about 0.14% of the index), had been dated a session early during Australian daylight saving time; their histories are rebuilt from source on the exchange's own dates, as are a few isolated prices that vendors had recorded on exchange holidays. Under the quorum rule above, a name with no price did not move the index on that day, so the revisions fall on individual sessions.</p>
+
+    <p>The calendar check and the refill now run on every update, and a weekly check fails on any price still missing or misdated at an index member.</p>
 
     <h2>Where it is weakest</h2>
 

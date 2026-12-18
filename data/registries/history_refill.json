@@ -1,7 +1,8 @@
 {
   "_meta": {
     "purpose": "Whether the data pipeline refills missing sessions in its own price history (scripts/refill_history_gaps.py). A refilled bar changes the history the Public Equities index and its sub-indices are rebuilt from, so their published series move on the days filled. Off: the pipeline keeps the census and the register (scripts/history_gaps.py) and makes no vendor call for holes. The weekly History integrity run's index_impact input lists, for each published index day, the index weight of members without a bar. Hand-maintained; switched in a reviewed pull request.",
-    "updated": "2026-12-18"
+    "updated": "2026-12-18",
+    "decision": "Switched on 18 December 2026 by Robert: correct the stored history and let the published series move on the days corrected, with a dated note under 'Corrections to the price history' on research/public-equities-index.html."
   },
-  "public_refill": false
+  "public_refill": true
 }
