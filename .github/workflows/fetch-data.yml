@@ -150,7 +150,7 @@ jobs:
           python scripts/run_step.py -- python scripts/assemble_all_prices.py
 
       - name: Save the assembled prices for the next run
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: data/prices/all_prices.json
           key: robotnik-all-prices-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -197,7 +197,7 @@ jobs:
       # never loses the freshly-fetched history. Unique run-id key => always saves.
       - name: Save price-history cache
         if: success()
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             data/prices/history
