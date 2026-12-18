@@ -66,7 +66,15 @@ MarketStack lacks most of its Tokyo listings on 19 sessions from May to October 
 
 ## Histories with two owners
 
-A member with a fresh MarketStack symbol and an active Yahoo override (`data_source_overrides.json`, for MarketStack or EODHD) is written by both history fetchers on every run: the MarketStack refresh, then `fetch_yahoo_overrides.py --history-overrides`, whose 100-day merge rewrites the tail. Its file mixes the two vendors' bars and names whichever wrote last as its source. On 18 December 2026 that was 38 names, 22 of them index members. The weekly integrity check names them in a warning until each has one owner, a routing decision recorded in the overrides file.
+Each stored history has one owner (`scripts/history_owner.py`). Yahoo owns every active Yahoo override in `data_source_overrides.json` (provider `yahoo`, applying to MarketStack or EODHD, with a Yahoo symbol) and every corporate-action-route name with a Yahoo symbol; MarketStack owns the rest it can route. `fetch_yahoo_overrides.py --history-overrides` writes exactly Yahoo's set, and the MarketStack refresh and backfill (`fetch_price_history_marketstack.py`, rule `writes_history`) and the manual `rebackfill_history_v2.py` leave it alone whatever MarketStack's own coverage. The refill and the rebuild ask the owner first and the other vendor second, under their own checks.
+
+Until 18 December 2026 a member with a fresh MarketStack symbol and an active override was written by both fetchers on every run (the MarketStack refresh, then the Yahoo pass, whose 100-day merge rewrites the tail), so its file mixed the two vendors' bars: 36 names, 22 of them index members carrying about 14% of the index weight, among them Samsung, SK hynix, MediaTek and Infineon. Robert decided on 18 December 2026 that the override owns. Their bars older than the Yahoo pass's window are still MarketStack's until they are rebuilt from Yahoo (`rebuild_histories`; the rebuild is written only if it agrees with MarketStack). The weekly integrity check fails on any index member both writers would write, which is empty unless a writer drifts from the owner rule.
+
+The daily latest price is a separate path: `fetch_yahoo_overrides.py --overrides` writes an override name's latest price after MarketStack's, so Yahoo's stands whenever Yahoo answers, and MarketStack's serves only as that day's fallback in `all_prices.json`. That path writes no history file.
+
+## Vendor bars on closed days older than the refresh
+
+A vendor's bar on a day the exchange was closed, older than the refresh window, outlives the refresh's own `drop_closed_days`. `data/registries/history_bar_removals.json` lists each one reviewed with the closure's source (ticker, date, reason, source), and `scripts/remove_history_bars.py`, run on every pipeline run after the seam repairs, removes exactly those bars. It refuses an entry whose date the exchange's calendar counts as a session, or whose exchange has no calendar, so a mistyped date can't delete a real session, and it leaves a history already without the bar alone. Listed on 18 December 2026: Hiwin (2049) on the Taiwan Stock Exchange's typhoon closures of 3 August 2023 (Typhoon Khanun) and 25 July 2024 (Typhoon Gaemi), where a rebuild was refused because Yahoo's Taiwanese dates in 2021 and 2022 disagree with MarketStack's.
 
 ## Rebuilds and market moves
 

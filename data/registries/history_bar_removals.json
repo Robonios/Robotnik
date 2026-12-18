@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "purpose": "Vendor bars dated on a day the listing's exchange was closed, for scripts/remove_history_bars.py to remove from the stored price history on every run. Hand-maintained and reviewed: add a bar only with the closure's source, for a date the exchange's trading calendar (exchange_calendars) also counts as closed. The script refuses an entry whose date the calendar counts as a session, and removes exactly the listed bars, so it can run on every pipeline run.",
+    "updated": "2026-12-18",
+    "fields": "ticker (registry id), date (ISO), reason, source"
+  },
+  "bars": [
+    {
+      "ticker": "2049",
+      "date": "2023-08-03",
+      "reason": "Taiwan Stock Exchange closed for Typhoon Khanun; the vendor's bar for Hiwin on that day is not a session",
+      "source": "Bloomberg, 3 August 2023, \"Taipei Halts Trading, Shuts Offices as Typhoon Khanun Nears\": https://www.bloomberg.com/news/articles/2023-08-03/taipei-halts-trading-shuts-offices-as-typhoon-khanun-approaches"
+    },
+    {
+      "ticker": "2049",
+      "date": "2024-07-25",
+      "reason": "Taiwan Stock Exchange closed for a second day (24 and 25 July 2024) for Typhoon Gaemi; the vendor's bar for Hiwin on 25 July is not a session",
+      "source": "Bloomberg, 24 July 2024, \"Taiwan's Exchange Will Stay Closed a Second Day Due to Typhoon\": https://www.bloomberg.com/news/articles/2024-07-24/taiwan-s-exchange-will-stay-closed-a-second-day-due-to-typhoon"
+    }
+  ]
+}
