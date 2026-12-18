@@ -34,7 +34,6 @@ from marketstack_client import (
     fetch_eod_historical, US_ADR_OVERRIDES, apply_split_adjustment,
 )
 from fetch_prices import EQUITIES
-from guard_corporate_actions import load_route as load_ca_route
 import currency_convert as cc
 from history_rebase import note_rebase, rebase_stored
 from history_gaps import drop_closed_days
@@ -50,6 +49,18 @@ BACKFILL_WINDOW_DAYS = 5 * 365 + 30  # ~5Y
 def ticker_to_filename(ticker):
     """Map Robotnik ticker (e.g. "012450 KS") to history-file basename."""
     return ticker.replace(" ", "_").replace("/", "_")
+
+
+def writes_history(ticker, country, yahoo_owned=None):
+    """True when this script writes the ticker's history: MarketStack can route it and Yahoo
+    doesn't own it (history_owner.py). An active Yahoo override or a corporate-action route
+    leaves the history to fetch_yahoo_overrides.py --history-overrides, whatever MarketStack's
+    own coverage, so no file mixes the two vendors. The weekly check reads this rule."""
+    from history_owner import yahoo_owned as _owned
+    owned = _owned() if yahoo_owned is None else yahoo_owned
+    if ticker in owned:
+        return False
+    return bool(route_for_ticker(ticker, country)[2])
 
 
 def merge_series(existing, new_rows):
@@ -107,11 +118,13 @@ def main():
     except Exception:
         OVERRIDE_TICKERS = set()
 
-    # Corporate-action route (#55): names whose v2 split_factor misses a bonus/scrip/rights.
-    # Their HISTORY is Yahoo-sourced (fetch_yahoo_overrides --history-overrides); skip them
-    # here so the v2 path does not re-write them under-adjusted on each refresh. Daily latest
-    # price still uses v2 (post-all-events, correct). Surfaced by guard_corporate_actions.
-    CA_ROUTE = load_ca_route()
+    # Single owner per history (history_owner.py, 18 December 2026): every active Yahoo
+    # override and every corporate-action-route name (#55: v2's split_factor misses a
+    # bonus/scrip/rights) has its HISTORY written by fetch_yahoo_overrides --history-overrides.
+    # Skip them here, whatever MarketStack's own coverage, so a file never mixes the two
+    # vendors' bars. Daily latest prices are a separate path (fetch_prices_marketstack.py).
+    from history_owner import yahoo_owned
+    YAHOO_OWNED = yahoo_owned()
 
     refreshed = 0
     skipped_yahoo = 0
@@ -126,9 +139,9 @@ def main():
         if args.backfill and hpath.exists():
             continue  # backfill only for new tickers without history
 
-        if ticker in CA_ROUTE:
-            # v2 misses this name's corporate action → Yahoo-sourced history. Skip the
-            # v2 path (fetch_yahoo_overrides --history-overrides writes it instead).
+        if ticker in YAHOO_OWNED:
+            # Yahoo owns this history (an active override or the corporate-action route):
+            # fetch_yahoo_overrides --history-overrides writes it instead.
             skipped_yahoo += 1
             continue
 

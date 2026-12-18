@@ -217,6 +217,28 @@ class RunTest(unittest.TestCase):
         self.assertEqual((ent["tries"], ent["last_tried"]), (1, "2026-10-30"))
         self.assertTrue(ent["outcome"].startswith("no source has a bar"))
 
+    def test_a_yahoo_owned_history_asks_yahoo_first(self):
+        # Both vendors hold the holes; Yahoo owns the history (history_owner.py), so the fill
+        # comes from Yahoo and MarketStack is not asked.
+        self.write("OWN", [r for r in bars(self.ds) if r["date"] not in self.holes])
+        src = FakeSources(ms={"OWN": bars(self.ds)}, yahoo={"OWN": bars(self.ds)})
+        src.owned_by_yahoo = lambda t: t == "OWN"
+        reg = {"gaps": {}}
+        plan = rf.plan({"OWN": self.holes}, reg, {"OWN"}, TODAY)
+        res = rf.run(self.dir, plan, {}, src, reg, TODAY)
+        self.assertEqual(res["by_source"], {"Yahoo": 2})
+        self.assertEqual(src.ms_calls(), 0)
+        self.assertTrue(set(self.holes) <= self.read("OWN"))
+
+    def test_a_yahoo_owned_history_falls_back_to_marketstack(self):
+        self.write("OWN", [r for r in bars(self.ds) if r["date"] not in self.holes])
+        src = FakeSources(ms={"OWN": bars(self.ds)}, yahoo={"OWN": [r for r in bars(self.ds) if r["date"] not in self.holes]})
+        src.owned_by_yahoo = lambda t: t == "OWN"
+        reg = {"gaps": {}}
+        plan = rf.plan({"OWN": self.holes}, reg, {"OWN"}, TODAY)
+        res = rf.run(self.dir, plan, {}, src, reg, TODAY)
+        self.assertEqual(res["by_source"], {"MarketStack": 2})
+
     def test_budgets_leave_windows_for_later(self):
         for t in ("AAA", "BBB", "CCC"):
             self.write(t, [r for r in bars(self.ds) if r["date"] not in self.holes])

@@ -81,26 +81,34 @@ class RebuildMoveTest(unittest.TestCase):
 
 
 class TwoOwnersTest(unittest.TestCase):
-    def test_a_member_both_fetchers_write_is_named(self):
+    def setUp(self):
         import marketstack_client as ms
-        import guard_corporate_actions as gca
-        orig = (ms.route_for_ticker, gca.load_route, chi.ROOT)
+        import fetch_price_history_marketstack as fpm
+        self.ms, self.fpm = ms, fpm
+        self.orig = (ms.route_for_ticker, fpm.route_for_ticker, fpm.writes_history, chi.ROOT)
         tmp = Path(tempfile.mkdtemp())
         (tmp / "data" / "registries").mkdir(parents=True)
         (tmp / "data" / "registries" / "data_source_overrides.json").write_text(json.dumps({
             "_meta": {},
             "BOTH KS": {"provider": "yahoo", "yahoo_symbol": "BOTH.KS", "applies_to_vendors": ["marketstack"]},
             "YONLY KS": {"provider": "yahoo", "yahoo_symbol": "YONLY.KS", "applies_to_vendors": ["marketstack"]},
-            "CA FP": {"provider": "yahoo", "yahoo_symbol": "CA.PA", "applies_to_vendors": ["marketstack"]},
         }))
-        ms.route_for_ticker = lambda t, c: ("X", "v2", t != "YONLY KS")
-        gca.load_route = lambda: {"CA FP": {}}
+        (tmp / "data" / "registries" / "corporate_action_route.json").write_text(json.dumps({
+            "tickers": {"CA FP": {"yahoo_symbol": "CA.PA"}}}))
+        route = lambda t, c: ("X", "v2", t != "YONLY KS")
+        ms.route_for_ticker = fpm.route_for_ticker = route
         chi.ROOT = tmp
-        try:
-            self.assertEqual(chi.two_owners(["BOTH KS", "YONLY KS", "CA FP", "MSONLY"]), ["BOTH KS"])
-        finally:
-            ms.route_for_ticker, gca.load_route, chi.ROOT = orig
 
+    def tearDown(self):
+        self.ms.route_for_ticker, self.fpm.route_for_ticker, self.fpm.writes_history, chi.ROOT = self.orig
+
+    def test_an_override_with_a_marketstack_route_has_one_owner(self):
+        # Since 18 December 2026 the MarketStack writer leaves every Yahoo-owned history alone.
+        self.assertEqual(chi.two_owners(["BOTH KS", "YONLY KS", "CA FP", "MSONLY"]), [])
+
+    def test_a_writer_that_drifts_from_the_owner_rule_is_named(self):
+        self.fpm.writes_history = lambda t, c, owned=None: t != "YONLY KS"   # ignores the owner
+        self.assertEqual(chi.two_owners(["BOTH KS", "YONLY KS", "CA FP", "MSONLY"]), ["BOTH KS", "CA FP"])
 
 if __name__ == "__main__":
     unittest.main(verbosity=1 if "-v" not in sys.argv else 2)

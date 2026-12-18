@@ -91,6 +91,8 @@ def main():
     # Corporate-action route (#55): names whose v2 split_factor misses a bonus/scrip/rights
     # → their HISTORY must come from Yahoo (which back-adjusts it). History-only; daily stays v2.
     CA_ROUTE = load_ca_route()
+    from history_owner import yahoo_owned
+    OWNED = yahoo_owned()
     if CA_ROUTE:
         print("  corporate-action route: {} names → Yahoo history ({})".format(
             len(CA_ROUTE), ", ".join(sorted(CA_ROUTE))))
@@ -109,12 +111,13 @@ def main():
             sym, ver, supported = route_for_ticker(ticker, country)
             ca = CA_ROUTE.get(ticker)
             ov = OVERRIDE.get(ticker)
-            # Routing precedence for HISTORY: corporate-action route (Yahoo — v2's
-            # split_factor misses this name's bonus/scrip/rights) > v2 map > Yahoo
-            # override. The corporate-action route is HISTORY-ONLY; the daily latest
-            # price stays v2 (post-all-events, hence correct).
-            if ca:
-                yahoo_sym, yahoo_reason = ca.get("yahoo_symbol"), "corporate-action route"
+            # Routing for HISTORY follows its owner (history_owner.py): Yahoo for the
+            # corporate-action route (v2's split_factor misses this name's bonus/scrip/rights)
+            # and for every active Yahoo override, whatever v2's own coverage; v2 otherwise.
+            # The corporate-action route is HISTORY-ONLY; the daily latest price stays v2.
+            if ticker in OWNED:
+                yahoo_sym = OWNED[ticker]
+                yahoo_reason = "corporate-action route" if ca else "override"
             elif supported:
                 yahoo_sym, yahoo_reason = None, None
             elif ov:
