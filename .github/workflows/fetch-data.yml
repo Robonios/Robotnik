@@ -61,7 +61,7 @@ jobs:
       # newest prior cache. Caches evict after 7 days idle / under the 10GB repo cap,
       # so a long gap trips the fail-closed guard below and needs a re-seed.
       - name: Restore price-history cache
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             data/prices/history
@@ -136,7 +136,7 @@ jobs:
       # so in CI it found nothing and one unpriced name halted the index (23 October).
       # Its 14-day age floor still bounds the carry-forward.
       - name: Restore the previous run's assembled prices
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: data/prices/all_prices.json
           key: robotnik-all-prices-v1-${{ github.run_id }}-${{ github.run_attempt }}
