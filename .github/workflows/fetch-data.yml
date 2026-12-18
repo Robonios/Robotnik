@@ -175,6 +175,13 @@ jobs:
       - name: Repair listed split seams in the price history
         run: python scripts/run_step.py -- python scripts/repair_history_seams.py --apply
 
+      # Vendor bars on days the exchange was closed, older than the refresh window (which
+      # drops its own): data/registries/history_bar_removals.json lists each, reviewed with
+      # the closure's source. Removes exactly those bars, refuses a date the exchange's
+      # calendar counts as a session, and is a no-op once they are gone. Tickers and dates only.
+      - name: Remove listed vendor bars on closed days
+        run: python scripts/run_step.py -- python scripts/remove_history_bars.py --apply
+
       # Missing sessions anywhere in the stored history (scripts/history_gaps.py): the 45-day
       # refresh never asks again for a bar the vendor lacked inside its window. Every run takes
       # the census against each exchange's trading calendar and keeps its register in the cached

@@ -55,24 +55,14 @@ def load_active_overrides():
     are the tickers MarketStack cannot serve. Skips `_meta` and entries flagged
     `provider: skip` (e.g. registry duplicates like MOG/A).
     """
+    from history_owner import active_override   # one definition for every history writer
     with open(OVERRIDES_PATH) as f:
         overrides = json.load(f)
     out = []
     for ticker, entry in overrides.items():
-        if ticker.startswith("_"):
+        if ticker.startswith("_") or not active_override(entry):
             continue
-        if not isinstance(entry, dict):
-            continue
-        provider = entry.get("provider")
-        if provider == "skip":
-            continue
-        applies = entry.get("applies_to_vendors") or []
-        if "marketstack" not in applies and "eodhd" not in applies:
-            continue
-        yahoo_sym = entry.get("yahoo_symbol")
-        if not yahoo_sym:
-            continue
-        out.append((ticker, yahoo_sym, entry))
+        out.append((ticker, entry["yahoo_symbol"], entry))
     return out
 
 

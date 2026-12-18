@@ -256,6 +256,8 @@ class Sources:
             if v.get("yahoo_symbol"):
                 self.routed[k] = v["yahoo_symbol"]
         self.ca_route = set(route)
+        from history_owner import yahoo_owned
+        self.yahoo_owned = set(yahoo_owned(root))   # histories Yahoo owns (history_owner.py)
         self.ms_start = ms.call_count()
         self.yahoo_calls = 0
         self._yahoo = {}
@@ -276,7 +278,11 @@ class Sources:
             return y
         return ticker if " " not in ticker else None
 
+    def owned_by_yahoo(self, ticker):
+        return ticker in self.yahoo_owned or ticker in self.ca_route
+
     def own_marketstack(self, ticker, country):
+        """MarketStack's route for the ticker, or None when MarketStack can't route it."""
         sym, ver, supported = self.ms.route_for_ticker(ticker, country)
         return (sym, ver) if supported and ticker not in self.ca_route else None
 
@@ -381,6 +387,8 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
                     ent["outcome"] = text
                 skipped.append(("stored bars on closed days", "{} {}..{}".format(ticker, s, e)))
                 continue
+        # The history's owner first (history_owner.py: Yahoo for an active override or the
+        # corporate-action route, MarketStack otherwise), the other vendor second.
         attempts = []
         route = src.own_marketstack(ticker, country)
         if route and src.ms_calls() < ms_budget:
@@ -391,6 +399,8 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
         if ysym and (src.yahoo_calls < yahoo_budget or cached):
             attempts.append(("Yahoo", lambda: [r for r in src.yahoo(ysym, wa, today)
                                               if wa.isoformat() <= r["date"] <= wb.isoformat()]))
+        if getattr(src, "owned_by_yahoo", None) and src.owned_by_yahoo(ticker):
+            attempts.sort(key=lambda a: a[0] != "Yahoo")
         if not attempts:
             left += 1
             continue

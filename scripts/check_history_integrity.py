@@ -133,7 +133,9 @@ def fetch_yahoo(h):
 def sources(h):
     """(primary name, primary bars, secondary name, secondary bars): the member's own
     route first, the other vendor second."""
-    own_yahoo = bool(h.get("yahoo_symbol")) or "Yahoo" in (h.get("source") or "") or bool(_override(h))
+    from history_owner import owner
+    own_yahoo = owner(h.get("ticker") or "", str(ROOT)) == "Yahoo" or bool(h.get("yahoo_symbol")) \
+        or "Yahoo" in (h.get("source") or "") or bool(_override(h))
     order = [("Yahoo", fetch_yahoo), ("MarketStack", fetch_ms)] if own_yahoo else \
             [("MarketStack", fetch_ms), ("Yahoo", fetch_yahoo)]
     got = []
@@ -375,28 +377,20 @@ def rebuild(tickers, apply):
 
 
 def two_owners(tickers):
-    """Members whose history both history fetchers write: a fresh MarketStack symbol (so the
-    MarketStack refresh writes the file) and an active Yahoo override that
-    fetch_yahoo_overrides --history-overrides writes after it. Such a file mixes the two
-    vendors' bars on every run and names whichever wrote last as its source."""
+    """Members whose history both history fetchers write: the MarketStack refresh writes it
+    (fetch_price_history_marketstack.writes_history) and Yahoo owns it (history_owner.py), so
+    fetch_yahoo_overrides --history-overrides rewrites it after. Such a file mixes the two
+    vendors' bars on every run. Since 18 December 2026 the MarketStack writer skips every
+    Yahoo-owned name, so this is empty unless a writer's routing drifts from the owner rule."""
     try:
-        from marketstack_client import route_for_ticker
-        from guard_corporate_actions import load_route
+        from fetch_price_history_marketstack import writes_history
+        from history_owner import yahoo_owned
         from fetch_prices import EQUITIES
-        ov = json.loads((ROOT / "data" / "registries" / "data_source_overrides.json").read_text())
     except Exception:
         return []
-    ca = set(load_route())
+    owned = yahoo_owned(str(ROOT))
     country = {t: c for t, _n, _s, c in EQUITIES}
-    out = []
-    for t in tickers:
-        e = ov.get(t)
-        if not (isinstance(e, dict) and e.get("provider") != "skip" and e.get("yahoo_symbol")
-                and {"marketstack", "eodhd"} & set(e.get("applies_to_vendors") or [])) or t in ca:
-            continue
-        if route_for_ticker(t, country.get(t, ""))[2]:
-            out.append(t)
-    return sorted(out)
+    return sorted(t for t in tickers if t in owned and writes_history(t, country.get(t, ""), owned))
 
 
 def main():
@@ -413,10 +407,10 @@ def main():
     print("History integrity: {} members".format(len(tickers)))
     both = two_owners(tickers)
     if both:
-        say("{} members' histories are written by both history fetchers (a fresh MarketStack symbol "
-            "and an active Yahoo override), so each run mixes the two vendors' bars: {}".format(
-                len(both), ", ".join(both)), "warning")
-    failed = check(tickers)
+        say("{} members' histories are written by both history fetchers (the MarketStack refresh "
+            "writes a history Yahoo owns), so each run mixes the two vendors' bars: {}".format(
+                len(both), ", ".join(both)), "error")
+    failed = sorted(set(check(tickers)) | set(both))
     print("History integrity: {} of {} members failed{}".format(
         len(failed), len(tickers), (": " + ", ".join(failed)) if failed else ""))
     sys.exit(1 if failed else 0)
