@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo (full history)
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # fetch-depth: 0 is REQUIRED. The monitor's mtime fallback reads
           # `git log -1 --format=%cI -- <path>` for the three artefacts that
@@ -83,7 +83,7 @@ jobs:
       MARKETSTACK_API_KEY: ${{ secrets.MARKETSTACK_API_KEY }}   # E2/E4 probe MS v2
     steps:
       - name: Checkout repo (full history)
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0   # E3 reads `git show HEAD:...marketstack_symbols.json`
       - name: Set up Python
