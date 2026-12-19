@@ -14,21 +14,21 @@
     "equities": {
       "name": "Public Equities",
       "source": "data/index/robotnik_index.json",
-      "leg_current_value": 2718.64,
-      "leg_current_date": "2026-12-11"
+      "leg_current_value": 2958.59,
+      "leg_current_date": "2026-12-18"
     },
     "commodities": {
       "name": "Robotnik Commodities Index",
       "source": "data/index/commodities_index.json",
-      "leg_current_value": 1074.95,
-      "leg_current_date": "2026-12-12"
+      "leg_current_value": 1069.25,
+      "leg_current_date": "2026-12-19"
     }
   },
   "base_date": "2026-06-17",
   "base_value": 1000.0,
-  "current_value": 796.51,
-  "current_date": "2026-12-12",
-  "points": 26,
+  "current_value": 847.04,
+  "current_date": "2026-12-19",
+  "points": 27,
   "forward_only": true,
   "series": [
     {
@@ -236,20 +236,28 @@
       "comm_leg": 1074.95,
       "eq_anchor": 2807.12,
       "comm_anchor": 1079.39
+    },
+    {
+      "date": "2026-12-19",
+      "value": 847.04,
+      "eq_leg": 2958.59,
+      "comm_leg": 1069.25,
+      "eq_anchor": 2723.43,
+      "comm_anchor": 1074.95
     }
   ],
-  "calculated_at": "2026-12-12T23:51:13.421036Z",
+  "calculated_at": "2026-12-19T14:00:25.053583Z",
   "last_update": {
     "action": "appended",
-    "at": "2026-12-12T23:51:13.421036Z",
-    "anchor_date": "2026-12-05",
-    "mark": "2026-12-12",
-    "r_eq_pct": -3.152,
-    "r_comm_pct": -0.4113,
-    "eq_anchor": 2807.12,
-    "eq_now": 2718.64,
-    "comm_anchor": 1079.39,
-    "comm_now": 1074.95
+    "at": "2026-12-19T14:00:25.053583Z",
+    "anchor_date": "2026-12-12",
+    "mark": "2026-12-19",
+    "r_eq_pct": 8.6347,
+    "r_comm_pct": -0.5303,
+    "eq_anchor": 2723.43,
+    "eq_now": 2958.59,
+    "comm_anchor": 1074.95,
+    "comm_now": 1069.25
   },
   "restatement": {
     "from_version": "1.0 \u2014 forward-only launch (genesis base)",
