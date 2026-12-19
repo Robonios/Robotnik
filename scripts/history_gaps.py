@@ -78,18 +78,31 @@ SUFFIX_BY_SYMBOL = {
     "BR": "BB", "IR": "ID", "LS": "PL", "SI": "SP", "NZ": "NZ",
 }
 
+# Registry ids whose suffix names a listing the company has left: the history is that of the
+# listing given here, which sets its calendar. Constellium (CSTM FP) left Euronext Paris in 2021
+# and trades on the NYSE alone; MarketStack routes it to the bare US symbol (US_ADR_OVERRIDES in
+# marketstack_client.py) and Yahoo to CSTM (fetch_market_caps.py), so its bars are NYSE sessions.
+# The id is kept because the registry, the preview's model baseline and the history store key
+# on it. history_gaps_test.py keeps this table and the routing tables in step.
+LISTED_ELSEWHERE = {"CSTM FP": "US"}
+
 _EXCHANGE = {}
 
 
 def suffix_of(ticker):
-    """The exchange suffix of a ticker: its own ("6857 JP"), else the one its history's symbol
-    shows (load_store records it: "6594" fetched as 6594.T is JP), else US."""
+    """The exchange suffix of a ticker: its own ("6857 JP"), unless the company has left that
+    listing (LISTED_ELSEWHERE), else the one its history's symbol shows (load_store records it:
+    "6594" fetched as 6594.T is JP), else US."""
+    if ticker in LISTED_ELSEWHERE:
+        return LISTED_ELSEWHERE[ticker]
     if " " in ticker:
         return ticker.split(" ", 1)[1]
     return _EXCHANGE.get(ticker, "US")
 
 
 def exchange_from_doc(ticker, doc):
+    if ticker in LISTED_ELSEWHERE:
+        return LISTED_ELSEWHERE[ticker]
     if " " in ticker:
         return ticker.split(" ", 1)[1]
     for k in ("marketstack_symbol", "yahoo_symbol"):

@@ -347,11 +347,16 @@ class PriceSymbolTest(unittest.TestCase):
         import fetch_market_caps as fmc
         reg = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "registries", "entity_registry.json")).read())
         reg = reg.get("entities", reg) if isinstance(reg, dict) else reg
+        import history_gaps as hg
         for k, v in fmc.YF_OVERRIDES.items():
             country = (reg.get(k) or {}).get("country") if isinstance(reg, dict) else None
             if "." not in v and country and country != "United States":
                 self.assertIn(k, fmc.YF_PRICE_OVERRIDES, k)
-                self.assertIn(".", fmc.YF_PRICE_OVERRIDES[k], k)
+                if hg.LISTED_ELSEWHERE.get(k) == "US":
+                    # Its own listing is the US line (Constellium, NYSE only since 2021).
+                    self.assertNotIn(".", fmc.YF_PRICE_OVERRIDES[k], k)
+                else:
+                    self.assertIn(".", fmc.YF_PRICE_OVERRIDES[k], k)
 
 
 if __name__ == "__main__":

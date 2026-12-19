@@ -20,7 +20,7 @@
       "id": "yahoo-kosdaq-2022-01",
       "vendor": "Yahoo",
       "exchanges": ["KS"],
-      "tickers": ["090360 KS", "098460 KS", "108490 KS", "277810 KS", "388720 KS"],
+      "tickers": ["090360 KS", "098460 KS", "108490 KS", "189300 KS", "277810 KS", "388720 KS"],
       "from": "2022-01-01",
       "to": "2022-03-31",
       "replacement": "MarketStack",
@@ -32,7 +32,7 @@
       "id": "yahoo-kosdaq-2023-01",
       "vendor": "Yahoo",
       "exchanges": ["KS"],
-      "tickers": ["090360 KS", "098460 KS", "108490 KS", "277810 KS", "388720 KS"],
+      "tickers": ["090360 KS", "098460 KS", "108490 KS", "189300 KS", "277810 KS", "388720 KS"],
       "from": "2023-01-01",
       "to": "2023-02-28",
       "replacement": "MarketStack",
@@ -111,6 +111,53 @@
       "reason": "MarketStack's bar for STMicroelectronics on Euronext Paris on 30 January 2026 is a partial session: its volume is about 40% of the session's and its close 0.78% above the official close, while it agrees with the exchange on every session either side. Found by the preview's client fund assurance check; STMicroelectronics is an SMH holding (its Paris listing).",
       "evidence": "Euronext's own historical prices for NL0000226223 on XPAR (live.euronext.com historical download, read on 19 December 2026) give the session's official close and number of shares; Yahoo's bar matches both exactly, MarketStack's matches neither.",
       "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
+    },
+    {
+      "id": "marketstack-europe-2025-05",
+      "vendor": "MarketStack",
+      "exchanges": ["FP", "NA", "SW", "GR"],
+      "from": "2025-05-09",
+      "to": "2025-05-16",
+      "replacement": "Yahoo",
+      "reason": "DRAFT",
+      "evidence": "DRAFT",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "yahoo-robotis-2025-09",
+      "vendor": "Yahoo",
+      "exchanges": ["KS"],
+      "tickers": ["108490 KS"],
+      "from": "2025-09-18",
+      "to": "2025-10-02",
+      "replacement": "MarketStack",
+      "reason": "DRAFT",
+      "evidence": "DRAFT",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "marketstack-ibiden-2025",
+      "vendor": "MarketStack",
+      "exchanges": ["JP"],
+      "tickers": ["4062 JP"],
+      "from": "2025-05-01",
+      "to": "2025-12-28",
+      "replacement": "Yahoo",
+      "reason": "DRAFT",
+      "evidence": "DRAFT",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "marketstack-rtx-2026",
+      "vendor": "MarketStack",
+      "exchanges": ["US"],
+      "tickers": ["RTX"],
+      "from": "2026-02-23",
+      "to": "2026-10-31",
+      "replacement": "Yahoo",
+      "reason": "DRAFT",
+      "evidence": "DRAFT",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
     }
   ]
 }

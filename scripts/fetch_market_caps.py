@@ -93,6 +93,7 @@ YF_OVERRIDES = {
     "098460 KS": "098460.KQ",  # Koh Young
     "108490 KS": "108490.KQ",  # Robotis
     "189300 KS": "189300.KQ",  # Intellian
+    "CSTM FP": "CSTM",  # Constellium: NYSE only since leaving Euronext Paris in 2021
     "277810 KS": "277810.KQ",  # Rainbow Robotics
     "455900 KS": "455900.KQ",  # Angel Robotics
 }
@@ -103,6 +104,7 @@ YF_OVERRIDES = {
 # the NYSE line its capitalisation is read from. Every override to another listing needs one.
 YF_PRICE_OVERRIDES = {
     "STMPA": "STMPA.PA",
+    "CSTM FP": "CSTM",  # Constellium: its prices are the NYSE listing's (history_gaps.LISTED_ELSEWHERE)
 }
 
 

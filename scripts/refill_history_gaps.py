@@ -288,6 +288,14 @@ class Sources:
         sym, ver, supported = self.ms.route_for_ticker(ticker, country)
         return (sym, ver) if supported and ticker not in self.ca_route else None
 
+    def verified_marketstack(self, ticker, country):
+        """MarketStack's verified route for the ticker (marketstack_symbols.json), or None, whether
+        or not the corporate-action route keeps MarketStack out of the refill (own_marketstack):
+        for repair_vendor_defects.py, which sets the replacement's basis on the bars around a span
+        and refuses a step across it."""
+        sym, ver, supported = self.ms.route_for_ticker(ticker, country)
+        return (sym, ver) if supported else None
+
     def marketstack(self, ticker, country, route, a, b):
         sym, ver = route
         ms, cc = self.ms, self.cc
