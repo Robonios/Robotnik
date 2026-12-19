@@ -1100,7 +1100,7 @@
   "GSAT": {
     "bottleneck_risk": "MEDIUM",
     "bottleneck_description": "MSS L/S-band spectrum and Band 53/n53 licenses underpinning Apple's iPhone Emergency SOS service; substitute D2D paths exist but lock-in is multi-year.",
-    "key_customers": "Apple (anchor, ~85% capacity allocation), XCOM-Labs, Qualcomm, IoT and asset-tracking customers",
+    "key_customers": "Apple (anchor, ~85% capacity allocation), XCOM-Labs, IoT and asset-tracking customers",
     "key_suppliers": "MDA Space (next-gen satellites), Rocket Lab (satellite bus subcontractor to MDA), SpaceX (launch)",
     "robotnik_notes": "Globalstar has allocated 85% of current and future network capacity to Apple's Emergency SOS, with Apple investing ~$1.1B plus taking a ~20% equity stake to fund the next-generation constellation. The MSS spectrum (including Band 53/n53) and ground infrastructure are unique to Globalstar and not readily replicable. However, Apple could theoretically migrate to AST SpaceMobile, Iridium, or Starlink Direct-to-Cell over a multi-year horizon, so this is a costly but not impossible switch. Conservative MEDIUM in line with AST SpaceMobile-style D2C moats one tier above peers but below true sole-source.",
     "confidence": "MEDIUM"
@@ -1109,7 +1109,7 @@
     "bottleneck_risk": "MEDIUM",
     "bottleneck_description": "Only truly global LEO L-band MSS constellation with cross-linked 66 satellites and globally allocated L-band spectrum at 1616-1626.5 MHz.",
     "key_customers": "US Department of Defense (EMSS gateway), maritime/aviation operators, IoT integrators, Garmin (inReach)",
-    "key_suppliers": "Thales Alenia Space (NEXT satellites), SpaceX (launch), Qualcomm (NTN modems)",
+    "key_suppliers": "Thales Alenia Space (NEXT satellites), SpaceX (launch)",
     "robotnik_notes": "Iridium operates the world's only truly global LEO mobile satellite voice/data network, with L-band spectrum that is less susceptible to weather/interference than Ku/Ka-band LEO competitors. Mission-critical maritime, aviation, defense, and IoT users rely on it for high-latitude and polar coverage that no terrestrial or single GEO operator can match. However, Starlink, Inmarsat, OneWeb and AST SpaceMobile compete in adjacent broadband and D2D, eroding pricing power on the higher-bandwidth side. Switching costs for embedded mission-critical users (DoD EMSS contract) are high but not prohibitive.",
     "confidence": "HIGH"
   },
