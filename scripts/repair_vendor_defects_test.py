@@ -330,6 +330,56 @@ class UsListingTest(unittest.TestCase):
         self.assertNotIn("native_close", got[d])
 
 
+class ListedReplacementDefectTest(unittest.TestCase):
+    """Days the replacement vendor is itself listed as wrong on (Yahoo's Robotis bars of late
+    September 2025) neither set the basis nor are written."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.days = sessions("2025-01-02", "2025-12-30")
+        span = [d for d in self.days if "2025-05-01" <= d <= "2025-08-31"]
+        self.wrong = set(span[3::7])
+        after = [d for d in self.days if "2025-09-01" <= d <= "2025-11-29"]
+        self.ybad = set(after[12:19])        # seven wrong replacement bars after the span
+        self.ybad_in = span[5]               # and one inside it
+        with open(os.path.join(self.dir, "1590_TT.json"), "w") as f:
+            json.dump({"ticker": "1590 TT", "series": stored_rows(self.days, self.wrong)}, f)
+        rows = yahoo_rows(self.days)
+        for r in rows:
+            if r["date"] in self.ybad or r["date"] == self.ybad_in:
+                r["native_close"] *= 0.973
+                r["close"] *= 0.973
+        self.rows = rows
+
+    def go(self, defects):
+        return rv.run(self.dir, defects, FakeSources(self.rows), ["1590 TT"], {"1590 TT": "Taiwan"},
+                      lambda t: "MarketStack", True, {"1590 TT"})["ms-test"]
+
+    def test_unlisted_the_wrong_replacement_bars_refuse_the_repair(self):
+        r = self.go([DEFECT])
+        self.assertEqual(len(r["repaired"]), 0)
+        self.assertIn("after the span", r["refused"][0][1])
+
+    def test_listed_they_are_left_out_of_the_basis_and_not_written(self):
+        ydef = {"id": "yahoo-test", "vendor": "Yahoo", "exchanges": ["TT"], "tickers": ["1590 TT"],
+                "from": min(self.ybad), "to": max(self.ybad), "replacement": "MarketStack"}
+        yday = dict(ydef, id="yahoo-day", **{"from": self.ybad_in, "to": self.ybad_in})
+        r = self.go([DEFECT, ydef, yday])
+        self.assertEqual((len(r["repaired"]), len(r["refused"]), r["changed"], r["kept"]),
+                         (1, 0, len(self.wrong - {self.ybad_in}), 1))
+        with open(os.path.join(self.dir, "1590_TT.json")) as f:
+            got = {x["date"]: x for x in json.load(f)["series"]}
+        self.assertNotIn("_source", got[self.ybad_in])                  # the stored bar is kept
+        self.assertAlmostEqual(got[self.ybad_in]["native_close"], price(self.days.index(self.ybad_in)))
+
+    def test_an_episode_naming_other_tickers_does_not_count(self):
+        ydef = {"id": "yahoo-test", "vendor": "Yahoo", "exchanges": ["TT"], "tickers": ["2330 TT"],
+                "from": min(self.ybad), "to": max(self.ybad), "replacement": "MarketStack"}
+        self.assertEqual(rv.listed_days([ydef], "Yahoo", "TT", "1590 TT", "2025-01-01", "2025-12-31"), set())
+        self.assertEqual(len(rv.listed_days([ydef], "Yahoo", "TT", "2330 TT", "2025-01-01", "2025-12-31")),
+                         (date.fromisoformat(max(self.ybad)) - date.fromisoformat(min(self.ybad))).days + 1)
+
+
 class MarketStackReplacementTest(unittest.TestCase):
     """An episode of Yahoo's (its KOSDAQ closes of February and March 2022 and February 2023)
     is repaired from MarketStack, at the histories Yahoo owns only."""
@@ -346,7 +396,7 @@ class MarketStackReplacementTest(unittest.TestCase):
         def yahoo(self, ysym, a, today):
             raise AssertionError("an episode replaced from MarketStack must not ask Yahoo")
 
-        def own_marketstack(self, ticker, country):
+        def verified_marketstack(self, ticker, country):
             return self.route
 
         def marketstack(self, ticker, country, route, a, b):
@@ -390,6 +440,16 @@ class MarketStackReplacementTest(unittest.TestCase):
         r = self.go(self.Src(yahoo_rows(self.days), route=None), "Yahoo")
         self.assertEqual(r["refused"], [("1590 TT", "no MarketStack route")])
         self.assertNotIn("vendor_defect_repairs", self.doc())
+
+    def test_repairs_on_the_stored_basis_where_marketstack_misses_an_adjustment(self):
+        # Intellian: MarketStack's closes are on a basis 3.32% from the stored (Yahoo's), for a
+        # corporate action outside the span; the repair writes them on the stored basis.
+        src = self.Src(yahoo_rows(self.days, scale=1.0332))
+        r = self.go(src, "Yahoo")
+        self.assertEqual((len(r["repaired"]), r["changed"], len(r["refused"])), (1, len(self.wrong), 0))
+        for x in self.doc()["series"]:
+            if "2025-05-01" <= x["date"] <= "2025-08-31":
+                self.assertAlmostEqual(x["native_close"], price(self.days.index(x["date"])))
 
     def test_refuses_an_unknown_replacement(self):
         d = dict(self.DEFECT, replacement="EODHD")

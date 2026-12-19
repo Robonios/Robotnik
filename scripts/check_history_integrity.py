@@ -71,7 +71,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import currency_convert as cc            # noqa: E402
 from fetch_fx import fetch_fx_daily      # noqa: E402
-from history_gaps import off_session_dates  # noqa: E402
+from history_gaps import exchange_from_doc, off_session_dates  # noqa: E402
 
 HIST = ROOT / "data" / "prices" / "history"
 ACKS = ROOT / "data" / "registries" / "history_integrity_acks.json"
@@ -423,15 +423,19 @@ def check(tickers):
     return failed
 
 
-def aligned_agreement(prim, sec):
+def aligned_agreement(prim, sec, skip=()):
     """Share of the primary's bars within FAR_BP of the second vendor's, month by month at the
     best of three alignments: the same date, or the second vendor's bar one calendar day
     earlier or later. A vendor that keys a market's bars a day off its sessions for part of
     the year (MarketStack's ASX bars in Australian daylight time) then still confirms the
-    rebuild. Returns (share or None, {month: lag in days} for the months that needed one)."""
+    rebuild. skip: days inside a listed episode of the second vendor at this history
+    (vendor_defects.json), whose bars are shown to be wrong and can neither confirm nor refute
+    the source. Returns (share or None, {month: lag in days} for the months that needed one)."""
     from datetime import timedelta
     by_month = {}
     for d in prim:
+        if d in skip:
+            continue
         by_month.setdefault(d[:7], []).append(d)
     hit = tot = 0
     lagged = {}
@@ -532,8 +536,12 @@ def rebuild(tickers, apply):
             else:
                 splitlike.append(d)
         agree, lagged = None, {}
+        listed = set()
         if sb:
-            agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new if r["date"] in pb}, sb)
+            defects = load_defects()
+            sfx = exchange_from_doc(t, h)
+            listed = {r["date"] for r in new if listed_defect(defects, sn, sfx, r["date"], t)}
+            agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new if r["date"] in pb}, sb, listed)
         changed = sum(1 for r in new if r["date"] in old and old[r["date"]].get("close")
                       and abs(math.log(r["close"] / old[r["date"]]["close"])) * 1e4 > FAR_BP)
         dropped = len(set(old) - {r["date"] for r in new})
@@ -546,7 +554,9 @@ def rebuild(tickers, apply):
                 (splitlike[:5] or "none") if not moves else "{} (market moves both vendors show: {})".format(
                     splitlike[:5] or "none", moves[:5]),
                 sn, "{:.0%}".format(agree) if agree is not None else "n/a",
-                lag_note(sn, lagged), ("written" if apply else "dry run") if good else "NOT written"),
+                lag_note(sn, lagged) + (" ({} days of {}'s listed defects left out)".format(len(listed), sn)
+                                        if listed else ""),
+                ("written" if apply else "dry run") if good else "NOT written"),
             None if good else "error")
         if good and apply:
             h["series"] = new
