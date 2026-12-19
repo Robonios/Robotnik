@@ -120,6 +120,22 @@ class MergeTest(unittest.TestCase):
         self.assertIn(self.ds[13], status)                      # the date of the step
         self.assertEqual(rf.skip_kind(status), "step inside the window")
 
+    def test_the_sources_listed_wrong_days_neither_block_nor_fill(self):
+        # Robotis, September 2025: Yahoo's bars of the 18th and 22nd to 26th are wrong (listed
+        # as yahoo-robotis-2025-09); the hole of the 16th beside them is filled from the rest.
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        fetched = bars(self.ds)
+        wrong = self.ds[14:19]
+        for r in fetched:
+            if r["date"] in wrong:
+                r["close"] *= 0.973
+                r["native_close"] *= 0.973
+        self.assertEqual(rf.merge(stored, fetched, [self.hole], "Yahoo")[1], [])
+        new, added, status = rf.merge(stored, fetched, [self.hole], "Yahoo", skip=set(wrong))
+        self.assertEqual((status, added), ("ok", [self.hole]))
+        hole2 = [r for r in stored if r["date"] != wrong[0]]
+        self.assertEqual(rf.merge(hole2, fetched, [wrong[0]], "Yahoo", skip=set(wrong))[2], "nothing")
+
     def test_scattered_disagreement_skips(self):
         stored = [r for r in bars(self.ds) if r["date"] != self.hole]
         fetched = bars(self.ds)
