@@ -182,6 +182,10 @@ class VendorEpisodeTest(unittest.TestCase):
         self.assertTrue(chi.known_defect(ds, "MarketStack", "JP", "2025-06-16"))
         self.assertFalse(chi.known_defect(ds, "Yahoo", "JP", "2025-06-16"))
         self.assertFalse(chi.known_defect(ds, "MarketStack", "GR", "2025-06-16"))
+        # an episode confined to named tickers covers only those
+        named = [{"vendor": "MarketStack", "exchanges": ["US"], "tickers": ["MCHP"], "from": "2025-02-21", "to": "2025-02-21"}]
+        self.assertTrue(chi.known_defect(named, "MarketStack", "US", "2025-02-21", "MCHP"))
+        self.assertFalse(chi.known_defect(named, "MarketStack", "US", "2025-02-21", "NVDA"))
         # the placeholder episode covers GR in 2025 but never silences other wrong closes there
         self.assertTrue(any(x.get("kind") == "stale_repeats" and "GR" in x["exchanges"] for x in ds))
 
