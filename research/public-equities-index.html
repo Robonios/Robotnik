@@ -45,7 +45,7 @@
       "description": "How Robotnik's public-equities index weights the listed frontier stack by market value, built as a live blend of its four sector sub-indices.",
       "url": "https://robotnik.world/research/public-equities-index",
       "datePublished": "2026-06-27",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "image": "https://robotnik.world/og/default.png",
       "author": { "@type": "Organization", "@id": "https://robotnik.world/#organization", "name": "Robotnik" },
       "publisher": { "@id": "https://robotnik.world/#organization" }
@@ -215,7 +215,9 @@
 
     <p><strong>18 December 2026.</strong> A check of every member's history against its exchange's trading calendar found two faults. Some company-days had no price, mostly on Tokyo, Frankfurt, Paris and Seoul listings in 2025 and 2026, where the primary vendor had not delivered a price within its refresh window. They are filled over the following runs from the primary vendor or a second source, each checked against the stored prices around the gap. Separately, the prices of the two Australian listings, Lynas Rare Earths and Arafura Rare Earths (together about 0.14% of the index), had been dated a session early during Australian daylight saving time; their histories are rebuilt from source on the exchange's own dates, as are a few isolated prices that vendors had recorded on exchange holidays. Thirty-six histories that two vendors had been writing in turn, Samsung Electronics and SK hynix among them, are rebuilt from the single vendor routed to each, and each rebuild is written only when the other vendor confirms it. Under the quorum rule above, a name with no price did not move the index on that day, so the revisions fall on individual sessions.</p>
 
-    <p>The calendar check and the refill now run on every update, and a weekly check fails on any price still missing or misdated at an index member.</p>
+    <p><strong>19 December 2026.</strong> From May to August 2025 the primary vendor's prices for Tokyo, Taipei, Hong Kong, Shanghai and Shenzhen listings were wrong on some days as well as missing on others, by 0.5% to 8% against the exchanges' own closes. Every sampled day checked against an independent record of the exchange's close confirmed the second vendor's price. For the listings concerned, the prices of those four months are replaced from the second vendor, each history only where the two vendors agree on the months either side.</p>
+
+    <p>The calendar check and the refill now run on every update, and a weekly check fails on any price still missing or misdated at an index member, and on wrong prices from one vendor across several members of an exchange.</p>
 
     <h2>Where it is weakest</h2>
 

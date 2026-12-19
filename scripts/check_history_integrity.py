@@ -18,8 +18,21 @@ from the other vendor, and compares the stored history with it:
   H2 disagreement  more than 10% of stored bars sit more than 50 bp from the source while
                    the two vendors agree with each other on at least 80% of those days.
 
-One-day blips (a bad bar in either series) are counted, not failed. A member listed in
-data/registries/history_integrity_acks.json is reported, not failed, until its date.
+  H3 vendor episode  in one calendar month, the stored closes of at least EPISODE_MEMBERS
+                   members on one exchange sit more than 50 bp from the second vendor on
+                   EPISODE_DAYS or more days in all, each on a day the two agree around (the
+                   median of the ten bars either side within 50 bp). A vendor that delivered
+                   wrong closes, not only missing ones, shows here and nowhere else: the
+                   stored history agrees with the source that delivered it. MarketStack's
+                   Tokyo, Taipei, Hong Kong, Shanghai and Shenzhen closes of May to August
+                   2025 were such an episode (data/registries/vendor_defects.json, repaired by
+                   repair_vendor_defects.py). Days inside a listed episode, when the second
+                   vendor is the one listed, are left out: that vendor is known to be wrong there.
+
+One-day blips (a bad bar in either series) are counted, not failed, and so is a scatter at one
+or two members, which is usually the second vendor's own error or an adjustment it applies.
+A member listed in data/registries/history_integrity_acks.json is reported, not failed, until
+its date; an episode is acknowledged under the key "H3 <suffix> <YYYY-MM>".
 
 The comparison uses the stored native close where a bar has one, so no exchange rate
 enters it; otherwise the stored USD close at the reference rate.
@@ -57,6 +70,8 @@ ACKS = ROOT / "data" / "registries" / "history_integrity_acks.json"
 SHIFT_PCT, HOLD = 2.0, 5
 FAR_BP, FAR_SHARE, VENDOR_AGREE = 50.0, 0.10, 0.80
 REBUILD_AGREE = 0.90
+EPISODE_MEMBERS, EPISODE_DAYS, EPISODE_NEIGHBOURS = 3, 10, 10
+DEFECTS = ROOT / "data" / "registries" / "vendor_defects.json"
 SPLITLIKE = (0.55, 1.8)
 MOVE_CONFIRM = 0.02   # a split-like one-day move the second vendor shows within 2% is a market move
 YAHOO_SHORT = {"DE", "F", "PA", "AS", "MI", "SW", "TW", "TWO", "T", "KS", "KQ", "HK", "SS",
@@ -202,7 +217,48 @@ def compare(h, prim, sec):
             shifts.append((ds[i], (after - before) * 100, vendor))
         else:
             blips += 1
-    return {"n": len(ds), "far": far, "far_agree": far_agree, "shifts": shifts, "blips": blips}
+    return {"n": len(ds), "far": far, "far_agree": far_agree, "shifts": shifts, "blips": blips,
+            "off_second": off_second(q2)}
+
+
+def off_second(q2):
+    """The dates on which the stored close sits more than FAR_BP from the second vendor's while
+    the two agree around it: the median of the EPISODE_NEIGHBOURS log differences either side is
+    within FAR_BP of zero. A basis difference between the two (an adjustment one applies) moves
+    the neighbours too, so it never counts."""
+    ds = sorted(q2)
+    out = []
+    for i, d in enumerate(ds):
+        if abs(q2[d]) * 1e4 <= FAR_BP:
+            continue
+        nb = [q2[x] for x in ds[max(0, i - EPISODE_NEIGHBOURS):i] + ds[i + 1:i + 1 + EPISODE_NEIGHBOURS]]
+        if len(nb) >= EPISODE_NEIGHBOURS and abs(sorted(nb)[len(nb) // 2]) * 1e4 <= FAR_BP:
+            out.append(d)
+    return out
+
+
+def load_defects():
+    try:
+        return [d for d in json.loads(DEFECTS.read_text()).get("defects", []) if isinstance(d, dict)]
+    except (OSError, ValueError):
+        return []
+
+
+def known_defect(defects, vendor, suffix, d):
+    """Whether day d falls inside a listed episode of `vendor` on the exchange `suffix`."""
+    return any(x.get("vendor") == vendor and suffix in (x.get("exchanges") or [])
+               and x.get("from", "") <= d <= x.get("to", "") for x in defects)
+
+
+def episodes(off, members_min=EPISODE_MEMBERS, days_min=EPISODE_DAYS):
+    """off: {(suffix, YYYY-MM): {ticker: days}} -> [(suffix, month, members, days)] for the
+    exchange-months that reach both thresholds."""
+    out = []
+    for (sfx, month), per in sorted(off.items()):
+        n = sum(per.values())
+        if len(per) >= members_min and n >= days_min:
+            out.append((sfx, month, len(per), n))
+    return out
 
 
 def load_acks():
@@ -218,6 +274,9 @@ def load_acks():
 def check(tickers):
     acks = load_acks()
     failed = []
+    defects = load_defects()
+    from history_gaps import exchange_from_doc
+    off = {}
     for t in tickers:
         p = hist_path(t)
         if not p.exists():
@@ -229,6 +288,11 @@ def check(tickers):
             say("{}: {} returned nothing; not checked".format(t, pn), "warning")
             continue
         r = compare(h, pb, sb)
+        sfx = exchange_from_doc(t, h)
+        for d in r["off_second"]:
+            if not known_defect(defects, sn, sfx, d):
+                per = off.setdefault((sfx, d[:7]), {})
+                per[t] = per.get(t, 0) + 1
         findings = []
         for d, pct, vendor in r["shifts"]:
             if vendor:
@@ -254,6 +318,22 @@ def check(tickers):
         elif r["blips"]:
             say("{}: {} one-day differences against {} (not failed)".format(t, r["blips"], pn))
         time.sleep(0.4)
+    for sfx, month, m, n in episodes(off):
+        key = "H3 {} {}".format(sfx, month)
+        msg = ("H3 vendor episode on {} in {}: {} stored closes at {} members sit more than {:.0f} bp from the "
+               "second vendor on days the two agree around ({}); list it in vendor_defects.json with its "
+               "evidence once checked against the exchange, or acknowledge it".format(
+                   sfx, month, n, m, FAR_BP, ", ".join(sorted(off[(sfx, month)]))))
+        if key in acks:
+            say("{}: acknowledged until {} ({})".format(msg, acks[key].get("until"), acks[key].get("reason", "")))
+        else:
+            say(msg, "error")
+            failed.append(key)
+    scatter = sum(sum(per.values()) for k, per in off.items()
+                  if k not in {(s, mth) for s, mth, _m, _n in episodes(off)})
+    if scatter:
+        say("{} stored closes at isolated members differ from the second vendor on days the two agree "
+            "around (not an episode; not failed)".format(scatter))
     return failed
 
 

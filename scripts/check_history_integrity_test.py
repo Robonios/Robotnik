@@ -110,5 +110,79 @@ class TwoOwnersTest(unittest.TestCase):
         self.fpm.writes_history = lambda t, c, owned=None: t != "YONLY KS"   # ignores the owner
         self.assertEqual(chi.two_owners(["BOTH KS", "YONLY KS", "CA FP", "MSONLY"]), ["BOTH KS", "CA FP"])
 
+class VendorEpisodeTest(unittest.TestCase):
+    """H3: wrong closes from the stored history's own vendor, seen only against the second vendor."""
+    DAYS = sessions("2025-05-01", 60)
+
+    def bars(self, wrong=(), factor=1.02):
+        out, v = {}, 100.0
+        for d in self.DAYS:
+            c = v * (factor if d in wrong else 1.0)
+            out[d] = {"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 1}
+            v *= 1.002
+        return out
+
+    def run_check(self, wrong_by_ticker, defects=(), second="Yahoo"):
+        tmp = Path(tempfile.mkdtemp())
+        files = {}
+        for t in wrong_by_ticker:
+            stored = self.bars(wrong_by_ticker[t])      # the stored history: the vendor's wrong closes
+            h = {"ticker": t, "native_currency": "JPY", "marketstack_symbol": t.split()[0] + ".T",
+                 "series": [{"date": d, "close": b["close"] / 150, "native_close": b["close"]} for d, b in stored.items()]}
+            files[t] = tmp / (t.replace(" ", "_") + ".json")
+            files[t].write_text(json.dumps(h))
+        orig = (chi.hist_path, chi.sources, chi.time.sleep, chi.load_defects, chi.say)
+        msgs = []
+        chi.hist_path = lambda t: files[t]
+        # the primary (the stored history's own vendor) holds the same wrong closes; the second is right
+        chi.sources = lambda h: ("MarketStack", self.bars(wrong_by_ticker[h["ticker"]]), second, self.bars())
+        chi.time.sleep = lambda s: None
+        chi.load_defects = lambda: list(defects)
+        chi.say = lambda m, level=None: msgs.append((level, m))
+        try:
+            failed = chi.check(list(wrong_by_ticker))
+        finally:
+            chi.hist_path, chi.sources, chi.time.sleep, chi.load_defects, chi.say = orig
+        return failed, msgs
+
+    def test_wrong_closes_at_several_members_on_one_exchange_fail(self):
+        june = [d for d in self.DAYS if d.startswith("2025-06")]
+        wrong = {"4004 JP": june[2::5], "6645 JP": june[3::5], "6857 JP": june[4::5]}
+        failed, msgs = self.run_check(wrong)
+        self.assertEqual(failed, ["H3 JP 2025-06"])
+        self.assertTrue(any(level == "error" and "H3 vendor episode on JP in 2025-06" in m for level, m in msgs))
+
+    def test_a_listed_episode_of_the_second_vendor_is_left_out(self):
+        june = [d for d in self.DAYS if d.startswith("2025-06")]
+        wrong = {"4004 JP": june[2::5], "6645 JP": june[3::5], "6857 JP": june[4::5]}
+        listed = [{"id": "x", "vendor": "MarketStack", "exchanges": ["JP"], "from": "2025-05-01", "to": "2025-08-31"}]
+        failed, _ = self.run_check(wrong, defects=listed, second="MarketStack")
+        self.assertEqual(failed, [])
+
+    def test_a_scatter_at_one_member_is_counted_not_failed(self):
+        june = [d for d in self.DAYS if d.startswith("2025-06")]
+        failed, msgs = self.run_check({"4004 JP": june[1::2], "6645 JP": [], "6857 JP": []})
+        self.assertEqual(failed, [])
+        self.assertTrue(any("not an episode" in m for _l, m in msgs))
+
+    def test_a_basis_difference_is_not_an_off_day(self):
+        q2 = {d: 0.03 for d in self.DAYS}                  # an adjustment one vendor applies throughout
+        self.assertEqual(chi.off_second(q2), [])
+        q2[self.DAYS[30]] = 0.0                            # one day that happens to agree
+        self.assertEqual(chi.off_second(q2), [])
+
+    def test_episode_thresholds(self):
+        off = {("JP", "2025-06"): {"A": 4, "B": 3, "C": 3}, ("KS", "2025-09"): {"A": 6, "B": 5},
+               ("TT", "2025-08"): {"A": 2, "B": 2, "C": 2}}
+        self.assertEqual(chi.episodes(off), [("JP", "2025-06", 3, 10)])
+
+    def test_the_listed_episodes_parse(self):
+        ds = chi.load_defects()
+        self.assertTrue(ds)
+        self.assertTrue(chi.known_defect(ds, "MarketStack", "JP", "2025-06-16"))
+        self.assertFalse(chi.known_defect(ds, "Yahoo", "JP", "2025-06-16"))
+        self.assertFalse(chi.known_defect(ds, "MarketStack", "GR", "2025-06-16"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1 if "-v" not in sys.argv else 2)

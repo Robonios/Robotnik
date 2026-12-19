@@ -182,6 +182,19 @@ jobs:
       - name: Remove listed vendor bars on closed days
         run: python scripts/run_step.py -- python scripts/remove_history_bars.py --apply
 
+      # Vendor episodes of wrong closes, not only missing ones (data/registries/vendor_defects.json,
+      # each reviewed with its evidence against the exchange's own closes): every stored bar in a
+      # listed span of a history the listed vendor owns, on a listed exchange, is replaced by the
+      # replacement source's bar on the stored basis, and the sessions the store lacks are added.
+      # A history whose basis either side of the span disagrees is refused, and a repaired one is
+      # left alone on later runs, at no vendor call. A repaired bar restates the Public Equities
+      # index on its day, under the correction note of 18 December 2026. A fault here never
+      # stops the publication; the last step fails the run instead. Counts only.
+      - name: Repair listed vendor episodes in the price history
+        id: vendor_defects
+        continue-on-error: true
+        run: python scripts/run_step.py -- python scripts/repair_vendor_defects.py --apply
+
       # Missing sessions anywhere in the stored history (scripts/history_gaps.py): the 45-day
       # refresh never asks again for a bar the vendor lacked inside its window. Every run takes
       # the census against each exchange's trading calendar and keeps its register in the cached
@@ -326,6 +339,12 @@ jobs:
             git commit -m "data: daily price & index update $(date -u +%Y-%m-%d)"
             bash scripts/git_push_with_rebase.sh
           fi
+
+      - name: Fail the run if the repair of listed vendor episodes failed
+        if: steps.vendor_defects.outcome == 'failure'
+        run: |
+          echo "::error::repair_vendor_defects.py failed; the listed vendor episodes were not repaired this run. See the step's annotation."
+          exit 1
 
       - name: Fail the run if the history census or refill failed
         if: steps.history_gaps.outcome == 'failure'

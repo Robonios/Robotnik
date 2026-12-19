@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""
+Unit tests for scripts/repair_vendor_defects.py. Synthetic fixtures only (no vendor data), in
+the shapes the pipeline uses: stored bars {date, open, high, low, close (USD), volume,
+native_close}, and the replacement's rows from refill_history_gaps.Sources.yahoo (the same keys,
+USD at the reference rate). The trading calendar is the real exchange_calendars XTAI calendar.
+
+Run:  python3 scripts/repair_vendor_defects_test.py      (verbose: add -v)
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import date, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repair_vendor_defects as rv  # noqa: E402
+import history_gaps as hg  # noqa: E402
+
+DEFECT = {"id": "ms-test", "vendor": "MarketStack", "exchanges": ["TT"], "from": "2025-05-01", "to": "2025-08-31"}
+RATE = 0.033   # USD per TWD in these fixtures
+
+
+def sessions(a, b):
+    return sorted(hg.calendar_sessions("XTAI", date.fromisoformat(a), date.fromisoformat(b)))
+
+
+def price(i):
+    return 800.0 + (i % 17) * 3.0
+
+
+def yahoo_rows(days, scale=1.0, step_on=None, step=1.0):
+    out = []
+    for i, d in enumerate(days):
+        n = price(i) * scale * (step if step_on and d >= step_on else 1.0)
+        out.append({"date": d, "open": n * RATE, "high": n * RATE, "low": n * RATE, "close": n * RATE,
+                    "volume": 1000 + i, "native_close": n})
+    return out
+
+
+def stored_rows(days, wrong=(), missing=()):
+    out = []
+    for i, d in enumerate(days):
+        if d in missing:
+            continue
+        n = price(i) * (1.02 if d in wrong else 1.0)    # the vendor's wrong closes in the span
+        out.append({"date": d, "open": n * RATE, "high": n * RATE, "low": n * RATE, "close": n * RATE,
+                    "volume": 1000 + i, "native_close": n})
+    return out
+
+
+class FakeSources:
+    def __init__(self, rows):
+        self.rows, self.yahoo_calls = rows, 0
+
+    def yahoo_symbol(self, ticker, country):
+        return "1590.TW"
+
+    def yahoo(self, ysym, a, today):
+        self.yahoo_calls += 1
+        return self.rows
+
+
+class RepairTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.days = sessions("2025-01-02", "2025-12-30")
+        span = [d for d in self.days if "2025-05-01" <= d <= "2025-08-31"]
+        self.missing = set(span[10:20])       # sessions it never delivered
+        self.wrong = set(span[3::7]) - self.missing   # scattered wrong closes, as the vendor delivered
+        self.write(stored_rows(self.days, self.wrong, self.missing))
+
+    def write(self, series):
+        with open(os.path.join(self.dir, "1590_TT.json"), "w") as f:
+            json.dump({"ticker": "1590 TT", "marketstack_symbol": "1590.TW", "series": series}, f)
+
+    def doc(self):
+        with open(os.path.join(self.dir, "1590_TT.json")) as f:
+            return json.load(f)
+
+    def go(self, rows, apply=True, owner="MarketStack"):
+        src = FakeSources(rows)
+        out = rv.run(self.dir, [DEFECT], src, ["1590 TT"], {"1590 TT": "Taiwan"}, lambda t: owner, apply, {"1590 TT"})
+        return out["ms-test"], src
+
+    def test_replaces_the_wrong_closes_and_adds_the_missing_sessions(self):
+        r, _ = self.go(yahoo_rows(self.days))
+        self.assertEqual(len(r["repaired"]), 1)
+        self.assertEqual((r["changed"], r["added"], r["kept"], r["members"]), (len(self.wrong), len(self.missing), 0, 1))
+        doc = self.doc()
+        span = {x["date"]: x for x in doc["series"] if "2025-05-01" <= x["date"] <= "2025-08-31"}
+        self.assertEqual(len(span), len([d for d in self.days if "2025-05-01" <= d <= "2025-08-31"]))
+        for i, d in enumerate(self.days):
+            if d in span:
+                self.assertAlmostEqual(span[d]["native_close"], price(i))
+                self.assertEqual(span[d]["_source"], "repair:ms-test")
+        outside = [x for x in doc["series"] if not ("2025-05-01" <= x["date"] <= "2025-08-31")]
+        self.assertTrue(all("_source" not in x for x in outside))      # nothing outside the span moves
+        self.assertEqual(doc["vendor_defect_repairs"]["ms-test"]["bars"], len(span))
+
+    def test_scales_to_the_stored_basis(self):
+        r, _ = self.go(yahoo_rows(self.days, scale=0.5))              # a split the vendors adjust differently
+        self.assertEqual(len(r["repaired"]), 1)
+        span = [(i, x) for i, x in enumerate(self.doc()["series"]) if x.get("_source")]
+        self.assertTrue(span)
+        for x in self.doc()["series"]:
+            if x.get("_source"):
+                i = self.days.index(x["date"])
+                self.assertAlmostEqual(x["native_close"], price(i))
+
+    def test_is_idempotent_and_spends_no_call_once_repaired(self):
+        self.go(yahoo_rows(self.days))
+        before = self.doc()
+        r, src = self.go(yahoo_rows(self.days))
+        self.assertEqual((r["already"], len(r["repaired"]), src.yahoo_calls), (1, 0, 0))
+        self.assertEqual(self.doc(), before)
+
+    def test_due_again_after_a_rebuild_brings_the_vendor_bars_back(self):
+        self.go(yahoo_rows(self.days))
+        doc = self.doc()
+        doc["series"] = stored_rows(self.days, self.wrong, self.missing)   # as a rebuild from the vendor
+        with open(os.path.join(self.dir, "1590_TT.json"), "w") as f:
+            json.dump(doc, f)
+        r, _ = self.go(yahoo_rows(self.days))
+        self.assertEqual(len(r["repaired"]), 1)
+
+    def test_refuses_a_step_across_the_span(self):
+        r, _ = self.go(yahoo_rows(self.days, step_on="2025-07-01", step=0.9))   # a split inside the span
+        self.assertEqual((len(r["repaired"]), len(r["refused"])), (0, 1))
+        self.assertIn("step across the span", r["refused"][0][1])
+        self.assertNotIn("vendor_defect_repairs", self.doc())
+
+    def test_refuses_when_the_replacement_disagrees_outside_the_span(self):
+        rows = yahoo_rows(self.days)
+        for x in rows:
+            if x["date"] < "2025-05-01" and int(x["date"][-2:]) % 4 == 0:
+                x["native_close"] *= 1.03
+        r, _ = self.go(rows)
+        self.assertEqual(len(r["refused"]), 1)
+        self.assertIn("agree within", r["refused"][0][1])
+
+    def test_leaves_a_history_another_vendor_owns(self):
+        r, src = self.go(yahoo_rows(self.days), owner="Yahoo")
+        self.assertEqual((len(r["repaired"]), len(r["refused"]), src.yahoo_calls), (0, 0, 0))
+
+    def test_dry_run_writes_nothing(self):
+        before = self.doc()
+        r, _ = self.go(yahoo_rows(self.days), apply=False)
+        self.assertEqual(len(r["repaired"]), 1)
+        self.assertEqual(self.doc(), before)
+
+    def test_no_session_added_on_a_closed_day(self):
+        rows = yahoo_rows(self.days) + [{"date": "2025-06-01", "open": 1, "high": 1, "low": 1, "close": 1,
+                                         "volume": 1, "native_close": 30.0}]      # a Sunday
+        rows.sort(key=lambda x: x["date"])
+        self.go(rows)
+        self.assertNotIn("2025-06-01", {x["date"] for x in self.doc()["series"]})
+
+    def test_registry_parses_and_names_known_suffixes(self):
+        ds = rv.load_defects()
+        self.assertTrue(ds)
+        for d in ds:
+            self.assertTrue(set(d["exchanges"]) <= set(hg.CALENDAR_BY_SUFFIX))
+            self.assertLessEqual(d["from"], d["to"])
+            self.assertIn(d["vendor"], ("MarketStack", "Yahoo"))
+
+
+if __name__ == "__main__":
+    unittest.main()
