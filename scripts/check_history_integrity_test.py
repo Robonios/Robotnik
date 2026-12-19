@@ -182,6 +182,8 @@ class VendorEpisodeTest(unittest.TestCase):
         self.assertTrue(chi.known_defect(ds, "MarketStack", "JP", "2025-06-16"))
         self.assertFalse(chi.known_defect(ds, "Yahoo", "JP", "2025-06-16"))
         self.assertFalse(chi.known_defect(ds, "MarketStack", "GR", "2025-06-16"))
+        # the placeholder episode covers GR in 2025 but never silences other wrong closes there
+        self.assertTrue(any(x.get("kind") == "stale_repeats" and "GR" in x["exchanges"] for x in ds))
 
 
 if __name__ == "__main__":

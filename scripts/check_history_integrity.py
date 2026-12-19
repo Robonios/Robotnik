@@ -245,8 +245,11 @@ def load_defects():
 
 
 def known_defect(defects, vendor, suffix, d):
-    """Whether day d falls inside a listed episode of `vendor` on the exchange `suffix`."""
+    """Whether day d falls inside a listed episode of `vendor` on the exchange `suffix`. A
+    stale_repeats episode doesn't count: it covers placeholder bars only, repaired bar by bar, so
+    any other wrong close on that exchange must still raise the alarm."""
     return any(x.get("vendor") == vendor and suffix in (x.get("exchanges") or [])
+               and x.get("kind") != "stale_repeats"
                and x.get("from", "") <= d <= x.get("to", "") for x in defects)
 
 

@@ -45,6 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HISTORY = ROOT / "data" / "prices" / "history"
 REGISTER_REL = Path("_register") / "gaps.json"
 ACKS = ROOT / "data" / "registries" / "history_integrity_acks.json"
+CLOSURES = ROOT / "data" / "registries" / "exchange_closures.json"
 WEIGHTS = ROOT / "data" / "index" / "weights.json"
 INDEX_SERIES = ROOT / "data" / "index" / "robotnik_index.json"
 
@@ -127,6 +128,31 @@ def load_store(history_dir, tickers):
 
 _SESSIONS = {}
 _BOUNDS = {}
+_CLOSURES = {}
+
+
+def load_closures(path=None):
+    """{calendar code: set of ISO dates}: the days data/registries/exchange_closures.json lists
+    as closures its exchange's trading calendar lacks (a typhoon day, a newly declared holiday).
+    calendar_sessions() leaves them out, so the census never counts them as missing prices and a
+    bar dated on one is a closed-day bar."""
+    path = Path(path) if path else CLOSURES
+    key = str(path)
+    if key not in _CLOSURES:
+        out = {}
+        try:
+            rows = json.loads(path.read_text()).get("closures", [])
+        except (OSError, ValueError, AttributeError):
+            rows = []
+        for r in rows if isinstance(rows, list) else []:
+            if not isinstance(r, dict):
+                continue
+            code = CALENDAR_BY_SUFFIX.get(str(r.get("suffix", "")))
+            d = str(r.get("date", ""))[:10]
+            if code and len(d) == 10:
+                out.setdefault(code, set()).add(d)
+        _CLOSURES[key] = out
+    return _CLOSURES[key]
 
 
 def calendar_bounds(code):
@@ -191,6 +217,8 @@ def calendar_sessions(code, start, end):
         s = set() if lo > hi else {d.date().isoformat() for d in cal.sessions_in_range(lo.isoformat(), hi.isoformat())}
     except Exception:
         s = None
+    if s:
+        s = s - load_closures().get(code, set())
     _SESSIONS[key] = s
     return s
 

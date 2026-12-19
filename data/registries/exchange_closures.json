@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "purpose": "Days an exchange held no session that its trading calendar (exchange_calendars, through scripts/history_gaps.py) counts as one: a typhoon closure, a newly declared holiday, a lunar-new-year arrangement the library lacks. The census treats each as closed, so it is never counted as a missing price; a vendor bar dated on it is a closed-day bar, dropped by the refresh's merge and removed from older history by scripts/remove_history_bars.py. Hand-maintained and reviewed: add a day only with a source showing the exchange did not trade (the exchange's own daily record or notice, or a credible report).",
+    "updated": "2026-12-19",
+    "fields": "closures: [{suffix (history_gaps.py exchange suffix), date (ISO), reason, source}]"
+  },
+  "closures": [
+    {
+      "suffix": "TT",
+      "date": "2022-02-04",
+      "reason": "Taiwan Stock Exchange closed for the Lunar New Year holiday (no trading from 27 January to 6 February 2022).",
+      "source": "Taiwan Stock Exchange daily trading record for 2330, February 2022 (https://www.twse.com.tw/rwd/en/afterTrading/STOCK_DAY?date=20220201&stockNo=2330&response=json): first session 7 February; checked 19 December 2026."
+    },
+    {
+      "suffix": "TT",
+      "date": "2023-01-18",
+      "reason": "Taiwan Stock Exchange closed for the Lunar New Year holiday (no trading from 18 to 29 January 2023).",
+      "source": "Taiwan Stock Exchange daily trading record for 2330, January 2023 (https://www.twse.com.tw/rwd/en/afterTrading/STOCK_DAY?date=20230101&stockNo=2330&response=json): sessions on 17 and 30 January, none between; checked 19 December 2026."
+    },
+    {
+      "suffix": "TT",
+      "date": "2024-10-31",
+      "reason": "Taiwan Stock Exchange closed for Typhoon Kong-rey.",
+      "source": "Taiwan Stock Exchange daily trading record for 2330, October 2024 (https://www.twse.com.tw/rwd/en/afterTrading/STOCK_DAY?date=20241001&stockNo=2330&response=json): no session on 31 October; checked 19 December 2026."
+    },
+    {
+      "suffix": "TT",
+      "date": "2026-07-10",
+      "reason": "Taiwan Stock Exchange closed for Typhoon Bavi.",
+      "source": "Taiwan Stock Exchange daily trading record for 2330, July 2026 (https://www.twse.com.tw/rwd/en/afterTrading/STOCK_DAY?date=20260701&stockNo=2330&response=json): no session on 10 July; Seoul Economic Daily, 10 July 2026 (https://en.sedaily.com/international/2026/07/10/taiwan-halts-stock-market-closes-schools-as-strongest); checked 19 December 2026."
+    },
+    {
+      "suffix": "TT",
+      "date": "2026-10-23",
+      "reason": "Taiwan Stock Exchange closed for Typhoon Champi.",
+      "source": "The Star, 23 October 2026, 'Taiwan shuts US$5 trillion stock market as Typhoon Champi nears' (https://www.thestar.com.my/news/2026/10/23/taiwan-shuts-us5-trillion-stock-market-as-typhoon-champi-nears-almost-1000-flights-cancelled)."
+    },
+    {
+      "suffix": "KS",
+      "date": "2026-07-17",
+      "reason": "Korea Exchange closed for Constitution Day, reinstated as a public holiday in 2026.",
+      "source": "Seoul Economic Daily, 20 May 2026, 'Korea Exchange to Close on Local Election Day, Constitution Day' (https://en.sedaily.com/finance/2026/05/20/korea-exchange-to-close-on-local-election-day-constitution); Naver's KRX daily chart for 005930 shows no session on 17 July 2026; checked 19 December 2026."
+    }
+  ]
+}
