@@ -19,7 +19,10 @@ those), this:
 1. fetches the replacement source's bars (Yahoo, under the pipeline's own symbol mapping and
    conversion at the reference rates, as the refill does; or, for an episode of Yahoo's whose
    replacement is MarketStack, MarketStack's under its verified route, such as Yahoo's KOSDAQ
-   closes of February and March 2022 and February 2023);
+   closes of February and March 2022 and February 2023; or, where both vendors carry the same
+   wrong closes, the exchange's own: "FSC", the Korea Exchange's closes published by Korea's
+   Financial Services Commission on data.go.kr (fsc_stock_prices.py), which needs the key in
+   DATA_GO_KR_SERVICE_KEY and is refused, with that reason and no call, while none is set);
 2. sets the basis on native closes over the BASIS_DAYS before and after the span, and refuses
    the history unless each side holds MIN_SIDE common days, AGREE of them within BASIS_TOL of
    the basis, and each side's median within BASIS_TOL of it (so no split, bonus issue or venue
@@ -327,7 +330,27 @@ def replacement_bars(src, repl, t, country, a, b, today):
             return None, "no MarketStack route"
         hi = min(date.fromisoformat(b) + timedelta(days=BASIS_DAYS), today)
         return {r["date"]: r for r in src.marketstack(t, country, route, lo, hi)}, None
+    if repl == "FSC":
+        import fsc_stock_prices as fsc
+        if not fsc.service_key():
+            return None, fsc.NO_KEY
+        code = fsc.short_code(t)
+        if not code:
+            return None, "no Korean short code"
+        hi = min(date.fromisoformat(b) + timedelta(days=BASIS_DAYS), today)
+        return {r["date"]: r for r in fsc_bars(src, code, lo, hi)}, None
     return None, "unknown replacement {!r}".format(repl)
+
+
+def fsc_bars(src, code, a, b):
+    """The Korea Exchange's bars for `code` from a to b (fsc_stock_prices.rows), converted at
+    the reference rates the pipeline's sources use. A source object with its own fsc() (the
+    tests') answers instead."""
+    own = getattr(src, "fsc", None)
+    if own is not None:
+        return own(code, a, b)
+    import fsc_stock_prices as fsc
+    return fsc.rows(code, a, b, fsc.service_key(), to_usd=src.cc.to_usd)
 
 
 def run(history_dir, defects, src, tickers, countries, owner, apply, members=()):
@@ -423,8 +446,9 @@ def main(argv=None):
                   r["members"], r["replaced"], r["changed"], BASIS_TOL, r["added"], r["kept"], r["already"],
                   len(r["refused"]),
                   " ({})".format("; ".join("{}: {}".format(t, w) for t, w in r["refused"][:12])) if r["refused"] else ""))
-    print("Yahoo calls used: {}; MarketStack calls used: {}".format(
-        src.yahoo_calls, src.ms_calls() if hasattr(src, "ms_calls") else 0))
+    import fsc_stock_prices as fsc
+    print("Yahoo calls used: {}; MarketStack calls used: {}; data.go.kr calls used: {}".format(
+        src.yahoo_calls, src.ms_calls() if hasattr(src, "ms_calls") else 0, fsc.CALLS))
     return 0
 
 
