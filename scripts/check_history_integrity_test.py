@@ -149,6 +149,71 @@ class RebuildListedSecondVendorDefectTest(unittest.TestCase):
             self.assertFalse(ok, msg)
 
 
+class RouteScaledAgreementTest(unittest.TestCase):
+    """A history on the corporate-action route is compared with the second vendor month by month at
+    the month's median ratio: MarketStack misses Advantech's corporate action and sits about 10%
+    above Yahoo before it (corporate_action_route.json: old_ratio 1.0999), which put the rebuild of
+    19 December 2026 at 60%. Any other history, and a wrong close within a month, still count."""
+    AD = sessions("2023-03-01", 120)
+    STEP = 48                                          # 40% of the sessions before the corporate action
+
+    def yahoo(self):
+        out, v = {}, 300.0
+        for i, d in enumerate(self.AD):
+            out[d] = {"date": d, "close": v, "volume": 1}
+            v *= 1.003 if i % 3 else 0.995
+        return out
+
+    def ms(self, factor=1.0999, wrong=()):
+        y = self.yahoo()
+        out = {}
+        for i, d in enumerate(self.AD):
+            c = y[d]["close"] * (factor if i < self.STEP else 1.0) * (1.02 if d in wrong else 1.0)
+            out[d] = {"date": d, "close": c, "volume": 1}
+        return out
+
+    def test_the_ratio_step_counts_against_the_source_at_the_same_level(self):
+        share, _ = chi.aligned_agreement(self.yahoo(), self.ms())
+        self.assertAlmostEqual(share, 0.60, places=2)
+
+    def test_scaled_month_by_month_only_the_step_s_month_differs(self):
+        share, _ = chi.aligned_agreement(self.yahoo(), self.ms(), scaled=True)
+        step_month = self.AD[self.STEP][:7]
+        minority = sum(1 for i, d in enumerate(self.AD) if d[:7] == step_month and i < self.STEP)
+        self.assertAlmostEqual(share, 1 - minority / len(self.AD), places=6)
+        self.assertGreaterEqual(share, chi.REBUILD_AGREE)
+
+    def test_a_wrong_close_within_a_month_still_counts(self):
+        wrong = self.AD[5:17:2] + self.AD[70:82:2]
+        share, _ = chi.aligned_agreement(self.yahoo(), self.ms(factor=1.0, wrong=wrong), scaled=True)
+        self.assertAlmostEqual(share, 1 - len(wrong) / len(self.AD), places=6)
+
+    def test_half_price_bars_off_the_route_are_not_scaled_away(self):
+        share, _ = chi.aligned_agreement(self.yahoo(), self.ms(factor=0.5))      # Ibiden, 2025
+        self.assertAlmostEqual(share, 0.60, places=2)
+
+    def test_the_rebuild_scales_only_a_route_name(self):
+        case = RebuildMoveTest()
+        orig = (chi.on_corporate_action_route, chi.load_defects)
+        chi.load_defects = lambda: []
+        try:
+            stored = [{"date": d, "open": 1, "high": 1, "low": 1, "close": 1.0, "volume": 1} for d in self.AD]
+            chi.on_corporate_action_route = lambda t: False
+            ok, msg = case.run_rebuild(self.yahoo(), self.ms(), stored=stored)
+            self.assertFalse(ok, msg)
+            self.assertIn("agreement with Yahoo 60%", msg)
+            chi.on_corporate_action_route = lambda t: True
+            ok, msg = case.run_rebuild(self.yahoo(), self.ms(), stored=stored)
+            self.assertTrue(ok, msg)
+            self.assertIn("(month by month at its median ratio: corporate-action route)", msg)
+        finally:
+            chi.on_corporate_action_route, chi.load_defects = orig
+
+    def test_the_route_is_read_from_the_registry(self):
+        self.assertTrue(chi.on_corporate_action_route("2395 TT"))
+        self.assertFalse(chi.on_corporate_action_route("4062 JP"))
+
+
 class TwoOwnersTest(unittest.TestCase):
     def setUp(self):
         import marketstack_client as ms
