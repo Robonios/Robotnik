@@ -11,8 +11,10 @@ window, and the refill (refill_history_gaps.py) rightly refuses to scale a fill 
 that are themselves wrong, so neither repairs it.
 
 data/registries/vendor_defects.json lists each such episode, reviewed with its evidence: the
-vendor, the exchanges (suffixes as in history_gaps.py), the span and the replacement source.
-For every stored history the listed vendor owns (history_owner.py) on a listed exchange, this:
+vendor, the exchanges (suffixes as in history_gaps.py), the span and the replacement source, and,
+for an episode confined to named listings, their tickers. For every stored history the listed
+vendor owns (history_owner.py) on a listed exchange (and, where the episode names tickers, only
+those), this:
 
 1. fetches the replacement source's bars (Yahoo, under the pipeline's own symbol mapping and
    conversion at the reference rates, as the refill does);
@@ -287,6 +289,7 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
     for defect in defects:
         did, vendor, a, b = defect["id"], defect["vendor"], defect["from"], defect["to"]
         exchanges = set(defect.get("exchanges") or [])
+        only = set(defect.get("tickers") or [])
         tag = "repair:" + did
         res = out.setdefault(did, {"repaired": [], "refused": [], "already": 0, "replaced": 0, "changed": 0,
                                    "added": 0, "kept": 0, "members": 0})
@@ -294,6 +297,8 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
             run_stale(history_dir, defect, src, tickers, countries, owner, apply, members, res)
             continue
         for t in tickers:
+            if only and t not in only:
+                continue          # an episode limited to named histories leaves the rest alone
             p = hg.history_path(history_dir, t)
             if not p.is_file() or owner(t) != vendor:
                 continue

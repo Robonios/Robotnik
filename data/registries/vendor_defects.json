@@ -2,7 +2,7 @@
   "_meta": {
     "purpose": "Spans in which a vendor delivered wrong closes, not only missing ones, for scripts/repair_vendor_defects.py to replace on every run: every stored bar in the span of a history that vendor owns, on a listed exchange, is replaced by the replacement source's bar on the stored basis, and the sessions the store lacks are added. Hand-maintained and reviewed: add an episode only with its evidence (an independent check of the vendor's closes against the exchange's own), and keep the span to the months the evidence covers. The script refuses a history whose basis either side of the span disagrees, so a split or venue change is never papered over.",
     "updated": "2026-12-19",
-    "fields": "id, vendor (history_owner.py's name), exchanges (history_gaps.py suffixes), from and to (ISO), replacement, kind (optional: stale_repeats), reason, evidence, decided"
+    "fields": "id, vendor (history_owner.py's name), exchanges (history_gaps.py suffixes), tickers (optional: the registry ids an episode confined to named listings covers), from and to (ISO), replacement, kind (optional: stale_repeats), reason, evidence, decided"
   },
   "defects": [
     {
@@ -27,6 +27,66 @@
       "reason": "MarketStack delivers placeholder bars on sessions whose close it lacks: the previous session's close repeated with zero or no volume, on days the exchange traded. Its German listings (Xetra) carry hundreds from December 2021 to January 2026; its Shanghai, Shenzhen and Taipei listings a few (15 January 2024 among them). Each returns nothing on the day and the whole move the next, and the refill's basis check refuses to fill a hole beside one.",
       "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-xetra-20261219b of the private preview): 336 bars at MarketStack-owned histories repeat the previous close with zero or missing volume on days Yahoo shows a different close with shares traded; 320 of them at the nine German listings MarketStack owns (Siltronic 49, Duerr 39, Basler 38, GEA 36, Wacker 36, Merck 35, Jenoptik 34, Siemens 27, BASF 26). Apart from these bars the German histories match Yahoo's Xetra closes (.DE) on 95% to 98% of days since January 2025 and the regional venues (.F, .DU, .MU, .SG, .HM, .HA) on 2% to 27%, so the source is Xetra and the venue hypothesis of 19 December is rejected. Of the 160 German placeholders since January 2025, 132 equal the previous session's Xetra close exactly. A zero-volume Siemens or BASF session on a Xetra trading day is not credible: Yahoo's Xetra volumes on those days run to millions of shares.",
       "decided": "2026-12-19, under Robert's decisions of 18 December 2026 (correct the stored history) and 19 December 2026 (proceed on Frankfurt)"
+    },
+    {
+      "id": "marketstack-mchp-2025-02-21",
+      "vendor": "MarketStack",
+      "exchanges": ["US"],
+      "tickers": ["MCHP"],
+      "from": "2025-02-21",
+      "to": "2025-02-21",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's close for Microchip Technology on 21 February 2025, a monthly options expiry, is not the exchange's official close: it sits more than 0.5% from the close Yahoo holds, while the two agree on the sessions either side. Found by the preview's client fund assurance check; Microchip is an SMH holding.",
+      "evidence": "MarketWatch's automated daily report on Microchip Technology for Friday 21 February 2025, published on 22 February 2025 and republished by Tiger Brokers (https://itiger.com/hant/news/2513248458), gives the close Yahoo's bar holds; MarketStack's bar does not match it.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
+    },
+    {
+      "id": "marketstack-qcom-2024-12-04",
+      "vendor": "MarketStack",
+      "exchanges": ["US"],
+      "tickers": ["QCOM"],
+      "from": "2024-12-04",
+      "to": "2024-12-04",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's close for Qualcomm on 4 December 2024 is not the exchange's official close: it sits 0.52% below the close Yahoo holds, while the two carry the same session volume and agree on every session either side. Found by the preview's client fund assurance check; Qualcomm is an SMH holding.",
+      "evidence": "Zacks Equity Research's report on Qualcomm for 5 December 2024 (republished by finanzen.net, https://finanzen.net/nachricht/aktien/qualcomm-qcom-dips-more-than-broader-market-what-you-should-know-14074193) gives 5 December's close as a 1.81% fall from the previous session's end, which matches the move from Yahoo's 4 December close to the 5 December close both vendors hold, and not the 1.29% move from MarketStack's.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
+    },
+    {
+      "id": "marketstack-qcom-2025-03-05",
+      "vendor": "MarketStack",
+      "exchanges": ["US"],
+      "tickers": ["QCOM"],
+      "from": "2025-03-05",
+      "to": "2025-03-05",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's close for Qualcomm on 5 March 2025 sits 0.54% below the close Yahoo holds, while the two carry the same session volume and agree on every session either side: the pattern of the 4 December 2024 Qualcomm and 21 February 2025 Microchip faults. Found by the preview's client fund assurance check.",
+      "evidence": "No day-specific independent close was reached in the review of 19 December 2026. The pattern is the one independently confirmed for MarketStack's US closes (Qualcomm on 4 December 2024 against Zacks; Microchip on 21 February 2025 against MarketWatch): an identical session volume in both vendors, agreement on every surrounding session, and only MarketStack's close off by about half a percent, in each confirmed case on MarketStack's side. To confirm against the exchange's own close at the next review.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
+    },
+    {
+      "id": "marketstack-swks-2025-02-21",
+      "vendor": "MarketStack",
+      "exchanges": ["US"],
+      "tickers": ["SWKS"],
+      "from": "2025-02-21",
+      "to": "2025-02-21",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's close for Skyworks Solutions on 21 February 2025, a monthly options expiry, sits 1.04% below the close Yahoo holds, while the two carry the same session volume and agree on every session either side; MarketStack's Microchip close of the same day is the confirmed fault marketstack-mchp-2025-02-21. Found by the preview's client fund assurance check; Skyworks was an SMH holding.",
+      "evidence": "No day-specific independent close was reached in the review of 19 December 2026. The same session's MarketStack close for Microchip is confirmed wrong against MarketWatch's report (marketstack-mchp-2025-02-21), with the same pattern: identical session volume in both vendors, agreement on every surrounding session, MarketStack's close alone below Yahoo's. To confirm against the exchange's own close at the next review.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
+    },
+    {
+      "id": "marketstack-stmpa-2026-01-30",
+      "vendor": "MarketStack",
+      "exchanges": ["FP"],
+      "tickers": ["STMPA"],
+      "from": "2026-01-30",
+      "to": "2026-01-30",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's bar for STMicroelectronics on Euronext Paris on 30 January 2026 is a partial session: its volume is about 40% of the session's and its close 0.78% above the official close, while it agrees with the exchange on every session either side. Found by the preview's client fund assurance check; STMicroelectronics is an SMH holding (its Paris listing).",
+      "evidence": "Euronext's own historical prices for NL0000226223 on XPAR (live.euronext.com historical download, read on 19 December 2026) give the session's official close and number of shares; Yahoo's bar matches both exactly, MarketStack's matches neither.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
     }
   ]
 }

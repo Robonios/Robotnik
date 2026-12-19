@@ -144,6 +144,16 @@ class RepairTest(unittest.TestCase):
         r, src = self.go(yahoo_rows(self.days), owner="Yahoo")
         self.assertEqual((len(r["repaired"]), len(r["refused"]), src.yahoo_calls), (0, 0, 0))
 
+    def test_an_episode_naming_tickers_leaves_the_others(self):
+        named = dict(DEFECT, id="ms-named", tickers=["2330 TT"])
+        src = FakeSources(yahoo_rows(self.days))
+        out = rv.run(self.dir, [named], src, ["1590 TT"], {"1590 TT": "Taiwan"}, lambda t: "MarketStack", True, {"1590 TT"})
+        self.assertEqual((len(out["ms-named"]["repaired"]), src.yahoo_calls), (0, 0))
+        mine = dict(DEFECT, id="ms-mine", tickers=["1590 TT"])
+        out = rv.run(self.dir, [mine], FakeSources(yahoo_rows(self.days)), ["1590 TT"], {"1590 TT": "Taiwan"},
+                     lambda t: "MarketStack", True, {"1590 TT"})
+        self.assertEqual(len(out["ms-mine"]["repaired"]), 1)
+
     def test_dry_run_writes_nothing(self):
         before = self.doc()
         r, _ = self.go(yahoo_rows(self.days), apply=False)
@@ -164,6 +174,8 @@ class RepairTest(unittest.TestCase):
             self.assertTrue(set(d["exchanges"]) <= set(hg.CALENDAR_BY_SUFFIX))
             self.assertLessEqual(d["from"], d["to"])
             self.assertIn(d["vendor"], ("MarketStack", "Yahoo"))
+            self.assertTrue(isinstance(d.get("tickers", []), list))
+            self.assertTrue(d.get("reason") and d.get("evidence") and d.get("decided"))
 
 
 STALE = {"id": "ms-stale", "kind": "stale_repeats", "vendor": "MarketStack", "exchanges": ["TT"],
