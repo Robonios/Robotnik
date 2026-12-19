@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "purpose": "Spans in which a vendor delivered wrong closes, not only missing ones, for scripts/repair_vendor_defects.py to replace on every run: every stored bar in the span of a history that vendor owns, on a listed exchange, is replaced by the replacement source's bar on the stored basis, and the sessions the store lacks are added. Hand-maintained and reviewed: add an episode only with its evidence (an independent check of the vendor's closes against the exchange's own), and keep the span to the months the evidence covers. The script refuses a history whose basis either side of the span disagrees, so a split or venue change is never papered over.",
+    "updated": "2026-12-19",
+    "fields": "id, vendor (history_owner.py's name), exchanges (history_gaps.py suffixes), from and to (ISO), replacement, reason, evidence, decided"
+  },
+  "defects": [
+    {
+      "id": "marketstack-asia-2025-05",
+      "vendor": "MarketStack",
+      "exchanges": ["JP", "TT", "HK", "C1", "C2"],
+      "from": "2025-05-01",
+      "to": "2025-08-31",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's Tokyo, Taipei, Hong Kong, Shanghai and Shenzhen feed in May to August 2025 left sessions undelivered (Tokyo's 42 market-wide missing days among them) and delivered closes that differ from the exchange's own on many of the rest, by 0.5% to 8%. Outside the span the stored closes and Yahoo's agree on effectively every day.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026: 441 stored closes in the span more than 0.5% from Yahoo's while the two agree on the days around them (Tokyo 227, Shanghai 86, Taipei 67, Shenzhen 47, Hong Kong 14), across 58 histories. Every sampled day checked against an independent source matched Yahoo and none matched the stored close: Taiwan Stock Exchange daily closes 11 of 11, Tencent's Shanghai, Shenzhen and Hong Kong closes 36 of 36, Yahoo Japan 19 of 19. The same months hold most of the store's missing sessions.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    }
+  ]
+}
