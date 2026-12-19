@@ -333,5 +333,26 @@ class MainTest(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(hist, "_register", "gaps.json")))
 
 
+class PriceSymbolTest(unittest.TestCase):
+    """A stored history is priced from its own listing, never from the other listing the
+    market-cap map reads a company's capitalisation from (STMPA's NYSE line, in US dollars)."""
+
+    def test_stmicro_is_priced_from_paris(self):
+        import fetch_market_caps as fmc
+        self.assertEqual(fmc.ticker_to_yahoo("STMPA", "France"), "STM")             # capitalisation
+        self.assertEqual(fmc.ticker_to_yahoo_price("STMPA", "France"), "STMPA.PA")  # prices
+
+    def test_every_override_to_a_us_line_of_a_non_us_company_has_a_price_symbol(self):
+        import json
+        import fetch_market_caps as fmc
+        reg = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "registries", "entity_registry.json")).read())
+        reg = reg.get("entities", reg) if isinstance(reg, dict) else reg
+        for k, v in fmc.YF_OVERRIDES.items():
+            country = (reg.get(k) or {}).get("country") if isinstance(reg, dict) else None
+            if "." not in v and country and country != "United States":
+                self.assertIn(k, fmc.YF_PRICE_OVERRIDES, k)
+                self.assertIn(".", fmc.YF_PRICE_OVERRIDES[k], k)
+
+
 if __name__ == "__main__":
     unittest.main()

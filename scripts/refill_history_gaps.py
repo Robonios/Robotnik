@@ -270,8 +270,10 @@ class Sources:
         if self.routed.get(ticker):
             return self.routed[ticker]
         try:
-            from fetch_market_caps import ticker_to_yahoo
-            y = ticker_to_yahoo(ticker, country)
+            # The listing's own symbol: the market-cap map sends some tickers to another
+            # listing (STMPA to the NYSE line), whose prices are in another currency.
+            from fetch_market_caps import ticker_to_yahoo_price
+            y = ticker_to_yahoo_price(ticker, country)
         except Exception:
             y = None
         if y and y != ticker:

@@ -97,8 +97,26 @@ YF_OVERRIDES = {
     "455900 KS": "455900.KQ",  # Angel Robotics
 }
 
+# Price symbols, where YF_OVERRIDES maps a ticker to another listing for its market
+# capitalisation (the same for every line of the company). A stored history is priced from its
+# own listing: STMicro's is Euronext Paris, in euros, so its prices come from STMPA.PA, not from
+# the NYSE line its capitalisation is read from. Every override to another listing needs one.
+YF_PRICE_OVERRIDES = {
+    "STMPA": "STMPA.PA",
+}
+
+
+def ticker_to_yahoo_price(ticker, country):
+    """The Yahoo symbol of the ticker's own listing, for its prices."""
+    t = ticker.strip()
+    if t in YF_PRICE_OVERRIDES:
+        return YF_PRICE_OVERRIDES[t]
+    return ticker_to_yahoo(ticker, country)
+
+
 def ticker_to_yahoo(ticker, country):
-    """Map spreadsheet ticker to Yahoo Finance format."""
+    """Map spreadsheet ticker to Yahoo Finance format (for market capitalisations; for prices
+    use ticker_to_yahoo_price)."""
     t = ticker.strip()
 
     if t in YF_OVERRIDES:

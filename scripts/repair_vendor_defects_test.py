@@ -252,5 +252,83 @@ class StaleTest(unittest.TestCase):
         self.assertEqual((len(r["repaired"]), src.yahoo_calls), (0, 0))
 
 
+US_DEFECT = {"id": "ms-qcom", "vendor": "MarketStack", "exchanges": ["US"], "tickers": ["QCOM"],
+             "from": "2025-03-05", "to": "2025-03-05"}
+
+
+def us_sessions(a, b):
+    return sorted(hg.calendar_sessions("XNYS", date.fromisoformat(a), date.fromisoformat(b)))
+
+
+class UsListingTest(unittest.TestCase):
+    """A listing quoted in US dollars: the stored bars carry no native close (convert_history_fx.py
+    rewrites only non-US histories), and the replacement's native close is its close."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.days = us_sessions("2024-10-01", "2025-07-31")
+        self.bad = "2025-03-05"
+        rows = []
+        for i, d in enumerate(self.days):
+            c = price(i) / 5 * (0.9946 if d == self.bad else 1.0)    # the vendor's close, 54 bp low that day
+            rows.append({"date": d, "open": c, "high": c, "low": c, "close": c, "volume": 7000000 + i})
+        self.series = rows
+
+    def write(self, doc):
+        with open(os.path.join(self.dir, "QCOM.json"), "w") as f:
+            json.dump(doc, f)
+
+    def doc(self):
+        with open(os.path.join(self.dir, "QCOM.json")) as f:
+            return json.load(f)
+
+    def yahoo(self):
+        return [{"date": d, "open": price(i) / 5, "high": price(i) / 5, "low": price(i) / 5,
+                 "close": price(i) / 5, "volume": 7000000 + i, "native_close": price(i) / 5}
+                for i, d in enumerate(self.days)]
+
+    def go(self, defect=US_DEFECT):
+        src = FakeSources(self.yahoo())
+        return rv.run(self.dir, [defect], src, ["QCOM"], {"QCOM": "United States"}, lambda t: "MarketStack",
+                      True, {"QCOM"})[defect["id"]]
+
+    def test_repairs_a_us_listing_whose_bars_carry_no_native_close(self):
+        self.write({"ticker": "QCOM", "native_currency": "USD", "marketstack_symbol": "QCOM", "series": self.series})
+        r = self.go()
+        self.assertEqual((len(r["repaired"]), r["refused"], r["replaced"], r["changed"]), (1, [], 1, 1))
+        got = {x["date"]: x for x in self.doc()["series"]}
+        i = self.days.index(self.bad)
+        self.assertAlmostEqual(got[self.bad]["close"], price(i) / 5)
+        self.assertNotIn("native_close", got[self.bad])           # the US history keeps its shape
+        self.assertEqual(got[self.bad]["_source"], "repair:ms-qcom")
+        self.assertEqual(sum(1 for x in got.values() if x.get("_source")), 1)
+
+    def test_a_history_recording_no_currency_is_us_dollars_on_a_us_listing(self):
+        self.write({"ticker": "QCOM", "marketstack_symbol": "QCOM", "series": self.series})
+        r = self.go()
+        self.assertEqual((len(r["repaired"]), r["refused"]), (1, []))
+
+    def test_a_non_us_history_without_native_closes_is_still_refused(self):
+        self.write({"ticker": "QCOM", "native_currency": "EUR", "marketstack_symbol": "QCOM", "series": self.series})
+        r = self.go()
+        self.assertEqual(len(r["repaired"]), 0)
+        self.assertIn("common days with native closes", r["refused"][0][1])
+
+    def test_placeholders_on_a_us_listing(self):
+        rows = [dict(x) for x in self.series]
+        by = {x["date"]: x for x in rows}
+        d = self.days[60]
+        by[d] = dict(by[self.days[59]], date=d, volume=0)        # the previous close repeated, no volume
+        self.write({"ticker": "QCOM", "native_currency": "USD", "marketstack_symbol": "QCOM",
+                    "series": [by[x] for x in self.days]})
+        stale = {"id": "ms-us-stale", "kind": "stale_repeats", "vendor": "MarketStack", "exchanges": ["US"],
+                 "from": "2024-10-01", "to": "2025-07-31"}
+        r = self.go(stale)
+        self.assertEqual((len(r["repaired"]), r["replaced"]), (1, 1))
+        got = {x["date"]: x for x in self.doc()["series"]}
+        self.assertAlmostEqual(got[d]["close"], price(60) / 5)
+        self.assertNotIn("native_close", got[d])
+
+
 if __name__ == "__main__":
     unittest.main()

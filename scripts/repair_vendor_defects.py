@@ -82,20 +82,40 @@ def _num(v):
     return isinstance(v, (int, float)) and v > 0
 
 
-def basis(stored, got, a, b):
+def is_usd(doc, ticker):
+    """Whether the history's listing is quoted in US dollars: its recorded currency, or, where a
+    history records none, a US listing."""
+    ccy = doc.get("native_currency")
+    if ccy:
+        return ccy == "USD"
+    return hg.exchange_from_doc(ticker, doc) == "US"
+
+
+def _native(r, usd):
+    """A bar's close in the listing's own currency: its native close, or for a listing quoted
+    in US dollars, whose stored bars carry none, its close."""
+    v = r.get("native_close")
+    if _num(v):
+        return v
+    return r.get("close") if usd and _num(r.get("close")) else None
+
+
+def basis(stored, got, a, b, usd=False):
     """(factor, None) or (None, why): the native basis of the replacement against the stored bars
-    on the BASIS_DAYS either side of the span [a, b] (ISO dates)."""
+    on the BASIS_DAYS either side of the span [a, b] (ISO dates). usd: the listing is quoted in US
+    dollars, so a bar's close is its native close."""
     lo = (date.fromisoformat(a) - timedelta(days=BASIS_DAYS)).isoformat()
     hi = (date.fromisoformat(b) + timedelta(days=BASIS_DAYS)).isoformat()
     sides = {"before": [], "after": []}
     for d, r in stored.items():
         g = got.get(d)
-        if not g or not (_num(r.get("native_close")) and _num(g.get("native_close"))):
+        rn, gn = _native(r, usd), (_native(g, usd) if g else None)
+        if not (rn and gn):
             continue
         if lo <= d < a:
-            sides["before"].append(r["native_close"] / g["native_close"])
+            sides["before"].append(rn / gn)
         elif b < d <= hi:
-            sides["after"].append(r["native_close"] / g["native_close"])
+            sides["after"].append(rn / gn)
     for k, rs in sides.items():
         if len(rs) < MIN_SIDE:
             return None, "{} common days with native closes {} the span (at least {})".format(len(rs), k, MIN_SIDE)
@@ -112,17 +132,19 @@ def basis(stored, got, a, b):
     return k, None
 
 
-def repair_series(series, got, a, b, sessions, k, tag):
+def repair_series(series, got, a, b, sessions, k, tag, usd=False):
     """(new series, replaced, changed, added, kept): every stored bar in [a, b] replaced by the
     replacement's on basis k, the replacement's bars added on sessions (a set of ISO dates, or None
-    for no calendar) the store lacks."""
+    for no calendar) the store lacks. usd: a listing quoted in US dollars, whose bars carry no
+    native close, so none is written."""
     stored = {str(r.get("date"))[:10]: r for r in series if r.get("date")}
     replaced = changed = added = kept = 0
     for d in sorted(got):
         if not (a <= d <= b):
             continue
         g = got[d]
-        if not _num(g.get("close")) or not _num(g.get("native_close")):
+        gn = _native(g, usd)
+        if not _num(g.get("close")) or not gn:
             continue
         old = stored.get(d)
         if old is None and sessions is not None and d not in sessions:
@@ -132,14 +154,15 @@ def repair_series(series, got, a, b, sessions, k, tag):
             v = g.get(f)
             row[f] = v * k if isinstance(v, (int, float)) else None
         row["volume"] = g.get("volume")
-        row["native_close"] = g["native_close"] * k
+        if not usd:
+            row["native_close"] = gn * k
         row["_source"] = tag
         if old is None:
             added += 1
         else:
             replaced += 1
-            on = old.get("native_close")
-            if _num(on) and abs(on / row["native_close"] - 1) > BASIS_TOL:
+            on = _native(old, usd)
+            if _num(on) and abs(on / (gn * k) - 1) > BASIS_TOL:
                 changed += 1
         stored[d] = row
     kept = sum(1 for d, r in stored.items() if a <= d <= b and r.get("_source") != tag)
@@ -167,7 +190,7 @@ def stale_candidates(series, a, b):
     return out
 
 
-def stale_basis(stored, got, cands):
+def stale_basis(stored, got, cands, usd=False):
     """(factor, None) or (None, why): the native basis of the replacement against the stored bars
     that aren't candidates, from BASIS_DAYS before the first candidate to BASIS_DAYS after the
     last."""
@@ -179,8 +202,9 @@ def stale_basis(stored, got, cands):
         g = got.get(d)
         if d in skip or not (lo <= d <= hi) or not g:
             continue
-        if _num(r.get("native_close")) and _num(g.get("native_close")):
-            rs.append(r["native_close"] / g["native_close"])
+        rn, gn = _native(r, usd), _native(g, usd)
+        if rn and gn:
+            rs.append(rn / gn)
     if len(rs) < 2 * MIN_SIDE:
         return None, "{} common days with native closes around the placeholders (at least {})".format(len(rs), 2 * MIN_SIDE)
     k = statistics.median(rs)
@@ -191,28 +215,30 @@ def stale_basis(stored, got, cands):
     return k, None
 
 
-def repair_stale(doc, got, cands, k, tag):
+def repair_stale(doc, got, cands, k, tag, usd=False):
     """(new series, replaced): each candidate replaced by the replacement's bar on basis k where
     the replacement traded that day and its close differs; the others kept."""
     stored = {str(r.get("date"))[:10]: r for r in doc.get("series") or [] if r.get("date")}
     replaced = 0
     for d in cands:
         g, old = got.get(d), stored.get(d)
-        if not g or not old or not g.get("volume") or not _num(g.get("native_close")) or not _num(g.get("close")):
+        gn = _native(g, usd) if g else None
+        if not g or not old or not g.get("volume") or not gn or not _num(g.get("close")):
             continue
-        on = _key_close(old)
-        if not _num(old.get("native_close")):
+        on = _native(old, usd)
+        if not on:
             # compare in US dollars when the stored bar has no native close
             if not _num(old.get("close")) or abs(old["close"] / (g["close"] * k) - 1) <= STALE_TOL:
                 continue
-        elif abs(on / (g["native_close"] * k) - 1) <= STALE_TOL:
+        elif abs(on / (gn * k) - 1) <= STALE_TOL:
             continue
         row = {"date": d}
         for f in PRICE_FIELDS:
             v = g.get(f)
             row[f] = v * k if isinstance(v, (int, float)) else None
         row["volume"] = g.get("volume")
-        row["native_close"] = g["native_close"] * k
+        if not usd:
+            row["native_close"] = gn * k
         row["_source"] = tag
         stored[d] = row
         replaced += 1
@@ -247,11 +273,12 @@ def run_stale(history_dir, defect, src, tickers, countries, owner, apply, member
             res["refused"].append((t, "the replacement failed ({})".format(type(ex).__name__)))
             continue
         stored = {str(r.get("date"))[:10]: r for r in doc.get("series") or [] if r.get("date")}
-        k, why = stale_basis(stored, got, cands)
+        usd = is_usd(doc, t)
+        k, why = stale_basis(stored, got, cands, usd)
         if k is None:
             res["refused"].append((t, why))
             continue
-        new, replaced = repair_stale(doc, got, cands, k, tag)
+        new, replaced = repair_stale(doc, got, cands, k, tag, usd)
         res["repaired"].append((t, replaced, replaced, 0, len(cands) - replaced))
         res["replaced"] += replaced
         res["changed"] += replaced
@@ -322,13 +349,14 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
                 res["refused"].append((t, "the replacement failed ({})".format(type(ex).__name__)))
                 continue
             stored = {str(r.get("date"))[:10]: r for r in series if r.get("date")}
-            k, why = basis(stored, got, a, b)
+            usd = is_usd(doc, t)
+            k, why = basis(stored, got, a, b, usd)
             if k is None:
                 res["refused"].append((t, why))
                 continue
             code = hg.CALENDAR_BY_SUFFIX.get(hg.exchange_from_doc(t, doc))
             sessions = hg.calendar_sessions(code, date.fromisoformat(a), date.fromisoformat(b)) if code else None
-            new, replaced, changed, added, kept = repair_series(series, got, a, b, sessions, k, tag)
+            new, replaced, changed, added, kept = repair_series(series, got, a, b, sessions, k, tag, usd)
             res["repaired"].append((t, replaced, changed, added, kept))
             for key, v in (("replaced", replaced), ("changed", changed), ("added", added), ("kept", kept)):
                 res[key] += v
