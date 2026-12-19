@@ -63,9 +63,9 @@ def _yahoo_symbol(ticker, country):
         pass
     # Reuse the proven Bloomberg→Yahoo mapper from fetch_market_caps (it maps
     # the whole universe for the mcap pull); override registry covers the rest.
-    from fetch_market_caps import ticker_to_yahoo
+    from fetch_market_caps import ticker_to_yahoo_price
     try:
-        return ticker_to_yahoo(ticker, country)
+        return ticker_to_yahoo_price(ticker, country)
     except Exception:
         return ticker.split(" ")[0]
 
