@@ -24,6 +24,8 @@ on:
       - 'data/markets/enrichment_data.json'
       - 'data/registries/history_seam_repairs.json'
       - 'scripts/repair_history_seams.py'
+      - 'data/registries/rights_issues.json'
+      - 'scripts/rights_adjustments.py'
       - 'scripts/convert_history_fx.py'
       - 'scripts/currency_convert.py'
       - 'scripts/fetch_fx.py'
@@ -85,10 +87,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Undo the saved rights-issue adjustments in this runner's copy
+        run: python scripts/run_step.py -- python scripts/rights_adjustments.py --revert
       - name: Repair listed split seams in this runner's copy of the history
         run: python scripts/run_step.py -- python scripts/repair_history_seams.py --apply
       - name: Convert this runner's copy at reference rates
         run: python scripts/run_step.py -- python scripts/convert_history_fx.py
+      - name: Adjust this runner's copy for the pull request's listed rights issues
+        run: python scripts/run_step.py -- python scripts/rights_adjustments.py --apply
       - name: Recompute the index family into data/private/dryrun
         env:
           ROBOTNIK_INDEX_OUT: data/private/dryrun

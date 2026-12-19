@@ -37,6 +37,18 @@ from the other vendor, and compares the stored history with it:
                    asks for the wrong vendor's episode to be listed, which repairs only the
                    histories that vendor owns and leaves the rest alone.
 
+  H4 unlisted action  the two vendors' closes shift against each other at one date and keep
+                   the new ratio: a corporate action one adjusts and the other does not (a
+                   rights issue, bonus issue, scrip dividend, reverse split or split-off), at a
+                   date data/registries/rights_issues.json does not list (as a rights issue, or
+                   under its reviewed other actions) and history_seam_repairs.json lists no
+                   split on. Acknowledged under "H4 <ticker> <YYYY-MM-DD>". A whole-number split
+                   is E12's and H1's.
+
+The stored history carries rights_adjustments.py's adjustments for the listed rights issues;
+every comparison here undoes them first (rights_adjustments.raw_series), so the store is
+compared with the vendors on their own basis.
+
 One-day blips (a bad bar in either series) are counted, not failed, and so is a scatter at one
 or two members, which is usually the second vendor's own error or an adjustment it applies.
 A member listed in data/registries/history_integrity_acks.json is reported, not failed, until
@@ -45,7 +57,7 @@ its date; an episode is acknowledged under the key "H3 <suffix> <YYYY-MM>".
 The comparison uses the stored native close where a bar has one, so no exchange rate
 enters it; otherwise the stored USD close at the reference rate.
 
-Exit 1 on an unacknowledged H1 or H2, which fails the workflow and opens its alert.
+Exit 1 on an unacknowledged H1, H2, H3 or H4, which fails the workflow and opens its alert.
 Public-log safe: tickers, dates, percentages and shares only, never a price.
 
   python scripts/check_history_integrity.py                    # all index members
@@ -70,6 +82,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import currency_convert as cc            # noqa: E402
+import rights_adjustments as ra          # noqa: E402
 from fetch_fx import fetch_fx_daily      # noqa: E402
 from history_gaps import exchange_from_doc, off_session_dates  # noqa: E402
 
@@ -327,6 +340,151 @@ def episode_message(n, m, per, owners, thin):
             "alone; or acknowledge it".format(n, m, FAR_BP, held, hint))
 
 
+# ── H4: corporate actions one vendor adjusts and no register lists ─────────
+H4_SHIFT = 0.008    # a lasting shift of the two vendors' closes against each other, from 0.8%
+H4_WIN = 15         # bars either side of the shift that must each hold one level
+H4_MAD = 0.003      # the most a level may scatter (median absolute deviation of the log ratio)
+H4_HOLD = 40        # bars the new level must hold, unless the history ends first
+H4_NEAR = 7         # calendar days from a listed date within which a shift is that event
+
+
+def _split_like(f):
+    """A whole-number split or consolidation, within 2%."""
+    k = 1 / f if f < 1 else f
+    return k >= 1.9 and abs(k / round(k) - 1) <= 0.02
+
+
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def known_actions():
+    """{ticker: [(date, price factor or None, label)]} of every listed corporate action: the
+    rights issues of data/registries/rights_issues.json and the other actions reviewed there
+    (bonus issues, scrip dividends, spin-offs), and the splits of history_seam_repairs.json."""
+    out = {}
+    for e in ra.load_register():
+        out.setdefault(e["ticker"], []).append((e["ex_date"], float(e["factor"]), e["id"]))
+    try:
+        reg = json.loads(Path(ra.REGISTRY).read_text())
+    except (OSError, ValueError):
+        reg = {}
+    for o in reg.get("other_actions") or []:
+        out.setdefault(o["ticker"], []).append((o["date"], None, o.get("id") or o.get("kind")))
+    try:
+        seams = json.loads((ROOT / "data" / "registries" / "history_seam_repairs.json").read_text())
+    except (OSError, ValueError):
+        seams = {}
+    for sp in seams.get("splits") or []:
+        out.setdefault(sp["ticker"], []).append((sp["ex_date"], 1.0 / float(sp["factor"]), "split"))
+    return out
+
+
+def _near(listed, d):
+    dd = date.fromisoformat(d)
+    for ld, f, label in listed:
+        if abs((date.fromisoformat(ld) - dd).days) <= H4_NEAR:
+            return ld, f, label
+    return None
+
+
+def vendor_shifts(prim, sec, skip=()):
+    """[(date, price factor, "primary" or "second")]: each date from which the two vendors'
+    closes hold a new ratio to each other, and keep it, the factor by which one vendor's bars
+    before that date sit below the other's, and which vendor that is (the one that adjusted
+    them). A shift that a later one undoes (a stretch of wrong closes) is left out: H3 and H1
+    see those."""
+    days = sorted(d for d in set(prim) & set(sec) if d not in skip
+                  and (prim[d] or {}).get("close") and (sec[d] or {}).get("close"))
+    q = [math.log(float(prim[d]["close"]) / float(sec[d]["close"])) for d in days]
+    def levels(i):
+        lo, hi = q[max(0, i - H4_WIN):i], q[i:i + H4_WIN]
+        return _median(lo), _median(hi), lo, hi
+
+    cands = []
+    for i in range(H4_WIN, len(q) - H4_WIN + 1):
+        lv, rv, lo, hi = levels(i)
+        if abs(rv - lv) < H4_SHIFT:
+            continue
+        if _median([abs(x - lv) for x in lo]) > H4_MAD or _median([abs(x - rv) for x in hi]) > H4_MAD:
+            continue
+        cands.append(i)
+    # Each run of neighbouring candidates is one shift; its date is the bar that splits the
+    # run's surroundings best between the two levels (medians alone place it within a week).
+    runs = []
+    for i in cands:
+        if runs and i - runs[-1][-1] <= 2:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+    picked = []
+    for run in runs:
+        lv, rv, _lo, _hi = levels(run[len(run) // 2])
+        a, b = max(1, run[0] - H4_WIN), min(len(q) - 1, run[-1] + H4_WIN)
+
+        def cost(j):
+            return sum(abs(x - lv) for x in q[a:j]) + sum(abs(x - rv) for x in q[j:b + 1])
+        j = min(range(max(1, run[0] - H4_WIN // 2), min(len(q), run[-1] + H4_WIN // 2 + 1)), key=cost)
+        lv, rv, lo, hi = levels(j)
+        if abs(rv - lv) < H4_SHIFT or _median([abs(x - lv) for x in lo]) > H4_MAD \
+                or _median([abs(x - rv) for x in hi]) > H4_MAD:
+            continue                        # no clean step at the best split: a scatter
+        # Each level holds beyond the window: up to H4_HOLD bars either side (or the ends).
+        far_lo, far_hi = q[max(0, j - H4_HOLD):j], q[j:j + H4_HOLD]
+        if abs(_median(far_lo) - lv) > H4_MAD or abs(_median(far_hi) - rv) > H4_MAD:
+            continue
+        if picked and j - picked[-1][0] <= 10:
+            continue
+        picked.append((j, lv, rv))
+    out = []
+    for k, (i, lv, rv) in enumerate(picked):
+        nxt = picked[k + 1] if k + 1 < len(picked) else None
+        prv = picked[k - 1] if k else None
+        if nxt and nxt[0] - i < H4_HOLD:
+            continue                        # the new level does not hold
+        if nxt and abs(nxt[2] - lv) <= 2 * H4_MAD:
+            continue                        # the next shift brings the ratio back: an episode
+        if prv and abs(rv - prv[1]) <= 2 * H4_MAD and i - prv[0] < 400:
+            continue                        # this shift undoes the previous one
+        out.append((days[i], math.exp(-abs(rv - lv)), "primary" if rv > lv else "second"))
+    return out
+
+
+def unlisted_actions(t, h, pn, pb, sn, sb, actions, defects):
+    """[(ack key, message)]: H4 findings at one member. A corporate action one vendor adjusts
+    into its split-adjusted closes and the other does not shows as a lasting shift between
+    the two (a rights issue, a bonus issue, a scrip dividend or a spin-off). Each must be
+    listed: a rights issue in
+    data/registries/rights_issues.json, which adjusts every history for it alike, any other
+    under its reviewed other actions. Splits are E12's and H1's. Yahoo's split events are
+    not read: on 19 December 2026 they carried none of the members' rights issues, only
+    splits, consolidations and bonus issues."""
+    from history_gaps import exchange_from_doc
+    listed = actions.get(t, [])
+    sfx = exchange_from_doc(t, h)
+    out = []
+    if pb and sb:
+        skip = {d for d in set(pb) & set(sb)
+                if listed_defect(defects, pn, sfx, d, t) or listed_defect(defects, sn, sfx, d, t)}
+        for d, f, who in vendor_shifts(pb, sb, skip):
+            if _split_like(f):
+                continue
+            hit = _near(listed, d)
+            if hit:
+                if hit[1] is not None and abs(f / hit[1] - 1) > 0.01:
+                    say("{}: the vendors' closes shift by {:.4f} at {}, where {} is listed with a factor of "
+                        "{:.4f}".format(t, f, d, hit[2], hit[1]), "warning")
+                continue
+            adj, other = (pn, sn) if who == "primary" else (sn, pn)
+            out.append(("H4 {} {}".format(t, d),
+                        "H4 corporate action on {} that no register lists: {} adjusts the bars before it by "
+                        "{:.4f} and {} does not (a rights issue goes in data/registries/rights_issues.json, "
+                        "any other under its reviewed other actions)".format(d, adj, f, other)))
+    return out
+
+
 def load_acks():
     try:
         a = json.loads(ACKS.read_text())
@@ -343,12 +501,16 @@ def check(tickers):
     defects = load_defects()
     from history_gaps import exchange_from_doc
     off, owners, thin, left_out, due = {}, {}, {}, {}, {}
+    actions = known_actions()
     for t in tickers:
         p = hist_path(t)
         if not p.exists():
             say("{}: no stored history".format(t))
             continue
         h = json.loads(p.read_text())
+        # The vendors' basis: the store carries rights_adjustments.py's adjustments, and
+        # the vendors' bars do not (or carry their own), so the comparison undoes them.
+        h = dict(h, series=ra.raw_series(h))
         pn, pb, sn, sb = sources(h)
         if not pb:
             say("{}: {} returned nothing; not checked".format(t, pn), "warning")
@@ -374,6 +536,12 @@ def check(tickers):
                 v = pn if side == "primary" else sn
                 th[v] = th.get(v, 0) + 1
         findings = []
+        for key, msg in unlisted_actions(t, h, pn, pb, sn, sb, actions, defects):
+            if key in acks:
+                say("{}: {}: acknowledged until {} ({})".format(t, msg, acks[key].get("until"),
+                                                                acks[key].get("reason", "")))
+            else:
+                findings.append(msg)
         for d, pct, vendor in r["shifts"]:
             if vendor:
                 say("{}: {} shifts by {:+.1f}% on {} where the stored history agrees with {}; "
