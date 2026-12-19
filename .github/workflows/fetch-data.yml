@@ -210,9 +210,14 @@ jobs:
       # traded that day, checking each once. A repaired bar restates the Public Equities
       # index on its day, under the correction note of 18 December 2026. A fault here never
       # stops the publication; the last step fails the run instead. Counts only.
+      # An episode whose replacement is FSC (the Korea Exchange's closes, from data.go.kr) needs
+      # the repository secret DATA_GO_KR_SERVICE_KEY; while it is unset, that episode is refused
+      # with the reason in the log and nothing is fetched.
       - name: Repair listed vendor episodes in the price history
         id: vendor_defects
         continue-on-error: true
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         run: python scripts/run_step.py -- python scripts/repair_vendor_defects.py --apply
 
       # Missing sessions anywhere in the stored history (scripts/history_gaps.py): the 45-day
