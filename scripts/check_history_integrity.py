@@ -591,14 +591,31 @@ def check(tickers):
     return failed
 
 
-def aligned_agreement(prim, sec, skip=()):
+def on_corporate_action_route(t):
+    """Whether the ticker is on data/registries/corporate_action_route.json: MarketStack misses one
+    of its corporate actions (a bonus or scrip issue, a rights issue), so MarketStack's closes sit on
+    another basis before it, by a constant factor."""
+    try:
+        route = json.loads((ROOT / "data" / "registries" / "corporate_action_route.json").read_text())
+    except (OSError, ValueError):
+        return False
+    return t in (route.get("tickers") or {})
+
+
+def aligned_agreement(prim, sec, skip=(), scaled=False):
     """Share of the primary's bars within FAR_BP of the second vendor's, month by month at the
     best of three alignments: the same date, or the second vendor's bar one calendar day
     earlier or later. A vendor that keys a market's bars a day off its sessions for part of
     the year (MarketStack's ASX bars in Australian daylight time) then still confirms the
     rebuild. skip: days inside a listed episode of the second vendor at this history
     (vendor_defects.json), whose bars are shown to be wrong and can neither confirm nor refute
-    the source. Returns (share or None, {month: lag in days} for the months that needed one)."""
+    the source. scaled: each month's comparison is taken after the month's median ratio of the two
+    closes, for a history on the corporate-action route, whose second vendor sits on another basis
+    before a corporate action it misses (Advantech, 19 December 2026: 60% at the same level, the
+    ratio stepping once). Within the month a wrong close still counts against the source; only a
+    constant factor is set aside, and never across the whole history or for any other history (the
+    half-price MarketStack bars of Ibiden, 2025, are a defect, not a basis).
+    Returns (share or None, {month: lag in days} for the months that needed one)."""
     from datetime import timedelta
     by_month = {}
     for d in prim:
@@ -610,12 +627,14 @@ def aligned_agreement(prim, sec, skip=()):
     for m, ds in sorted(by_month.items()):
         best = None
         for lag in (0, -1, 1):
-            k = n = 0
+            logs = []
             for d in ds:
                 s = (date.fromisoformat(d) + timedelta(days=lag)).isoformat()
                 if s in sec and sec[s].get("close") and prim[d].get("close"):
-                    n += 1
-                    k += abs(math.log(float(sec[s]["close"]) / float(prim[d]["close"]))) * 1e4 <= FAR_BP
+                    logs.append(math.log(float(sec[s]["close"]) / float(prim[d]["close"])))
+            mid = sorted(logs)[len(logs) // 2] if scaled and logs else 0.0
+            n = len(logs)
+            k = sum(abs(x - mid) * 1e4 <= FAR_BP for x in logs)
             if n and (best is None or k / n > best[0] + 1e-9):
                 best = (k / n, k, n, lag)
         if best:
@@ -704,12 +723,14 @@ def rebuild(tickers, apply):
             else:
                 splitlike.append(d)
         agree, lagged = None, {}
-        listed = set()
+        listed, scaled = set(), False
         if sb:
             defects = load_defects()
             sfx = exchange_from_doc(t, h)
             listed = {r["date"] for r in new if listed_defect(defects, sn, sfx, r["date"], t)}
-            agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new if r["date"] in pb}, sb, listed)
+            scaled = on_corporate_action_route(t)
+            agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new if r["date"] in pb}, sb,
+                                              listed, scaled)
         changed = sum(1 for r in new if r["date"] in old and old[r["date"]].get("close")
                       and abs(math.log(r["close"] / old[r["date"]]["close"])) * 1e4 > FAR_BP)
         dropped = len(set(old) - {r["date"] for r in new})
@@ -723,7 +744,8 @@ def rebuild(tickers, apply):
                     splitlike[:5] or "none", moves[:5]),
                 sn, "{:.0%}".format(agree) if agree is not None else "n/a",
                 lag_note(sn, lagged) + (" ({} days of {}'s listed defects left out)".format(len(listed), sn)
-                                        if listed else ""),
+                                        if listed else "")
+                + (" (month by month at its median ratio: corporate-action route)" if scaled else ""),
                 ("written" if apply else "dry run") if good else "NOT written"),
             None if good else "error")
         if good and apply:

@@ -82,6 +82,7 @@ GRID_MULT = (1, 2, 3, 4, 5, 10)        # a split or bonus issue the source adjus
 GRID_TOL = 0.002                       # in price steps
 DERIVE_SHARE = 0.95
 DERIVE_MIN = 20
+YAHOO_RANGE = "full"                   # 10 years: every Yahoo fetch must reach the first stored bar
 
 
 def _bp(a, b):
@@ -127,8 +128,10 @@ def _native_closes(h):
                 for r in apply_split_adjustment(rows, sym) if r.get("close")}
     if h.get("yahoo_symbol"):
         from fetch_yahoo import fetch_yahoo_daily
-        # Keyed by UTC date, as the stored bars this one-off explains were keyed.
-        data = fetch_yahoo_daily(h["yahoo_symbol"], output_size="5y", local_dates=False)
+        # Keyed by UTC date, as the stored bars this one-off explains were keyed. The full range
+        # (10 years): a five-year fetch starts after the first stored bars (2021-05-07), and on
+        # 19 December 2026 left every bar before 20 December 2021 without a candidate.
+        data = fetch_yahoo_daily(h["yahoo_symbol"], output_size=YAHOO_RANGE, local_dates=False)
         return {d: float(b["close"]) for d, b in data["series"].items() if b.get("close")}
     return {}
 
@@ -145,7 +148,7 @@ def _second_natives(h):
         if not ys:
             return {}
         from fetch_yahoo import fetch_yahoo_daily
-        data = fetch_yahoo_daily(ys, output_size="5y", local_dates=True)
+        data = fetch_yahoo_daily(ys, output_size=YAHOO_RANGE, local_dates=True)
         return {d: float(b["close"]) for d, b in data["series"].items() if b.get("close")}
     sym, _ver = _ms(h)
     if not sym:
@@ -209,7 +212,7 @@ def _yahoo_fx_utc(ccy):
     if ccy not in _YAHOO_FX:
         try:
             from fetch_yahoo import fetch_yahoo_daily
-            s = fetch_yahoo_daily("{}USD=X".format(ccy), output_size="5y", local_dates=False)["series"]
+            s = fetch_yahoo_daily("{}USD=X".format(ccy), output_size=YAHOO_RANGE, local_dates=False)["series"]
             _YAHOO_FX[ccy] = {d: b["close"] for d, b in s.items() if b.get("close")}
         except Exception:
             _YAHOO_FX[ccy] = {}
@@ -232,6 +235,7 @@ def backfill_native(h, path):
     except Exception:
         return Counter({"fetch_failed": 1})
     yfx = _yahoo_fx_utc(major)
+    first = min(native) if native else ""
 
     def candidates(d):
         out = []
@@ -253,6 +257,8 @@ def backfill_native(h, path):
         d, u, n = bar.get("date"), bar.get("close"), native.get(bar.get("date"))
         if not (d and u and n):
             out["no_fetch"] += 1
+            if d and native and d < first:
+                out["before_fetch"] += 1            # older than the fetch reached
             continue
         todo.append((bar, d, u, n))
     loose = [any(_bp(u, (n / div) * r) <= TOL_BP for r in candidates(d)) for bar, d, u, n in todo]
@@ -322,6 +328,7 @@ def derive_natives(series, ccy, candidates):
     if len(bars) < DERIVE_MIN:
         out["not_derived"] += len(bars)
         return out
+    unrated = Counter()
     for name, rate in candidates:
         hits = []
         for b in bars:
@@ -329,6 +336,8 @@ def derive_natives(series, ccy, candidates):
                 r = rate(b["date"])
             except cc.CurrencyError:
                 r = None
+            if not r:
+                unrated[name] += 1
             if r:
                 n = b["close"] * div / r
                 if on_grid(n, unit):
@@ -341,6 +350,11 @@ def derive_natives(series, ccy, candidates):
             out["off_grid"] += len(bars) - len(hits)
             return out
     out["not_derived"] += len(bars)
+    # A bar a candidate has no rate for (a rate series that starts after it) is not judged at that
+    # rate: on 19 December 2026 Yahoo's former rate, fetched over five years, began after the 2021
+    # bars. Counted per candidate, so the summary shows it.
+    for name, n in unrated.items():
+        out["no_rate_" + name] += n
     return out
 
 
@@ -353,6 +367,7 @@ def main():
     cc.refresh_all(fetcher=fetch_fx_daily)
     per_ccy = Counter()
     totals = Counter()
+    by_year, by_file = Counter(), Counter()
     for path in sorted(HISTORY_DIR.glob("*.json")):
         try:
             h = json.loads(path.read_text())
@@ -387,6 +402,10 @@ def main():
         totals["bars_without_native"] += missing
         per_ccy[(cc.MINOR_UNIT.get(ccy, (ccy,))[0], "changed")] += changed
         per_ccy[(cc.MINOR_UNIT.get(ccy, (ccy,))[0], "without")] += missing
+        for bar in h.get("series", []):
+            if bar.get("native_close") is None:
+                by_year[(cc.MINOR_UNIT.get(ccy, (ccy,))[0], str(bar.get("date", ""))[:4])] += 1
+                by_file[h.get("ticker") or path.stem] += 1
         if (changed or dirty) and not a.check:
             path.write_text(json.dumps(h, indent=2))
     print("convert_history_fx: {} non-US histories; {} bars carry a native close, {} rewritten at "
@@ -395,10 +414,11 @@ def main():
               totals["bars_without_native"]))
     if a.backfill_native:
         print("  backfill: {} recorded, {} unexplained (left as stored), {} with no fetched "
-              "native close, {} files whose fetch failed, {} files matched strictly".format(
+              "native close ({} older than the fetch reached), {} files whose fetch failed, {} files "
+              "matched strictly".format(
                   totals["backfill_recorded"], totals["backfill_unexplained"],
-                  totals["backfill_no_fetch"], totals["backfill_fetch_failed"],
-                  totals["backfill_noisy_files"]))
+                  totals["backfill_no_fetch"], totals["backfill_before_fetch"],
+                  totals["backfill_fetch_failed"], totals["backfill_noisy_files"]))
         print("  backfill: anchored on their neighbours' basis, {} from the own source (the other vendor "
               "agreeing), {} from the other vendor; {} left without a native close; {} files whose "
               "second fetch failed".format(
@@ -406,12 +426,17 @@ def main():
                   totals["backfill_unanchored"], totals["backfill_second_fetch_failed"]))
     print("  derived from the stored US dollar close on the exchange's price grid: {} at the reference "
           "rate, {} at Yahoo's former rate; {} off the grid in those histories and {} in histories no "
-          "candidate explains, left as stored".format(
+          "candidate explains, left as stored ({} of them before Yahoo's former rate begins)".format(
               totals["derive_derived_reference"], totals["derive_derived_yahoo-utc"],
-              totals["derive_off_grid"], totals["derive_not_derived"]))
+              totals["derive_off_grid"], totals["derive_not_derived"], totals["derive_no_rate_yahoo-utc"]))
     ccys = sorted({c for c, _ in per_ccy})
     print("  by currency, rewritten / without a native close: " + ", ".join(
         "{} {}/{}".format(c, per_ccy[(c, "changed")], per_ccy[(c, "without")]) for c in ccys))
+    if by_year:
+        print("  without a native close, by currency and year: " + ", ".join(
+            "{} {} {}".format(c, y, n) for (c, y), n in sorted(by_year.items())))
+        print("  without a native close, the most by history: " + ", ".join(
+            "{} {}".format(t, n) for t, n in by_file.most_common(15)))
     if totals["currency_error"]:
         sys.exit(1)
 
