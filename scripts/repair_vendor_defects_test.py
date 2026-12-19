@@ -174,6 +174,10 @@ class RepairTest(unittest.TestCase):
             self.assertTrue(set(d["exchanges"]) <= set(hg.CALENDAR_BY_SUFFIX))
             self.assertLessEqual(d["from"], d["to"])
             self.assertIn(d["vendor"], ("MarketStack", "Yahoo"))
+            self.assertIn(d.get("replacement", "Yahoo"), ("Yahoo", "MarketStack", "FSC"))
+            if d.get("replacement") == "FSC":    # the Korea Exchange's closes: Seoul listings only
+                self.assertEqual(d["exchanges"], ["KS"])
+                self.assertTrue(d.get("tickers"))
             self.assertTrue(isinstance(d.get("tickers", []), list))
             self.assertTrue(d.get("reason") and d.get("evidence") and d.get("decided"))
 
@@ -396,6 +400,122 @@ class MarketStackReplacementTest(unittest.TestCase):
         r = rv.run(self.dir, [d], self.Src(yahoo_rows(self.days)), ["1590 TT"], {"1590 TT": "Taiwan"},
                    lambda t: "Yahoo", True)["yahoo-test"]
         self.assertEqual(r["refused"], [("1590 TT", "unknown replacement 'EODHD'")])
+
+
+
+def kprice(i):
+    return 700.0 + (i % 9) * 15.0        # session-to-session moves of 2% and more
+
+
+class FSCReplacementTest(unittest.TestCase):
+    """The KOSPI placeholders of early 2022 and early 2023, which Yahoo and MarketStack carry
+    alike, are repaired from the Korea Exchange's own closes (fsc_stock_prices.py), and only
+    once the key is set."""
+    DEFECT = {"id": "yahoo-kospi-test", "vendor": "Yahoo", "exchanges": ["KS"], "tickers": ["005930 KS"],
+              "from": "2022-01-01", "to": "2022-03-31", "replacement": "FSC"}
+    BASIS = 0.98      # the stored (vendor-adjusted) native closes against the exchange's unadjusted ones
+
+    class Src:
+        def __init__(self, rows):
+            self.rows, self.asked, self.yahoo_calls = rows, [], 0
+
+        def yahoo_symbol(self, ticker, country):
+            raise AssertionError("an episode replaced from FSC must not ask Yahoo")
+
+        def yahoo(self, ysym, a, today):
+            raise AssertionError("an episode replaced from FSC must not ask Yahoo")
+
+        def fsc(self, code, a, b):
+            self.asked.append((code, a.isoformat(), b.isoformat()))
+            return [r for r in self.rows if a.isoformat() <= r["date"] <= b.isoformat()]
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.days = sorted(hg.calendar_sessions("XKRX", date(2021, 9, 1), date(2022, 7, 29)))
+        span = [d for d in self.days if "2022-01-01" <= d <= "2022-03-31"]
+        self.placeholders = set(span[5::4])
+        series, prev = [], None
+        for i, d in enumerate(self.days):
+            n = kprice(i) * self.BASIS
+            if d in self.placeholders and prev:
+                bar = dict(prev, date=d, volume=0)         # the previous close repeated, no volume
+            else:
+                bar = {"date": d, "open": n * RATE, "high": n * RATE, "low": n * RATE, "close": n * RATE,
+                       "volume": 1000 + i, "native_close": n}
+            series.append(bar)
+            prev = bar
+        with open(os.path.join(self.dir, "005930_KS.json"), "w") as f:
+            json.dump({"ticker": "005930 KS", "yahoo_symbol": "005930.KS", "native_currency": "KRW",
+                       "series": series}, f)
+        self.exchange = [{"date": d, "open": None, "high": kprice(i) * RATE, "low": kprice(i) * RATE,
+                          "close": kprice(i) * RATE, "volume": 5000 + i, "native_close": kprice(i)}
+                         for i, d in enumerate(self.days)]
+        self.env = os.environ.get("DATA_GO_KR_SERVICE_KEY")
+
+    def tearDown(self):
+        if self.env is None:
+            os.environ.pop("DATA_GO_KR_SERVICE_KEY", None)
+        else:
+            os.environ["DATA_GO_KR_SERVICE_KEY"] = self.env
+
+    def doc(self):
+        with open(os.path.join(self.dir, "005930_KS.json")) as f:
+            return json.load(f)
+
+    def go(self, src, owner="Yahoo", defect=None):
+        d = defect or self.DEFECT
+        return rv.run(self.dir, [d], src, ["005930 KS"], {"005930 KS": "South Korea"}, lambda t: owner,
+                      True, {"005930 KS"})[d["id"]]
+
+    def test_refused_with_the_reason_and_no_call_until_the_key_is_set(self):
+        os.environ.pop("DATA_GO_KR_SERVICE_KEY", None)
+        src = self.Src(self.exchange)
+        r = self.go(src)
+        self.assertEqual(r["refused"], [("005930 KS", rv_fsc().NO_KEY)])
+        self.assertEqual(src.asked, [])
+        self.assertNotIn("vendor_defect_repairs", self.doc())
+
+    def test_an_empty_secret_counts_as_unset(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY"] = ""
+        r = self.go(self.Src(self.exchange))
+        self.assertEqual(len(r["refused"]), 1)
+
+    def test_repairs_the_placeholders_on_the_stored_basis(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY"] = "fixture-key"
+        src = self.Src(self.exchange)
+        r = self.go(src)
+        self.assertEqual((len(r["repaired"]), len(r["refused"]), r["changed"]), (1, 0, len(self.placeholders)))
+        self.assertEqual(src.asked, [("005930", "2021-10-03", "2022-06-29")])   # the span and its basis windows
+        doc = self.doc()
+        self.assertEqual(doc["vendor_defect_repairs"]["yahoo-kospi-test"]["source"], "FSC")
+        for i, x in enumerate(doc["series"]):
+            if "2022-01-01" <= x["date"] <= "2022-03-31":
+                self.assertAlmostEqual(x["native_close"], kprice(i) * self.BASIS)
+                self.assertEqual(x["_source"], "repair:yahoo-kospi-test")
+            else:
+                self.assertNotIn("_source", x)
+        again = self.go(src)
+        self.assertEqual((again["already"], len(src.asked)), (1, 1))          # no call once repaired
+
+    def test_the_marketstack_twin_repairs_nothing(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY"] = "fixture-key"
+        src = self.Src(self.exchange)
+        twin = dict(self.DEFECT, id="marketstack-kospi-test", vendor="MarketStack")
+        r = self.go(src, owner="Yahoo", defect=twin)
+        self.assertEqual((len(r["repaired"]), src.asked), (0, []))
+
+    def test_refuses_a_basis_that_moves_across_the_span(self):
+        os.environ["DATA_GO_KR_SERVICE_KEY"] = "fixture-key"
+        moved = [dict(x, native_close=x["native_close"] * (0.5 if x["date"] > "2022-03-31" else 1.0))
+                 for x in self.exchange]                 # an unrepaired corporate action after the span
+        r = self.go(self.Src(moved))
+        self.assertEqual(len(r["refused"]), 1)
+        self.assertNotIn("vendor_defect_repairs", self.doc())
+
+
+def rv_fsc():
+    import fsc_stock_prices
+    return fsc_stock_prices
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
   "_meta": {
     "purpose": "Spans in which a vendor delivered wrong closes, not only missing ones, for scripts/repair_vendor_defects.py to replace on every run: every stored bar in the span of a history that vendor owns, on a listed exchange, is replaced by the replacement source's bar on the stored basis, and the sessions the store lacks are added. Hand-maintained and reviewed: add an episode only with its evidence (an independent check of the vendor's closes against the exchange's own), and keep the span to the months the evidence covers. The script refuses a history whose basis either side of the span disagrees, so a split or venue change is never papered over.",
     "updated": "2026-12-19",
-    "fields": "id, vendor (history_owner.py's name), exchanges (history_gaps.py suffixes), tickers (optional: the registry ids an episode confined to named listings covers), from and to (ISO), replacement, kind (optional: stale_repeats), reason, evidence, decided"
+    "fields": "id, vendor (history_owner.py's name), exchanges (history_gaps.py suffixes), tickers (optional: the registry ids an episode confined to named listings covers), from and to (ISO), replacement (Yahoo, MarketStack, or FSC: the Korea Exchange's closes from data.go.kr), kind (optional: stale_repeats), reason, evidence, decided"
   },
   "defects": [
     {
@@ -38,6 +38,54 @@
       "replacement": "MarketStack",
       "reason": "Yahoo's KOSDAQ bars (.KQ) in January and February 2023 carry a token volume and the previous session's close on sessions the exchange traded in full. MarketStack's KOSDAQ closes match the exchange's on every session of these months.",
       "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), after the weekly check failed its H3 on KS for February 2023: of the 11 days flagged at the four KOSDAQ members, Daum Finance's KRX closes matched MarketStack's on all 11 and Yahoo's on none, with Yahoo's volume on those days a few per cent of MarketStack's at most, and Naver Finance's daily closes agreed. In February MarketStack's daily returns matched Naver's on every session at the six KOSDAQ histories in the store, Yahoo's on 80 of 120; Naver shows one or two more such Yahoo days in January at each Yahoo-owned KOSDAQ history and none at the MarketStack-owned. The entry repairs the two Yahoo owns from MarketStack (Intellian, on the corporate-action route, is not listed); the KOSPI placeholders of the same days are shared by both vendors and are not listed.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "yahoo-kospi-2022-01",
+      "vendor": "Yahoo",
+      "exchanges": ["KS"],
+      "tickers": ["000660 KS", "005930 KS", "012450 KS"],
+      "from": "2022-01-01",
+      "to": "2022-03-31",
+      "replacement": "FSC",
+      "reason": "Yahoo's KOSPI bars (.KS) in January to March 2022 repeat the previous session's close with no or a token volume on sessions the exchange traded in full, at the three KOSPI histories Yahoo owns. MarketStack's KOSPI bars carry the same placeholders, so the replacement is the Korea Exchange's own closes, published by the Financial Services Commission on data.go.kr (dataset 15094808) and fetched with the key in DATA_GO_KR_SERVICE_KEY; until the key is set the episode is refused and the stored bars stay.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), with Daum Finance's and Naver Finance's KRX closes as the reference: Yahoo's KOSPI bars (.KS) carry the placeholders of its KOSDAQ episodes on the same days (the previous session's close repeated with no or a token volume on sessions the exchange traded in full), and MarketStack's KOSPI bars are identical to Yahoo's, placeholders and volumes included. 17 to 23 stored closes at each of SK hynix, Samsung Electronics and Hanwha Aerospace in these months differ from the exchange's (for Samsung Electronics and SK hynix, 15 each against Daum in February and March 2022 and February 2023). Neither vendor can repair them and the weekly check cannot see them, as the two agree; the replacement is the exchange's own closes as the Financial Services Commission publishes them.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "yahoo-kospi-2023-01",
+      "vendor": "Yahoo",
+      "exchanges": ["KS"],
+      "tickers": ["000660 KS", "005930 KS", "012450 KS"],
+      "from": "2023-01-01",
+      "to": "2023-02-28",
+      "replacement": "FSC",
+      "reason": "Yahoo's KOSPI bars (.KS) in January and February 2023 repeat the previous session's close with no or a token volume on sessions the exchange traded in full, at the three KOSPI histories Yahoo owns. MarketStack's KOSPI bars carry the same placeholders, so the replacement is the Korea Exchange's own closes, published by the Financial Services Commission on data.go.kr (dataset 15094808) and fetched with the key in DATA_GO_KR_SERVICE_KEY; until the key is set the episode is refused and the stored bars stay.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), with Daum Finance's and Naver Finance's KRX closes as the reference: Yahoo's KOSPI bars (.KS) carry the placeholders of its KOSDAQ episodes on the same days (the previous session's close repeated with no or a token volume on sessions the exchange traded in full), and MarketStack's KOSPI bars are identical to Yahoo's, placeholders and volumes included. 17 to 23 stored closes at each of SK hynix, Samsung Electronics and Hanwha Aerospace in these months differ from the exchange's (for Samsung Electronics and SK hynix, 15 each against Daum in February and March 2022 and February 2023). Neither vendor can repair them and the weekly check cannot see them, as the two agree; the replacement is the exchange's own closes as the Financial Services Commission publishes them.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "marketstack-kospi-2022-01",
+      "vendor": "MarketStack",
+      "exchanges": ["KS"],
+      "tickers": ["000660 KS", "005930 KS", "012450 KS"],
+      "from": "2022-01-01",
+      "to": "2022-03-31",
+      "replacement": "FSC",
+      "reason": "MarketStack's KOSPI bars in January to March 2022 copy Yahoo's placeholders (yahoo-kospi-2022-01). MarketStack owns none of these histories, so nothing is repaired under this entry; it is listed so that, once the stored closes are the exchange's, the weekly check's H3 leaves out MarketStack's disagreement with them on these days and reports it against MarketStack.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), with Daum Finance's and Naver Finance's KRX closes as the reference: Yahoo's KOSPI bars (.KS) carry the placeholders of its KOSDAQ episodes on the same days (the previous session's close repeated with no or a token volume on sessions the exchange traded in full), and MarketStack's KOSPI bars are identical to Yahoo's, placeholders and volumes included. 17 to 23 stored closes at each of SK hynix, Samsung Electronics and Hanwha Aerospace in these months differ from the exchange's (for Samsung Electronics and SK hynix, 15 each against Daum in February and March 2022 and February 2023). Neither vendor can repair them and the weekly check cannot see them, as the two agree; the replacement is the exchange's own closes as the Financial Services Commission publishes them.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "marketstack-kospi-2023-01",
+      "vendor": "MarketStack",
+      "exchanges": ["KS"],
+      "tickers": ["000660 KS", "005930 KS", "012450 KS"],
+      "from": "2023-01-01",
+      "to": "2023-02-28",
+      "replacement": "FSC",
+      "reason": "MarketStack's KOSPI bars in January and February 2023 copy Yahoo's placeholders (yahoo-kospi-2023-01). MarketStack owns none of these histories, so nothing is repaired under this entry; it is listed so that, once the stored closes are the exchange's, the weekly check's H3 leaves out MarketStack's disagreement with them on these days and reports it against MarketStack.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), with Daum Finance's and Naver Finance's KRX closes as the reference: Yahoo's KOSPI bars (.KS) carry the placeholders of its KOSDAQ episodes on the same days (the previous session's close repeated with no or a token volume on sessions the exchange traded in full), and MarketStack's KOSPI bars are identical to Yahoo's, placeholders and volumes included. 17 to 23 stored closes at each of SK hynix, Samsung Electronics and Hanwha Aerospace in these months differ from the exchange's (for Samsung Electronics and SK hynix, 15 each against Daum in February and March 2022 and February 2023). Neither vendor can repair them and the weekly check cannot see them, as the two agree; the replacement is the exchange's own closes as the Financial Services Commission publishes them.",
       "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
     },
     {
