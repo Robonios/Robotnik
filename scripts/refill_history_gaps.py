@@ -158,10 +158,12 @@ def _diagnose(stored, got, field, days):
     return "noise", None
 
 
-def merge(series, fetched, want, source):
+def merge(series, fetched, want, source, skip=()):
     """(new series, dates added, status). series: the stored rows; fetched: the source's rows
     in USD with native_close over the padded window; want: the missing ISO dates. status is
-    "ok", "nothing" (the source has none of them) or why the window is skipped.
+    "ok", "nothing" (the source has none of them) or why the window is skipped. skip: days the
+    source is listed as wrong on at this history (vendor_defects.json): its bars there neither
+    set the basis nor fill a hole.
 
     The basis is set in the listing's own currency wherever it can be: on the common days whose
     stored and fetched bars both carry a native close, when they are at least half the common
@@ -171,7 +173,8 @@ def merge(series, fetched, want, source):
     closes decide. The tolerance is the same either way."""
     stored = {str(r["date"])[:10]: r for r in series if r.get("date")}
     got = {str(r["date"])[:10]: r for r in fetched
-           if r.get("date") and isinstance(r.get("close"), (int, float)) and r["close"] > 0}
+           if r.get("date") and isinstance(r.get("close"), (int, float)) and r["close"] > 0
+           and str(r["date"])[:10] not in skip}
     add = [d for d in want if d in got and d not in stored]
     if not add:
         return series, [], "nothing"
@@ -288,6 +291,14 @@ class Sources:
         sym, ver, supported = self.ms.route_for_ticker(ticker, country)
         return (sym, ver) if supported and ticker not in self.ca_route else None
 
+    def verified_marketstack(self, ticker, country):
+        """MarketStack's verified route for the ticker (marketstack_symbols.json), or None, whether
+        or not the corporate-action route keeps MarketStack out of the refill (own_marketstack):
+        for repair_vendor_defects.py, which sets the replacement's basis on the bars around a span
+        and refuses a step across it."""
+        sym, ver, supported = self.ms.route_for_ticker(ticker, country)
+        return (sym, ver) if supported else None
+
     def marketstack(self, ticker, country, route, a, b):
         sym, ver = route
         ms, cc = self.ms, self.cc
@@ -347,12 +358,14 @@ class Sources:
 
 
 def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET, yahoo_budget=YAHOO_BUDGET,
-        sessions=None):
+        sessions=None, defects=None):
     """Try each planned window within the budgets. Updates the history files and the register's
     entries. sessions: {exchange suffix: ISO sessions} from the census; a window whose stored
     bars fall on STRAY_LIMIT or more closed days is a date-keying fault and is not refilled.
     Returns counts."""
     t_iso = today.isoformat()
+    from repair_vendor_defects import listed_days, load_defects
+    defects = load_defects() if defects is None else defects
     filled, by_source, tried, left = 0, {}, 0, 0
     skipped, names = [], set()
     docs = {}
@@ -416,7 +429,8 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
                     raise
                 outcome.append("{} failed ({})".format(name, type(ex).__name__))
                 continue
-            series, added, status = merge(doc.get("series") or [], rows, remaining, name)
+            skip = listed_days(defects, name, hg.exchange_from_doc(ticker, doc), ticker, wa.isoformat(), wb.isoformat())
+            series, added, status = merge(doc.get("series") or [], rows, remaining, name, skip)
             if status == "ok":
                 doc["series"] = series
                 filled += len(added)

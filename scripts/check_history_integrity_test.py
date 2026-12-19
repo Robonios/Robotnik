@@ -114,6 +114,41 @@ class RebuildKeepsConfirmedSessionsTest(unittest.TestCase):
             self.assertEqual(self.dates(), [d for d in DS if d != DS[10]])
 
 
+class RebuildListedSecondVendorDefectTest(unittest.TestCase):
+    """The second vendor's bars inside one of its listed episodes at the history neither confirm
+    nor refute the rebuild (MarketStack's Ibiden bars of May to December 2025 at half the
+    exchange's split-adjusted closes, its zero-volume RTX bars of 2026)."""
+
+    def setUp(self):
+        self.sec = dict(vendor())
+        for d in DS[5:10]:
+            self.sec[d] = dict(self.sec[d], close=self.sec[d]["close"] * 0.85, volume=0)
+        self.case = RebuildMoveTest()
+        self.orig = chi.load_defects
+
+    def tearDown(self):
+        chi.load_defects = self.orig
+
+    def test_unlisted_the_wrong_bars_refuse_the_rebuild(self):
+        chi.load_defects = lambda: []
+        ok, msg = self.case.run_rebuild(vendor(), self.sec)
+        self.assertFalse(ok, msg)
+        self.assertIn("agreement with Yahoo 80%", msg)
+
+    def test_listed_they_are_left_out(self):
+        chi.load_defects = lambda: [{"id": "yahoo-x", "vendor": "Yahoo", "exchanges": ["US"], "tickers": ["SPIR"],
+                                     "from": DS[5], "to": DS[9], "replacement": "MarketStack"}]
+        ok, msg = self.case.run_rebuild(vendor(), self.sec)
+        self.assertTrue(ok, msg)
+        self.assertIn("agreement with Yahoo 100% (5 days of Yahoo's listed defects left out)", msg)
+
+    def test_an_episode_of_the_primary_or_another_ticker_does_not_count(self):
+        for x in ({"vendor": "MarketStack", "tickers": ["SPIR"]}, {"vendor": "Yahoo", "tickers": ["RTX"]}):
+            chi.load_defects = lambda x=x: [dict(x, id="x", exchanges=["US"], **{"from": DS[5], "to": DS[9]})]
+            ok, msg = self.case.run_rebuild(vendor(), self.sec)
+            self.assertFalse(ok, msg)
+
+
 class TwoOwnersTest(unittest.TestCase):
     def setUp(self):
         import marketstack_client as ms

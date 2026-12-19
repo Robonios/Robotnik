@@ -105,14 +105,34 @@ def _native(r, usd):
     return r.get("close") if usd and _num(r.get("close")) else None
 
 
-def basis(stored, got, a, b, usd=False):
+def listed_days(defects, vendor, suffix, ticker, lo, hi):
+    """The ISO dates in [lo, hi] inside a listed episode of `vendor` at this history (an episode
+    on its exchange, and where the episode names tickers, naming it), stale_repeats episodes
+    aside: the days that vendor's bars are shown to be wrong on."""
+    out = set()
+    for x in defects:
+        if x.get("vendor") != vendor or x.get("kind") == "stale_repeats" \
+                or suffix not in (x.get("exchanges") or []) \
+                or (x.get("tickers") and ticker not in x["tickers"]):
+            continue
+        d, end = date.fromisoformat(max(lo, x.get("from", lo))), date.fromisoformat(min(hi, x.get("to", hi)))
+        while d <= end:
+            out.add(d.isoformat())
+            d += timedelta(days=1)
+    return out
+
+
+def basis(stored, got, a, b, usd=False, skip=()):
     """(factor, None) or (None, why): the native basis of the replacement against the stored bars
     on the BASIS_DAYS either side of the span [a, b] (ISO dates). usd: the listing is quoted in US
-    dollars, so a bar's close is its native close."""
+    dollars, so a bar's close is its native close. skip: days the replacement is listed as wrong
+    on (listed_days), which cannot set a basis."""
     lo = (date.fromisoformat(a) - timedelta(days=BASIS_DAYS)).isoformat()
     hi = (date.fromisoformat(b) + timedelta(days=BASIS_DAYS)).isoformat()
     sides = {"before": [], "after": []}
     for d, r in stored.items():
+        if d in skip:
+            continue
         g = got.get(d)
         rn, gn = _native(r, usd), (_native(g, usd) if g else None)
         if not (rn and gn):
@@ -137,15 +157,16 @@ def basis(stored, got, a, b, usd=False):
     return k, None
 
 
-def repair_series(series, got, a, b, sessions, k, tag, usd=False):
+def repair_series(series, got, a, b, sessions, k, tag, usd=False, skip=()):
     """(new series, replaced, changed, added, kept): every stored bar in [a, b] replaced by the
     replacement's on basis k, the replacement's bars added on sessions (a set of ISO dates, or None
     for no calendar) the store lacks. usd: a listing quoted in US dollars, whose bars carry no
-    native close, so none is written."""
+    native close, so none is written. skip: days the replacement is listed as wrong on, where the
+    stored bar is kept and none is added."""
     stored = {str(r.get("date"))[:10]: r for r in series if r.get("date")}
     replaced = changed = added = kept = 0
     for d in sorted(got):
-        if not (a <= d <= b):
+        if not (a <= d <= b) or d in skip:
             continue
         g = got[d]
         gn = _native(g, usd)
@@ -325,7 +346,10 @@ def replacement_bars(src, repl, t, country, a, b, today):
             return None, "no replacement symbol"
         return {r["date"]: r for r in src.yahoo(ysym, lo, today)}, None
     if repl == "MarketStack":
-        route = src.own_marketstack(t, country)
+        # The verified route, also for a history on the corporate-action route (Intellian): the
+        # route keeps MarketStack out of fetches that would mix its basis into the history, but
+        # the repair fixes the basis on the bars around the span and refuses a step across it.
+        route = src.verified_marketstack(t, country)
         if not route:
             return None, "no MarketStack route"
         hi = min(date.fromisoformat(b) + timedelta(days=BASIS_DAYS), today)
@@ -355,7 +379,7 @@ def fsc_bars(src, code, a, b):
 
 def run(history_dir, defects, src, tickers, countries, owner, apply, members=()):
     """Repair every due history. src: refill_history_gaps.Sources (yahoo_symbol, yahoo, and for an
-    episode whose replacement is MarketStack, own_marketstack and marketstack); owner: ticker ->
+    episode whose replacement is MarketStack, verified_marketstack and marketstack); owner: ticker ->
     vendor name. Returns {defect id: counts}."""
     out = {}
     today = date.today()
@@ -396,13 +420,17 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
                 continue
             stored = {str(r.get("date"))[:10]: r for r in series if r.get("date")}
             usd = is_usd(doc, t)
-            k, why = basis(stored, got, a, b, usd)
+            sfx = hg.exchange_from_doc(t, doc)
+            skip = listed_days(defects, repl, sfx, t,
+                               (date.fromisoformat(a) - timedelta(days=BASIS_DAYS)).isoformat(),
+                               (date.fromisoformat(b) + timedelta(days=BASIS_DAYS)).isoformat())
+            k, why = basis(stored, got, a, b, usd, skip)
             if k is None:
                 res["refused"].append((t, why))
                 continue
-            code = hg.CALENDAR_BY_SUFFIX.get(hg.exchange_from_doc(t, doc))
+            code = hg.CALENDAR_BY_SUFFIX.get(sfx)
             sessions = hg.calendar_sessions(code, date.fromisoformat(a), date.fromisoformat(b)) if code else None
-            new, replaced, changed, added, kept = repair_series(series, got, a, b, sessions, k, tag, usd)
+            new, replaced, changed, added, kept = repair_series(series, got, a, b, sessions, k, tag, usd, skip)
             res["repaired"].append((t, replaced, changed, added, kept))
             for key, v in (("replaced", replaced), ("changed", changed), ("added", added), ("kept", kept)):
                 res[key] += v

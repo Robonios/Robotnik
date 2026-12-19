@@ -120,6 +120,22 @@ class MergeTest(unittest.TestCase):
         self.assertIn(self.ds[13], status)                      # the date of the step
         self.assertEqual(rf.skip_kind(status), "step inside the window")
 
+    def test_the_sources_listed_wrong_days_neither_block_nor_fill(self):
+        # Robotis, September 2025: Yahoo's bars of the 18th and 22nd to 26th are wrong (listed
+        # as yahoo-robotis-2025-09); the hole of the 16th beside them is filled from the rest.
+        stored = [r for r in bars(self.ds) if r["date"] != self.hole]
+        fetched = bars(self.ds)
+        wrong = self.ds[14:19]
+        for r in fetched:
+            if r["date"] in wrong:
+                r["close"] *= 0.973
+                r["native_close"] *= 0.973
+        self.assertEqual(rf.merge(stored, fetched, [self.hole], "Yahoo")[1], [])
+        new, added, status = rf.merge(stored, fetched, [self.hole], "Yahoo", skip=set(wrong))
+        self.assertEqual((status, added), ("ok", [self.hole]))
+        hole2 = [r for r in stored if r["date"] != wrong[0]]
+        self.assertEqual(rf.merge(hole2, fetched, [wrong[0]], "Yahoo", skip=set(wrong))[2], "nothing")
+
     def test_scattered_disagreement_skips(self):
         stored = [r for r in bars(self.ds) if r["date"] != self.hole]
         fetched = bars(self.ds)
@@ -347,11 +363,16 @@ class PriceSymbolTest(unittest.TestCase):
         import fetch_market_caps as fmc
         reg = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "registries", "entity_registry.json")).read())
         reg = reg.get("entities", reg) if isinstance(reg, dict) else reg
+        import history_gaps as hg
         for k, v in fmc.YF_OVERRIDES.items():
             country = (reg.get(k) or {}).get("country") if isinstance(reg, dict) else None
             if "." not in v and country and country != "United States":
                 self.assertIn(k, fmc.YF_PRICE_OVERRIDES, k)
-                self.assertIn(".", fmc.YF_PRICE_OVERRIDES[k], k)
+                if hg.LISTED_ELSEWHERE.get(k) == "US":
+                    # Its own listing is the US line (Constellium, NYSE only since 2021).
+                    self.assertNotIn(".", fmc.YF_PRICE_OVERRIDES[k], k)
+                else:
+                    self.assertIn(".", fmc.YF_PRICE_OVERRIDES[k], k)
 
 
 if __name__ == "__main__":

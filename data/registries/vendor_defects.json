@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "purpose": "Spans in which a vendor delivered wrong closes, not only missing ones, for scripts/repair_vendor_defects.py to replace on every run: every stored bar in the span of a history that vendor owns, on a listed exchange, is replaced by the replacement source's bar on the stored basis, and the sessions the store lacks are added. Hand-maintained and reviewed: add an episode only with its evidence (an independent check of the vendor's closes against the exchange's own), and keep the span to the months the evidence covers. The script refuses a history whose basis either side of the span disagrees, so a split or venue change is never papered over.",
+    "purpose": "Spans in which a vendor delivered wrong closes, not only missing ones, for scripts/repair_vendor_defects.py to replace on every run: every stored bar in the span of a history that vendor owns, on a listed exchange, is replaced by the replacement source's bar on the stored basis, and the sessions the store lacks are added. Hand-maintained and reviewed: add an episode only with its evidence (an independent check of the vendor's closes against the exchange's own), and keep the span to the months the evidence covers. The script refuses a history whose basis either side of the span disagrees, so a split or venue change is never papered over. An episode at a history the listed vendor does not own repairs nothing there: it keeps that vendor's wrong bars out of the repair's and the refill's basis, out of what a refill writes, out of the rebuild's agreement with the second vendor (check_history_integrity.py) and out of the weekly check's episode count.",
     "updated": "2026-12-19",
     "fields": "id, vendor (history_owner.py's name), exchanges (history_gaps.py suffixes), tickers (optional: the registry ids an episode confined to named listings covers), from and to (ISO), replacement (Yahoo, MarketStack, or FSC: the Korea Exchange's closes from data.go.kr), kind (optional: stale_repeats), reason, evidence, decided"
   },
@@ -20,24 +20,24 @@
       "id": "yahoo-kosdaq-2022-01",
       "vendor": "Yahoo",
       "exchanges": ["KS"],
-      "tickers": ["090360 KS", "098460 KS", "108490 KS", "277810 KS", "388720 KS"],
+      "tickers": ["090360 KS", "098460 KS", "108490 KS", "189300 KS", "277810 KS", "388720 KS"],
       "from": "2022-01-01",
       "to": "2022-03-31",
       "replacement": "MarketStack",
       "reason": "Yahoo's KOSDAQ bars (.KQ) in January to March 2022 repeat the previous session's close with no volume on sessions the exchange traded in full. MarketStack's KOSDAQ closes match the exchange's on every session of these months.",
-      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), after the weekly check failed its H3 on KS for February and March 2022: of the 35 days flagged at the four KOSDAQ members (Robostar, Koh Young, Robotis, Rainbow Robotics), Daum Finance's KRX closes matched MarketStack's on all 35 and Yahoo's on none, and Naver Finance's daily closes agreed (for Robotis, whose basis differs, by daily returns). Over February and March MarketStack's daily returns matched Naver's on every session at the six KOSDAQ histories in the store, Yahoo's on 130 of 204; Naver shows one more such Yahoo day in January at each Yahoo-owned KOSDAQ history and none at the MarketStack-owned. The histories MarketStack owns hold MarketStack's closes, which are right; the entry repairs the two Yahoo owns (Robostar, Koh Young) from MarketStack. Intellian shows such Yahoo days too, but takes its history from Yahoo by the corporate-action route (MarketStack under-adjusts a corporate action there), so it is not listed. Yahoo's KOSPI bars (.KS) carry the same placeholders on the same days, and MarketStack's KOSPI bars are identical to Yahoo's, placeholders included, so neither vendor can repair those, and they are not listed.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), after the weekly check failed its H3 on KS for February and March 2022: of the 35 days flagged at the four KOSDAQ members (Robostar, Koh Young, Robotis, Rainbow Robotics), Daum Finance's KRX closes matched MarketStack's on all 35 and Yahoo's on none, and Naver Finance's daily closes agreed (for Robotis, whose basis differs, by daily returns). Over February and March MarketStack's daily returns matched Naver's on every session at the six KOSDAQ histories in the store, Yahoo's on 130 of 204; Naver shows one more such Yahoo day in January at each Yahoo-owned KOSDAQ history and none at the MarketStack-owned. The histories MarketStack owns hold MarketStack's closes, which are right; the entry repairs the two Yahoo owns (Robostar, Koh Young) from MarketStack. Intellian, which takes its history from Yahoo by the corporate-action route (MarketStack's closes miss an adjustment of May 2023, outside the span), was added on 19 December 2026 (temporary branch claude/diag-eu-20261219 of the private preview): Yahoo's bars repeat the previous close with no volume on eight of its sessions in January to March 2022 that the exchange traded in full, MarketStack's 189300.KQ closes matched Daum Finance's KRX closes on all 429 sessions of October 2021 to June 2023, and the repair, on the stored basis (a constant factor on both sides of the span), replaces 58 bars, 4 of them by more than 0.5%. Yahoo's KOSPI bars (.KS) carry the same placeholders on the same days, and MarketStack's KOSPI bars are identical to Yahoo's, placeholders included, so neither vendor can repair those, and they are not listed.",
       "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
     },
     {
       "id": "yahoo-kosdaq-2023-01",
       "vendor": "Yahoo",
       "exchanges": ["KS"],
-      "tickers": ["090360 KS", "098460 KS", "108490 KS", "277810 KS", "388720 KS"],
+      "tickers": ["090360 KS", "098460 KS", "108490 KS", "189300 KS", "277810 KS", "388720 KS"],
       "from": "2023-01-01",
       "to": "2023-02-28",
       "replacement": "MarketStack",
       "reason": "Yahoo's KOSDAQ bars (.KQ) in January and February 2023 carry a token volume and the previous session's close on sessions the exchange traded in full. MarketStack's KOSDAQ closes match the exchange's on every session of these months.",
-      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), after the weekly check failed its H3 on KS for February 2023: of the 11 days flagged at the four KOSDAQ members, Daum Finance's KRX closes matched MarketStack's on all 11 and Yahoo's on none, with Yahoo's volume on those days a few per cent of MarketStack's at most, and Naver Finance's daily closes agreed. In February MarketStack's daily returns matched Naver's on every session at the six KOSDAQ histories in the store, Yahoo's on 80 of 120; Naver shows one or two more such Yahoo days in January at each Yahoo-owned KOSDAQ history and none at the MarketStack-owned. The entry repairs the two Yahoo owns from MarketStack (Intellian, on the corporate-action route, is not listed); the KOSPI placeholders of the same days are shared by both vendors and are not listed.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), after the weekly check failed its H3 on KS for February 2023: of the 11 days flagged at the four KOSDAQ members, Daum Finance's KRX closes matched MarketStack's on all 11 and Yahoo's on none, with Yahoo's volume on those days a few per cent of MarketStack's at most, and Naver Finance's daily closes agreed. In February MarketStack's daily returns matched Naver's on every session at the six KOSDAQ histories in the store, Yahoo's on 80 of 120; Naver shows one or two more such Yahoo days in January at each Yahoo-owned KOSDAQ history and none at the MarketStack-owned. The entry repairs the two Yahoo owns from MarketStack and, since 19 December 2026, Intellian, on the corporate-action route, whose Yahoo bars of January and February 2023 carry token volumes and, in February, the previous session's close (MarketStack's closes matched Daum Finance's KRX closes on every session; the repair, on the stored basis, replaces 40 bars, 4 of them by more than 0.5%); the KOSPI placeholders of the same days are shared by both vendors and are not listed.",
       "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
     },
     {
@@ -158,6 +158,53 @@
       "replacement": "Yahoo",
       "reason": "MarketStack's bar for STMicroelectronics on Euronext Paris on 30 January 2026 is a partial session: its volume is about 40% of the session's and its close 0.78% above the official close, while it agrees with the exchange on every session either side. Found by the preview's client fund assurance check; STMicroelectronics is an SMH holding (its Paris listing).",
       "evidence": "Euronext's own historical prices for NL0000226223 on XPAR (live.euronext.com historical download, read on 19 December 2026) give the session's official close and number of shares; Yahoo's bar matches both exactly, MarketStack's matches neither.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
+    },
+    {
+      "id": "marketstack-europe-2025-05",
+      "vendor": "MarketStack",
+      "exchanges": ["FP", "NA", "SW", "GR"],
+      "from": "2025-05-09",
+      "to": "2025-05-16",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's Euronext Paris and Amsterdam, SIX Swiss Exchange and Xetra feed left the sessions of 9 to 15 May 2025 undelivered at some listings and delivered a partial session for 16 May 2025 at others: a bar with a fraction of the session's volume and a close that is not the official one. Its bars before and after agree with the exchanges'.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-eu-20261219 of the private preview). Euronext's own historical prices (live.euronext.com historical download): for AMG (NL0000888691 on XAMS) Yahoo's closes matched Euronext's on all 95 sessions of 25 April to 5 September 2025, while the stored history lacked 9 to 15 May and held a 16 May bar with 29% of the session's shares and a close 0.8% below the official one; for Eutelsat (FR0010221234 on XPAR), whose Euronext series is restated for its November 2025 rights issue, Yahoo's closes matched on that basis on every session, and the stored history lacked the same five sessions and held a 16 May close 1.4% above; Air Liquide, Exail, Mersen, SES, Soitec, STMicroelectronics and Schneider matched Euronext on every session, the last two through bars at their Yahoo-owned histories (Soitec's and Schneider's 16 May bars are MarketStack's from before they moved to Yahoo, with 46% and 42% of the session's shares; a rebuild from Yahoo replaces them, as this entry cannot). SIX's own closes (six-group.com fqs charts): for Interroll (CH0006372897) and Kardex (CH0100837282) Yahoo's 16 May close and volume equal SIX's, while the stored Interroll bar holds 32% of the session's shares and a close 0.5% above, the Kardex bar 47% and 0.2% below, and Interroll lacked 9 to 15 May. Xetra, where no exchange source answered the runner: MarketStack's Siltronic bar of 16 May repeats the previous session's close with 59% of Yahoo's Xetra volume, while the two vendors' Xetra volumes are identical on the sessions around it. Replacing the span from Yahoo on the stored basis, on a copy of the store, changed 4 closes by more than 0.5% (AMG, Eutelsat, Interroll, Siltronic) and added 15 sessions (AMG, Eutelsat, Interroll) across 16 MarketStack-owned histories (11 index members), with no history refused.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "yahoo-robotis-2025-09",
+      "vendor": "Yahoo",
+      "exchanges": ["KS"],
+      "tickers": ["108490 KS"],
+      "from": "2025-09-18",
+      "to": "2025-10-02",
+      "replacement": "MarketStack",
+      "reason": "Yahoo's KOSDAQ bars for Robotis are wrong on six sessions around the ex-rights date of its shareholder rights offering (resolved on 28 August 2025): its closes of 22 to 26 September 2025 are on the basis of the exchange's rights-adjusted prices while its other bars are not, its closes of 18 September and 2 October differ from the exchange's, and it lacks 19 September. MarketStack's closes match the exchange's. Robotis's history is MarketStack's, so the entry repairs nothing: it keeps these Yahoo bars out of the basis of the May to August 2025 repair (marketstack-asia-2025-05), which they had made refuse the history, and out of the refill. The span covers the six days and the sessions between them.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-eu-20261219 of the private preview): Daum Finance's unadjusted KRX closes for 108490 matched MarketStack's on 21 of 22 September 2025 sessions and Yahoo's on 15; Yahoo's 22 to 26 September closes sit 2.6% below the exchange's, the factor Naver Finance's adjusted chart applies to every session before 29 September. Without the entry the repair refused Robotis (89.7% of 58 common days after the span within 0.5%, against 90%); with it, on a copy of the store, the repair passed, replacing 56 bars (3 changed by more than 0.5%) and adding the 25 sessions MarketStack never delivered in June and July 2025.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "marketstack-ibiden-2025",
+      "vendor": "MarketStack",
+      "exchanges": ["JP"],
+      "tickers": ["4062 JP"],
+      "from": "2025-05-07",
+      "to": "2025-12-26",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's Tokyo bars for Ibiden from 7 May to 26 December 2025 are at half the exchange's split-adjusted closes: its unadjusted bars move to the basis of the 2-for-1 split of 29 December 2025 from 7 May, not from the split date, so the split adjustment the pipeline applies at the split MarketStack records (marketstack_client.apply_split_adjustment) halves them a second time. Its bars before and after agree with the exchange's. Ibiden's history is Yahoo's, so the entry repairs nothing: it keeps these bars out of the rebuild's agreement check, which they had made refuse a rebuild that changed no bar.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-eu-20261219 of the private preview): on all 161 sessions from 7 May to 26 December 2025 MarketStack's split-adjusted close and volume are exactly half Yahoo's, and from 29 December equal to them; Yahoo Japan's closes for the 45 sessions sampled in May to July 2025 are exactly four times the stored split-adjusted closes, as Yahoo's are; MarketStack's client logs that the split it records for 29 December 2025 has no clear price boundary in its bars. The rebuild from Yahoo of 19 December 2026 changed no bar but refused on 87% agreement with MarketStack; with the span left out the agreement is 100%.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
+    },
+    {
+      "id": "marketstack-rtx-2026",
+      "vendor": "MarketStack",
+      "exchanges": ["US"],
+      "tickers": ["RTX"],
+      "from": "2026-02-25",
+      "to": "2026-10-23",
+      "replacement": "Yahoo",
+      "reason": "MarketStack's RTX bars from 25 February to 23 October 2026 are not the NYSE listing's: 116 of the 147 sessions carry no volume and the rest a few hundred shares at most, at closes a median 13% below the exchange's, for a stock that trades millions of shares a day. Before and after the span MarketStack's closes and volumes match Yahoo's. RTX's history is Yahoo's, so the entry repairs nothing: it keeps these bars out of the rebuild's agreement check, which they had made refuse a rebuild that changed no bar.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-eu-20261219 of the private preview): 147 sessions in the span with MarketStack's close more than 0.5% from Yahoo's (median ratio 0.866), 116 of them with zero volume, and one more zero-volume MarketStack bar on 18 November 2026; on the sessions either side the two vendors' volumes agree within 0.1%. Nasdaq's historical-quote service did not answer the runner, so no exchange close was read: to confirm against the exchange's own close at the next review. The rebuild from Yahoo of 19 December 2026 changed no bar but refused on 89% agreement with MarketStack (aligning two of the months a day off); with the span left out the agreement is 99.8%.",
       "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history"
     }
   ]

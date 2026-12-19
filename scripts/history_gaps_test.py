@@ -113,6 +113,27 @@ class ExchangeTest(unittest.TestCase):
         self.assertEqual(hg.exchange_from_doc("TSM", {"marketstack_symbol": "TSM"}), "US")
         self.assertEqual(hg.exchange_from_doc("X", {"marketstack_symbol": "X.QQ"}), ".QQ")
 
+    def test_a_listing_the_company_has_left_takes_the_listing_it_trades_on(self):
+        # Constellium left Euronext Paris in 2021; its "CSTM FP" history holds NYSE bars, so it
+        # takes the NYSE calendar (no holes on US holidays, no stray bars on Paris holidays).
+        self.assertEqual(hg.suffix_of("CSTM FP"), "US")
+        self.assertEqual(hg.exchange_from_doc("CSTM FP", {"marketstack_symbol": "CSTM"}), "US")
+        self.assertEqual(hg.off_session_dates("CSTM FP", {}, ["2025-05-01", "2025-07-04"]), {"2025-07-04"})
+
+    def test_listed_elsewhere_agrees_with_the_routing_tables(self):
+        # Every suffixed id MarketStack routes to a bare US symbol is a US listing here, and each
+        # entry of LISTED_ELSEWHERE is routed to that listing by both vendors' symbol maps.
+        import marketstack_client as ms
+        from fetch_market_caps import ticker_to_yahoo_price
+        suffixed_us = {t for t in ms.US_ADR_OVERRIDES if " " in t}
+        self.assertEqual(suffixed_us, {t for t, v in hg.LISTED_ELSEWHERE.items() if v == "US"})
+        for t, sfx in hg.LISTED_ELSEWHERE.items():
+            sym = ms.route_for_ticker(t, "France")[0]
+            ysym = ticker_to_yahoo_price(t, "France")
+            if sfx == "US":
+                self.assertNotIn(".", sym, t)
+                self.assertNotIn(".", ysym, t)
+
     def test_load_store_records_the_exchange(self):
         d = tempfile.mkdtemp()
         with open(os.path.join(d, "6594.json"), "w") as f:
