@@ -244,5 +244,39 @@ class CalendarTest(unittest.TestCase):
                                                       date(2026, 1, 9)), sfx)
 
 
+class ClosuresTest(unittest.TestCase):
+    """data/registries/exchange_closures.json: days the calendar counts as sessions but the exchange
+    didn't trade. Each is left out of the calendar's sessions, so the census never counts it."""
+
+    def setUp(self):
+        try:
+            import exchange_calendars  # noqa: F401
+        except ImportError:
+            self.skipTest("exchange_calendars not installed")
+
+    def test_every_listed_closure_is_left_out_of_the_sessions(self):
+        rows = json.loads(hg.CLOSURES.read_text())["closures"]
+        self.assertTrue(rows)
+        import exchange_calendars as xc
+        for r in rows:
+            code = hg.CALENDAR_BY_SUFFIX[r["suffix"]]
+            d = date.fromisoformat(r["date"])
+            self.assertLess(d.weekday(), 5, r)
+            self.assertIn("http", r.get("source", ""), r)
+            raw = {x.date().isoformat() for x in xc.get_calendar(code).sessions_in_range(r["date"], r["date"])}
+            self.assertIn(r["date"], raw, "already a non-session in the calendar; no entry needed: {}".format(r))
+            self.assertNotIn(r["date"], hg.calendar_sessions(code, d - timedelta(days=3), d + timedelta(days=3)))
+
+    def test_a_closure_is_not_a_gap_and_a_bar_on_it_is_off_session(self):
+        # Taipei, around Typhoon Kong-rey (31 October 2024, listed): one member lacks the day,
+        # another holds a vendor bar dated on it.
+        days = sorted(hg.calendar_sessions("XTAI", date(2024, 10, 28), date(2024, 11, 5)))
+        self.assertNotIn("2024-10-31", days)
+        store = {"2330 TT": days, "2317 TT": sorted(days + ["2024-10-31"]), "2454 TT": days}
+        c = hg.census(store, date(2024, 11, 5))
+        self.assertNotIn("2330 TT", c["gaps"])
+        self.assertEqual(c["off_session"].get("2317 TT"), ["2024-10-31"])
+
+
 if __name__ == "__main__":
     unittest.main()

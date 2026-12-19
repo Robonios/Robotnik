@@ -26,6 +26,17 @@ For every stored history the listed vendor owns (history_owner.py) on a listed e
    `_source: "repair:<defect id>"` and its native close, so the reference-rate conversion
    (convert_history_fx.py) covers it.
 
+An episode of kind "stale_repeats" covers a different fault: a vendor bar that repeats the
+previous stored close with no volume, a placeholder for a session whose close it never
+delivered (MarketStack's German listings carry hundreds from December 2021 to January 2026, its
+Shanghai, Shenzhen and Taipei listings a few, on days the exchange traded). Inside the span,
+for every history the vendor owns on a listed exchange, each such bar is checked against the
+replacement source: where the replacement shows a traded bar (volume above zero) whose close
+differs by more than STALE_TOL (0.1%) on the basis set by the history's other bars around it, the bar
+is replaced; otherwise it is kept (a halted stock's flat day is genuine). Candidates are found
+without a vendor call, and each one checked is recorded, so a history costs a call only when a
+new placeholder appears.
+
 A repaired history records the defect id and the number of bars written under
 `vendor_defect_repairs`, and is left alone on later runs while those bars are in place, so the
 script runs on every pipeline run at the cost of no vendor call. A rebuild that brings the
@@ -54,6 +65,7 @@ BASIS_DAYS = 90       # calendar days either side of the span that set the basis
 MIN_SIDE = 10         # common days with a native close on each side
 AGREE = 0.90          # share of each side's common days within BASIS_TOL of the basis
 BASIS_TOL = 0.005
+STALE_TOL = 0.001     # a placeholder is replaced when the traded close differs by more than this
 PRICE_FIELDS = ("open", "high", "low", "close")
 
 
@@ -132,6 +144,130 @@ def repair_series(series, got, a, b, sessions, k, tag):
     return [stored[d] for d in sorted(stored)], replaced, changed, added, kept
 
 
+def _key_close(r):
+    v = r.get("native_close")
+    return v if _num(v) else (r.get("close") if _num(r.get("close")) else None)
+
+
+def stale_candidates(series, a, b):
+    """ISO dates in [a, b] of bars that repeat the previous stored bar's close (native where
+    both carry one) with zero or missing volume."""
+    out, prev = [], None
+    for r in sorted((r for r in series if r.get("date")), key=lambda r: str(r["date"])[:10]):
+        d = str(r["date"])[:10]
+        if prev is not None and a <= d <= b and not r.get("volume"):
+            c, pc = r.get("native_close"), prev.get("native_close")
+            if not (_num(c) and _num(pc)):
+                c, pc = r.get("close"), prev.get("close")
+            if _num(c) and _num(pc) and c == pc:
+                out.append(d)
+        prev = r
+    return out
+
+
+def stale_basis(stored, got, cands):
+    """(factor, None) or (None, why): the native basis of the replacement against the stored bars
+    that aren't candidates, from BASIS_DAYS before the first candidate to BASIS_DAYS after the
+    last."""
+    lo = (date.fromisoformat(cands[0]) - timedelta(days=BASIS_DAYS)).isoformat()
+    hi = (date.fromisoformat(cands[-1]) + timedelta(days=BASIS_DAYS)).isoformat()
+    skip = set(cands)
+    rs = []
+    for d, r in stored.items():
+        g = got.get(d)
+        if d in skip or not (lo <= d <= hi) or not g:
+            continue
+        if _num(r.get("native_close")) and _num(g.get("native_close")):
+            rs.append(r["native_close"] / g["native_close"])
+    if len(rs) < 2 * MIN_SIDE:
+        return None, "{} common days with native closes around the placeholders (at least {})".format(len(rs), 2 * MIN_SIDE)
+    k = statistics.median(rs)
+    share = sum(1 for x in rs if abs(x / k - 1) <= BASIS_TOL) / len(rs)
+    if share < AGREE:
+        return None, "only {:.0%} of {} common days around the placeholders agree within {:.1%}".format(
+            share, len(rs), BASIS_TOL)
+    return k, None
+
+
+def repair_stale(doc, got, cands, k, tag):
+    """(new series, replaced): each candidate replaced by the replacement's bar on basis k where
+    the replacement traded that day and its close differs; the others kept."""
+    stored = {str(r.get("date"))[:10]: r for r in doc.get("series") or [] if r.get("date")}
+    replaced = 0
+    for d in cands:
+        g, old = got.get(d), stored.get(d)
+        if not g or not old or not g.get("volume") or not _num(g.get("native_close")) or not _num(g.get("close")):
+            continue
+        on = _key_close(old)
+        if not _num(old.get("native_close")):
+            # compare in US dollars when the stored bar has no native close
+            if not _num(old.get("close")) or abs(old["close"] / (g["close"] * k) - 1) <= STALE_TOL:
+                continue
+        elif abs(on / (g["native_close"] * k) - 1) <= STALE_TOL:
+            continue
+        row = {"date": d}
+        for f in PRICE_FIELDS:
+            v = g.get(f)
+            row[f] = v * k if isinstance(v, (int, float)) else None
+        row["volume"] = g.get("volume")
+        row["native_close"] = g["native_close"] * k
+        row["_source"] = tag
+        stored[d] = row
+        replaced += 1
+    return [stored[d] for d in sorted(stored)], replaced
+
+
+def run_stale(history_dir, defect, src, tickers, countries, owner, apply, members, res):
+    did, vendor, a, b = defect["id"], defect["vendor"], defect["from"], defect["to"]
+    exchanges = set(defect.get("exchanges") or [])
+    tag = "repair:" + did
+    today = date.today()
+    for t in tickers:
+        p = hg.history_path(history_dir, t)
+        if not p.is_file() or owner(t) != vendor:
+            continue
+        doc = json.loads(p.read_text())
+        if hg.exchange_from_doc(t, doc) not in exchanges:
+            continue
+        rec = (doc.get("vendor_defect_repairs") or {}).get(did) or {}
+        checked = set(rec.get("checked") or [])
+        cands = [d for d in stale_candidates(doc.get("series") or [], a, b) if d not in checked]
+        if not cands:
+            res["already"] += 1
+            continue
+        ysym = src.yahoo_symbol(t, countries.get(t, ""))
+        if not ysym:
+            res["refused"].append((t, "no replacement symbol"))
+            continue
+        try:
+            got = {r["date"]: r for r in src.yahoo(ysym, date.fromisoformat(cands[0]) - timedelta(days=BASIS_DAYS), today)}
+        except Exception as ex:
+            res["refused"].append((t, "the replacement failed ({})".format(type(ex).__name__)))
+            continue
+        stored = {str(r.get("date"))[:10]: r for r in doc.get("series") or [] if r.get("date")}
+        k, why = stale_basis(stored, got, cands)
+        if k is None:
+            res["refused"].append((t, why))
+            continue
+        new, replaced = repair_stale(doc, got, cands, k, tag)
+        res["repaired"].append((t, replaced, replaced, 0, len(cands) - replaced))
+        res["replaced"] += replaced
+        res["changed"] += replaced
+        res["kept"] += len(cands) - replaced
+        res["members"] += t in members
+        print("  {}: {} placeholder bars in {}..{}, {} replaced (the replacement traded and differs by more "
+              "than {:.1%}), {} kept{}".format(t, len(cands), a, b, replaced, STALE_TOL, len(cands) - replaced,
+                                              "" if apply else " [dry run]"), flush=True)
+        if apply:
+            doc["series"] = new
+            r2 = doc.setdefault("vendor_defect_repairs", {}).setdefault(did, {})
+            r2["date"] = today.isoformat()
+            r2["bars"] = int(r2.get("bars") or 0) + replaced
+            r2["source"] = "Yahoo"
+            r2["checked"] = sorted(checked | set(cands))
+            p.write_text(json.dumps(doc, indent=2))
+
+
 def due(doc, defect):
     """Whether the history still needs this defect's repair: never repaired, or the bars it wrote
     are no longer all in place (a rebuild brought the vendor's back)."""
@@ -154,6 +290,9 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
         tag = "repair:" + did
         res = out.setdefault(did, {"repaired": [], "refused": [], "already": 0, "replaced": 0, "changed": 0,
                                    "added": 0, "kept": 0, "members": 0})
+        if defect.get("kind") == "stale_repeats":
+            run_stale(history_dir, defect, src, tickers, countries, owner, apply, members, res)
+            continue
         for t in tickers:
             p = hg.history_path(history_dir, t)
             if not p.is_file() or owner(t) != vendor:

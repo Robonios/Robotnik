@@ -6,7 +6,9 @@ A vendor sometimes records a bar on a day the exchange did not trade, such as a 
 closure in Taipei. The refresh drops such bars inside the span it has just fetched
 (history_gaps.drop_closed_days), and a rebuild leaves them out, but a bar older than the
 refresh window stays until removed. data/registries/history_bar_removals.json lists each
-such bar, reviewed with the closure's source: ticker, date, reason, source.
+such bar, reviewed with the closure's source: ticker, date, reason, source. A day listed in
+data/registries/exchange_closures.json (a closure the calendar lacks) needs no per-bar entry:
+every stored bar dated on it, in any history on that exchange, is removed the same way.
 
 For each entry this removes exactly that bar from the stored history, and nothing else. It
 refuses an entry whose date the exchange's trading calendar (exchange_calendars, through
@@ -26,7 +28,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from history_gaps import history_path, off_session_dates  # noqa: E402
+from history_gaps import (CALENDAR_BY_SUFFIX, exchange_from_doc, history_path,  # noqa: E402
+                          load_closures, off_session_dates)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY_DIR = os.path.join(ROOT, "data", "prices", "history")
@@ -42,6 +45,34 @@ def say(msg, level=None):
 def load_entries(path=REGISTRY):
     with open(path) as f:
         return json.load(f).get("bars", [])
+
+
+def closure_entries(history_dir=HISTORY_DIR, closures=None):
+    """Entries for every stored bar dated on a day data/registries/exchange_closures.json lists
+    as a closure of its exchange: the register is reviewed with each closure's source, so a bar
+    on one of those days is a vendor's placeholder, whichever history holds it."""
+    closures = load_closures() if closures is None else closures
+    if not closures:
+        return []
+    out = []
+    for name in sorted(os.listdir(history_dir)) if os.path.isdir(history_dir) else []:
+        if not name.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(history_dir, name)) as f:
+                doc = json.load(f)
+        except (OSError, ValueError):
+            continue
+        ticker = doc.get("ticker") or name[:-5].replace("_", " ")
+        code = CALENDAR_BY_SUFFIX.get(exchange_from_doc(ticker, doc))
+        days = closures.get(code) if code else None
+        if not days:
+            continue
+        for r in doc.get("series") or []:
+            d = str(r.get("date", ""))[:10]
+            if d in days:
+                out.append({"ticker": ticker, "date": d, "reason": "exchange closure (exchange_closures.json)"})
+    return out
 
 
 def remove(entries, history_dir=HISTORY_DIR, apply=False):
@@ -84,7 +115,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
-    removed, refused, already = remove(load_entries(), apply=a.apply)
+    removed, refused, already = remove(load_entries() + closure_entries(), apply=a.apply)
     print("RESULT: {} bar(s) {}, {} already absent, {} refused".format(
         len(removed), "removed" if a.apply else "to remove", len(already), len(refused)))
 

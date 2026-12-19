@@ -166,5 +166,79 @@ class RepairTest(unittest.TestCase):
             self.assertIn(d["vendor"], ("MarketStack", "Yahoo"))
 
 
+STALE = {"id": "ms-stale", "kind": "stale_repeats", "vendor": "MarketStack", "exchanges": ["TT"],
+         "from": "2025-01-01", "to": "2025-12-31"}
+
+
+class StaleTest(unittest.TestCase):
+    """Placeholder bars: the previous close repeated with no volume on a traded session."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.days = sessions("2025-01-02", "2025-12-30")
+        rows = stored_rows(self.days)
+        self.stale = [self.days[i] for i in (40, 41, 90, 150)]
+        by = {r["date"]: r for r in rows}
+        for d in self.stale:
+            prev = by[self.days[self.days.index(d) - 1]]
+            by[d] = dict(prev, date=d, volume=0)
+        self.series = [by[d] for d in self.days]
+        self.write(self.series)
+
+    def write(self, series):
+        with open(os.path.join(self.dir, "1590_TT.json"), "w") as f:
+            json.dump({"ticker": "1590 TT", "marketstack_symbol": "1590.TW", "series": series}, f)
+
+    def doc(self):
+        with open(os.path.join(self.dir, "1590_TT.json")) as f:
+            return json.load(f)
+
+    def go(self, rows, owner="MarketStack"):
+        src = FakeSources(rows)
+        out = rv.run(self.dir, [STALE], src, ["1590 TT"], {"1590 TT": "Taiwan"}, lambda t: owner, True, {"1590 TT"})
+        return out["ms-stale"], src
+
+    def test_finds_the_placeholders_without_a_call(self):
+        self.assertEqual(rv.stale_candidates(self.series, "2025-01-01", "2025-12-31"), self.stale)
+
+    def test_replaces_placeholders_where_the_replacement_traded_and_differs(self):
+        r, src = self.go(yahoo_rows(self.days))
+        self.assertEqual((len(r["repaired"]), r["replaced"], r["kept"]), (1, len(self.stale), 0))
+        got = {x["date"]: x for x in self.doc()["series"]}
+        for d in self.stale:
+            self.assertAlmostEqual(got[d]["native_close"], price(self.days.index(d)))
+            self.assertEqual(got[d]["_source"], "repair:ms-stale")
+        self.assertEqual(sum(1 for x in got.values() if x.get("_source")), len(self.stale))   # nothing else moves
+        self.assertEqual(self.doc()["vendor_defect_repairs"]["ms-stale"]["checked"], self.stale)
+
+    def test_keeps_a_placeholder_where_the_replacement_did_not_trade(self):
+        rows = yahoo_rows(self.days)
+        for x in rows:
+            if x["date"] == self.stale[3]:
+                x["volume"] = 0                  # a halted day: genuine
+        r, _ = self.go(rows)
+        self.assertEqual((r["replaced"], r["kept"]), (3, 1))
+        got = {x["date"]: x for x in self.doc()["series"]}
+        self.assertNotIn("_source", got[self.stale[3]])
+
+    def test_checks_each_placeholder_once(self):
+        self.go(yahoo_rows(self.days))
+        r, src = self.go(yahoo_rows(self.days))
+        self.assertEqual((r["already"], src.yahoo_calls), (1, 0))
+
+    def test_refuses_on_a_different_basis(self):
+        rows = yahoo_rows(self.days)
+        for x in rows:
+            if int(x["date"][-2:]) % 3 == 0:
+                x["native_close"] *= 1.04
+        r, _ = self.go(rows)
+        self.assertEqual((len(r["refused"]), r["replaced"]), (1, 0))
+        self.assertNotIn("vendor_defect_repairs", self.doc())
+
+    def test_leaves_histories_another_vendor_owns(self):
+        r, src = self.go(yahoo_rows(self.days), owner="Yahoo")
+        self.assertEqual((len(r["repaired"]), src.yahoo_calls), (0, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

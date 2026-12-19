@@ -179,6 +179,9 @@ jobs:
       # drops its own): data/registries/history_bar_removals.json lists each, reviewed with
       # the closure's source. Removes exactly those bars, refuses a date the exchange's
       # calendar counts as a session, and is a no-op once they are gone. Tickers and dates only.
+      # Vendor bars dated on closed days: those data/registries/history_bar_removals.json lists one
+      # by one, and every bar on a day data/registries/exchange_closures.json lists as a closure
+      # the trading calendar lacks (each reviewed with its source). Tickers and dates only.
       - name: Remove listed vendor bars on closed days
         run: python scripts/run_step.py -- python scripts/remove_history_bars.py --apply
 
@@ -187,7 +190,9 @@ jobs:
       # listed span of a history the listed vendor owns, on a listed exchange, is replaced by the
       # replacement source's bar on the stored basis, and the sessions the store lacks are added.
       # A history whose basis either side of the span disagrees is refused, and a repaired one is
-      # left alone on later runs, at no vendor call. A repaired bar restates the Public Equities
+      # left alone on later runs, at no vendor call. A stale_repeats episode replaces only the
+      # vendor's placeholder bars (the previous close repeated with no volume) where the replacement
+      # traded that day, checking each once. A repaired bar restates the Public Equities
       # index on its day, under the correction note of 18 December 2026. A fault here never
       # stops the publication; the last step fails the run instead. Counts only.
       - name: Repair listed vendor episodes in the price history

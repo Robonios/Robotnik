@@ -61,5 +61,22 @@ class RemoveTest(unittest.TestCase):
             doc = {"marketstack_symbol": symbols[e["ticker"]]} if " " not in e["ticker"] else {}
             self.assertIn(e["date"], off_session_dates(e["ticker"], doc, [e["date"]]))
 
+    def test_bars_on_a_registered_closure_are_removed_without_a_per_bar_entry(self):
+        # 31 October 2024 (Typhoon Kong-rey) is in data/registries/exchange_closures.json; the
+        # calendar alone counts it as a session.
+        path = os.path.join(self.dir, "3037_TT.json")
+        days = ["2024-10-30", "2024-10-31", "2024-11-01"]
+        with open(path, "w") as f:
+            json.dump({"ticker": "3037 TT", "marketstack_symbol": "3037.TW", "series": bars(days)}, f)
+        entries = rb.closure_entries(self.dir)
+        self.assertIn({"ticker": "3037 TT", "date": "2024-10-31",
+                       "reason": "exchange closure (exchange_closures.json)"}, entries)
+        self.assertFalse([e for e in entries if e["ticker"] == "2049"])   # no bar of 2049 on a closure
+        removed, refused, _ = rb.remove(entries, self.dir, apply=True)
+        self.assertEqual((removed, refused), ([("3037 TT", "2024-10-31")], []))
+        with open(path) as f:
+            self.assertEqual([r["date"] for r in json.load(f)["series"]], ["2024-10-30", "2024-11-01"])
+
+
 if __name__ == "__main__":
     unittest.main()
