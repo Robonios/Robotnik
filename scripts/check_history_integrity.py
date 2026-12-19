@@ -404,7 +404,7 @@ def check(tickers):
                 sum(per.values()), len(per), ", ".join(sorted(per)), vendor, did))
     for (did, vendor), per in sorted(due.items()):
         say("{} stored closes at {} members ({}) fall inside {}'s listed episode {}, and {} owns these histories: "
-            "repair_vendor_defects.py replaces them on the next data run".format(
+            "repair_vendor_defects.py replaces them, or its log says why it refused".format(
                 sum(per.values()), len(per), ", ".join(sorted(per)), vendor, did, vendor))
     for sfx, month, m, n in episodes(off):
         key = "H3 {} {}".format(sfx, month)
