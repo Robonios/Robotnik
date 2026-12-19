@@ -399,13 +399,13 @@ def check(tickers):
             say("{}: {} one-day differences against {} (not failed)".format(t, r["blips"], pn))
         time.sleep(0.4)
     for (did, vendor), per in sorted(left_out.items()):
-        say("{} closes at {} members ({}) fall inside {}'s listed episode {}: left out, as that vendor is "
+        say("{} closes at {} member{} ({}) fall inside {}'s listed episode {}: left out, as that vendor is "
             "the one at fault there and the stored closes are right".format(
-                sum(per.values()), len(per), ", ".join(sorted(per)), vendor, did))
+                sum(per.values()), len(per), "s" if len(per) > 1 else "", ", ".join(sorted(per)), vendor, did))
     for (did, vendor), per in sorted(due.items()):
-        say("{} stored closes at {} members ({}) fall inside {}'s listed episode {}, and {} owns these histories: "
+        say("{} stored closes at {} member{} ({}) fall inside {}'s listed episode {}, and {} owns these histories: "
             "repair_vendor_defects.py replaces them, or its log says why it refused".format(
-                sum(per.values()), len(per), ", ".join(sorted(per)), vendor, did, vendor))
+                sum(per.values()), len(per), "s" if len(per) > 1 else "", ", ".join(sorted(per)), vendor, did, vendor))
     for sfx, month, m, n in episodes(off):
         key = "H3 {} {}".format(sfx, month)
         msg = "H3 vendor episode on {} in {}: {}".format(sfx, month, episode_message(
