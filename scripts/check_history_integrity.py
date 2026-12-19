@@ -417,7 +417,25 @@ def rebuild(tickers, apply):
         doc = dict(h, yahoo_symbol=_yahoo_symbol(h)) if pn == "Yahoo" else h
         closed = off_session_dates(t, doc, [r["date"] for r in new])
         new = [r for r in new if r["date"] not in closed]
-        steps = [(new[i - 1]["date"], new[i]["date"], new[i]["native_close"] / new[i - 1]["native_close"])
+        # A stored bar on a session the source lacks (one the refill or a listed repair added
+        # from the other vendor) is kept where the second vendor's close that day agrees with its
+        # native close within FAR_BP: dropping it would open a hole no later step may refill
+        # (19 December 2026, in the preview: MarketStack rebuilds of 2308 TT and 2317 TT dropped
+        # 115 sessions MarketStack lacks). A bar the second vendor doesn't confirm is dropped.
+        off_old = sorted(off_session_dates(t, h, old))
+        have = {r["date"] for r in new}
+        kept = []
+        for d in sorted(set(old) - have - set(off_old)):
+            b = old[d]
+            nat = b.get("native_close")
+            if nat is None and ccy == "USD":
+                nat = b.get("close")
+            s = (sb or {}).get(d)
+            if nat and s and s.get("close") and \
+                    abs(math.log(float(s["close"]) / float(nat))) * 1e4 <= FAR_BP:
+                kept.append(dict(b, native_close=float(nat)))
+        new = sorted(new + kept, key=lambda r: r["date"])
+        steps =[(new[i - 1]["date"], new[i]["date"], new[i]["native_close"] / new[i - 1]["native_close"])
                  for i in range(1, len(new))]
         # A one-day move outside SPLITLIKE that the second vendor shows too, within 2%, is a
         # market move (a crash or a jump on news), not an unadjusted split: it is reported, not
@@ -434,16 +452,16 @@ def rebuild(tickers, apply):
                 splitlike.append(d)
         agree, lagged = None, {}
         if sb:
-            agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new}, sb)
+            agree, lagged = aligned_agreement({r["date"]: pb[r["date"]] for r in new if r["date"] in pb}, sb)
         changed = sum(1 for r in new if r["date"] in old and old[r["date"]].get("close")
                       and abs(math.log(r["close"] / old[r["date"]]["close"])) * 1e4 > FAR_BP)
         dropped = len(set(old) - {r["date"] for r in new})
         good = not splitlike and (agree is None or agree >= REBUILD_AGREE) and len(new) >= 0.95 * len(old)
-        off_old = sorted(off_session_dates(t, h, old))
         say("{}: rebuilt from {}: {} bars ({} stored), {} change by more than {:.0f} bp, {} stored dates "
-            "not in the source ({} on days the exchange was closed); {} source bars on closed days left "
-            "out; split-like steps {}; agreement with {} {}{}; {}".format(
-                t, pn, len(new), len(old), changed, FAR_BP, dropped, len(off_old), len(closed),
+            "not in the source ({} on days the exchange was closed; {} kept, {} confirming them); {} source "
+            "bars on closed days left out; split-like steps {}; agreement with {} {}{}; {}".format(
+                t, pn, len(new), len(old), changed, FAR_BP, dropped + len(kept), len(off_old), len(kept), sn,
+                len(closed),
                 (splitlike[:5] or "none") if not moves else "{} (market moves both vendors show: {})".format(
                     splitlike[:5] or "none", moves[:5]),
                 sn, "{:.0%}".format(agree) if agree is not None else "n/a",

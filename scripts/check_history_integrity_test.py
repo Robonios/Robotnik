@@ -41,10 +41,11 @@ def vendor(crash_at=None, factor=0.51):
 
 
 class RebuildMoveTest(unittest.TestCase):
-    def run_rebuild(self, prim, sec):
+    def run_rebuild(self, prim, sec, stored=None, apply=False):
         tmp = tempfile.mkdtemp()
         h = {"ticker": "SPIR", "native_currency": "USD", "marketstack_symbol": "SPIR", "country": "US",
-             "series": [{"date": d, "open": 1, "high": 1, "low": 1, "close": 1.0, "volume": 1} for d in DS]}
+             "series": stored if stored is not None else
+             [{"date": d, "open": 1, "high": 1, "low": 1, "close": 1.0, "volume": 1} for d in DS]}
         path = Path(tmp) / "SPIR.json"
         path.write_text(json.dumps(h))
         orig = (chi.hist_path, chi.sources, chi.off_session_dates, chi.time.sleep)
@@ -56,10 +57,11 @@ class RebuildMoveTest(unittest.TestCase):
         say = chi.say
         chi.say = lambda m, level=None: msgs.append(m)
         try:
-            ok = chi.rebuild(["SPIR"], apply=False)
+            ok = chi.rebuild(["SPIR"], apply=apply)
         finally:
             chi.hist_path, chi.sources, chi.off_session_dates, chi.time.sleep = orig
             chi.say = say
+        self.doc = json.loads(path.read_text())
         return ok, msgs[-1]
 
     def test_a_crash_both_vendors_show_is_a_market_move(self):
@@ -78,6 +80,38 @@ class RebuildMoveTest(unittest.TestCase):
         ok, msg = self.run_rebuild(vendor(DS[7]), None)
         self.assertFalse(ok)
         self.assertIn("NOT written", msg)
+
+
+class RebuildKeepsConfirmedSessionsTest(unittest.TestCase):
+    """A stored bar on a session the source lacks is kept where the second vendor confirms it
+    (19 December 2026, in the preview: MarketStack rebuilds of 2308 TT and 2317 TT dropped the
+    sessions MarketStack lacks), and dropped where it doesn't."""
+
+    def setUp(self):
+        self.stored = [dict(b, native_close=b["close"]) for b in vendor().values()]
+        self.prim = {d: b for d, b in vendor().items() if d not in (DS[10], DS[11])}
+        self.case = RebuildMoveTest()
+
+    def dates(self):
+        return [r["date"] for r in self.case.doc["series"]]
+
+    def test_a_session_the_second_vendor_confirms_is_kept(self):
+        ok, msg = self.case.run_rebuild(self.prim, vendor(), self.stored, apply=True)
+        self.assertTrue(ok, msg)
+        self.assertIn("2 stored dates not in the source (0 on days the exchange was closed; "
+                      "2 kept, Yahoo confirming them)", msg)
+        self.assertEqual(self.dates(), DS)
+
+    def test_a_session_the_second_vendor_lacks_or_contradicts_is_dropped(self):
+        prim = {d: b for d, b in vendor().items() if d != DS[10]}
+        lacks = {d: b for d, b in vendor().items() if d != DS[10]}
+        contradicts = dict(vendor(), **{DS[10]: dict(vendor()[DS[10]], close=vendor()[DS[10]]["close"] * 1.02)})
+        for sec in (lacks, contradicts):
+            ok, msg = self.case.run_rebuild(prim, sec, self.stored, apply=True)
+            self.assertTrue(ok, msg)
+            self.assertIn("1 stored dates not in the source (0 on days the exchange was closed; "
+                          "0 kept, Yahoo confirming them)", msg)
+            self.assertEqual(self.dates(), [d for d in DS if d != DS[10]])
 
 
 class TwoOwnersTest(unittest.TestCase):

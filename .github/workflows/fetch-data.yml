@@ -168,6 +168,21 @@ jobs:
       - name: Backfill any newly-added tickers (no-op when universe stable)
         run: python scripts/run_step.py -- python scripts/fetch_price_history_marketstack.py --backfill
 
+      # Dispatch only: replace the named members' stored histories with their source's
+      # full history at reference rates, after checks (no split-like step; agreement with
+      # the second vendor). A rejected rebuild writes nothing and does not stop the run.
+      # It runs before every repair, the census and the refill, so each of them applies to a
+      # rebuilt history in the same run: a rebuild from a vendor that vendor_defects.json lists
+      # brings the vendor's wrong closes back, and the defect repair after it replaces them
+      # again. On 19 December 2026, in the preview, rebuilds of 2308 TT and 2317 TT run after
+      # the repair carried MarketStack's closes of May to August 2025 into the saved store.
+      - name: Rebuild listed histories from source
+        if: github.event_name == 'workflow_dispatch' && inputs.rebuild_histories != ''
+        continue-on-error: true
+        env:
+          TICKERS: ${{ inputs.rebuild_histories }}
+        run: python scripts/run_step.py -- python scripts/check_history_integrity.py --rebuild "$TICKERS" --apply
+
       # A split inside a refresh window used to leave the older stored bars on the old
       # basis (history_rebase.py now prevents it). This repairs the seams of the splits
       # listed in data/registries/history_seam_repairs.json; a repaired history is left
@@ -218,16 +233,6 @@ jobs:
       # Counts only in the log.
       - name: Convert stored history at reference rates
         run: python scripts/run_step.py -- python scripts/convert_history_fx.py ${{ (github.event_name == 'workflow_dispatch' && inputs.backfill_native_closes) && '--backfill-native' || '' }}
-
-      # Dispatch only: replace the named members' stored histories with their source's
-      # full history at reference rates, after checks (no split-like step; agreement with
-      # the second vendor). A rejected rebuild writes nothing and does not stop the run.
-      - name: Rebuild listed histories from source
-        if: github.event_name == 'workflow_dispatch' && inputs.rebuild_histories != ''
-        continue-on-error: true
-        env:
-          TICKERS: ${{ inputs.rebuild_histories }}
-        run: python scripts/run_step.py -- python scripts/check_history_integrity.py --rebuild "$TICKERS" --apply
 
       # Persist the refreshed + backfilled history (and market_caps kept-stale carry-
       # over) for the next run. Runs before calculate_index, so a later index failure

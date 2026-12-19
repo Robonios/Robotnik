@@ -93,5 +93,7 @@ A vendor's bar on a day the exchange was closed, older than the refresh window, 
 
 ## Rebuilds and market moves
 
+A rebuild keeps a stored bar on a session its source lacks where the second vendor's close that day agrees with the stored native close within 50 bp, and drops it otherwise; a dropped session is then a hole for the refill. The rebuild runs before every repair, the census and the refill in `fetch-data.yml` (and in the preview's run), so a listed vendor episode, seam or closed-day bar it brings back is repaired again in the same run. On 19 December 2026 the preview's rebuilds of 2308 TT and 2317 TT from MarketStack, run after the defect repair, dropped 115 sessions MarketStack lacks and brought back MarketStack's listed closes of May to August 2025; the refill then refused those windows on the basis check, so they stayed until the next run's repair.
+
 A rebuild is refused on a split-like one-day step (a move outside a factor of 0.55 to 1.8). A step the second vendor shows too, within 2%, is a market move, not an unadjusted split: it is reported (`market moves both vendors show`) and doesn't block the rebuild. Spire Global's fall of about half on 12 February 2025, after its going-concern warning, is one.
 
