@@ -34,6 +34,20 @@ there are bars on both sides, agree within 0.5%. Its US dollar bar is then re-de
 the reference rate like every other. A history where more than a tenth of the bars match
 nothing is left for a rebuild, unanchored.
 
+Derived record (every run, and in the one-off with one more candidate rate): a bar still without
+a native close carries the rate it was converted at inside its US dollar close. A history's bars
+are divided by a candidate rate, the reference rate of each bar's own day (and, in the one-off,
+Yahoo's rate as the pipeline keyed it before November 2026, the rate the Taiwanese bars of that
+time were converted at), and the quotients are checked against the exchange's price grid: a
+real close is a whole number of price steps (whole yen and won, cents elsewhere, or a fraction of
+them after a split the source adjusts for). Where at least 95% of a history's bars, and at least
+20, land on the grid at one candidate, while a wrong rate puts about 2% there by chance, each
+bar on the grid records the quotient as its native close (`native_from: "derived:<rate>"`); the
+rest stay as they are. At the reference rate the US dollar bar is then unchanged; at Yahoo's
+rate it is re-derived at the reference rate like every other. On the last tracked copy of the
+store (21 August 2026) the 2021 bars of every Japanese history, and most other histories, land
+on the grid at the same day's reference rate and on no other.
+
 Public-log safe: counts only, never a price or a rate.
 
 Usage:
@@ -63,6 +77,11 @@ ANCHOR_MIN = 3
 ANCHOR_TOL = 0.005    # the refill's basis tolerance
 AGREE_BP = 50.0       # the two vendors agree on a day (the weekly check's FAR_BP)
 PRICE_FIELDS = ("open", "high", "low", "close")
+GRID_UNIT = {"JPY": 1.0, "KRW": 1.0}   # the smallest price step in the listing's currency (else 0.01)
+GRID_MULT = (1, 2, 3, 4, 5, 10)        # a split or bonus issue the source adjusts for divides the steps
+GRID_TOL = 0.002                       # in price steps
+DERIVE_SHARE = 0.95
+DERIVE_MIN = 20
 
 
 def _bp(a, b):
@@ -265,6 +284,66 @@ def backfill_native(h, path):
     return out
 
 
+def on_grid(n, unit):
+    """Whether the native price n is a whole number of price steps (or of a split's fraction of
+    one): n x m / unit within GRID_TOL of an integer for some m in GRID_MULT."""
+    for m in GRID_MULT:
+        x = n * m / unit
+        if abs(x - round(x)) <= GRID_TOL:
+            return True
+    return False
+
+
+def _prior(series):
+    """A rate function over {date: rate}: the date's rate, else the most recent before it, as
+    currency_convert.fx_rate fills weekends and holidays."""
+    import bisect
+    keys = sorted(series)
+
+    def rate(d):
+        i = bisect.bisect_right(keys, d)
+        return series[keys[i - 1]] if i else None
+    return rate
+
+
+def derive_natives(series, ccy, candidates):
+    """Record the native close of the bars without one where a candidate rate puts the history on
+    its exchange's price grid (see the module docstring). candidates: [(name, rate(date) -> USD
+    per major unit, or None)], tried in order. Returns a Counter: derived_<name>, off_grid (bars
+    of a derived history left as they were) and not_derived (bars of a history no candidate
+    explains, or too few to judge)."""
+    major, div = cc.MINOR_UNIT.get(ccy, (ccy, 1.0))
+    unit = GRID_UNIT.get(major, 0.01)
+    bars = [b for b in series if b.get("native_close") is None and b.get("date")
+            and isinstance(b.get("close"), (int, float)) and b["close"] > 0]
+    out = Counter()
+    if not bars:
+        return out
+    if len(bars) < DERIVE_MIN:
+        out["not_derived"] += len(bars)
+        return out
+    for name, rate in candidates:
+        hits = []
+        for b in bars:
+            try:
+                r = rate(b["date"])
+            except cc.CurrencyError:
+                r = None
+            if r:
+                n = b["close"] * div / r
+                if on_grid(n, unit):
+                    hits.append((b, n))
+        if len(hits) >= DERIVE_SHARE * len(bars):
+            for b, n in hits:
+                b["native_close"] = n
+                b["native_from"] = "derived:" + name
+            out["derived_" + name] += len(hits)
+            out["off_grid"] += len(bars) - len(hits)
+            return out
+    out["not_derived"] += len(bars)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backfill-native", action="store_true")
@@ -288,6 +367,14 @@ def main():
             totals.update({"backfill_" + k: v for k, v in b.items()})
             dirty = (b["recorded"] + b["anchored_own"] + b["anchored_second"]) > 0
             time.sleep(0.3)
+        if not a.check:
+            major = cc.MINOR_UNIT.get(ccy, (ccy,))[0]
+            cands = [("reference", lambda d, m=major: cc.fx_rate(m, d))]
+            if a.backfill_native:
+                cands.append(("yahoo-utc", _prior(_yahoo_fx_utc(major))))
+            g = derive_natives(h.get("series", []), ccy, cands)
+            totals.update({"derive_" + k: v for k, v in g.items()})
+            dirty = dirty or any(k.startswith("derived_") for k in g)
         try:
             have, changed, missing = convert_series(h.get("series", []), ccy)
         except cc.CurrencyError as e:
@@ -317,6 +404,11 @@ def main():
               "second fetch failed".format(
                   totals["backfill_anchored_own"], totals["backfill_anchored_second"],
                   totals["backfill_unanchored"], totals["backfill_second_fetch_failed"]))
+    print("  derived from the stored US dollar close on the exchange's price grid: {} at the reference "
+          "rate, {} at Yahoo's former rate; {} off the grid in those histories and {} in histories no "
+          "candidate explains, left as stored".format(
+              totals["derive_derived_reference"], totals["derive_derived_yahoo-utc"],
+              totals["derive_off_grid"], totals["derive_not_derived"]))
     ccys = sorted({c for c, _ in per_ccy})
     print("  by currency, rewritten / without a native close: " + ", ".join(
         "{} {}/{}".format(c, per_ccy[(c, "changed")], per_ccy[(c, "without")]) for c in ccys))
