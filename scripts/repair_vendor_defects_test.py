@@ -330,5 +330,73 @@ class UsListingTest(unittest.TestCase):
         self.assertNotIn("native_close", got[d])
 
 
+class MarketStackReplacementTest(unittest.TestCase):
+    """An episode of Yahoo's (its KOSDAQ closes of February and March 2022 and February 2023)
+    is repaired from MarketStack, at the histories Yahoo owns only."""
+    DEFECT = {"id": "yahoo-test", "vendor": "Yahoo", "exchanges": ["TT"], "from": "2025-05-01",
+              "to": "2025-08-31", "replacement": "MarketStack"}
+
+    class Src:
+        def __init__(self, rows, route=("1590.TW", "v2")):
+            self.rows, self.route, self.yahoo_calls, self.ms_asked = rows, route, 0, []
+
+        def yahoo_symbol(self, ticker, country):
+            raise AssertionError("an episode replaced from MarketStack must not ask Yahoo")
+
+        def yahoo(self, ysym, a, today):
+            raise AssertionError("an episode replaced from MarketStack must not ask Yahoo")
+
+        def own_marketstack(self, ticker, country):
+            return self.route
+
+        def marketstack(self, ticker, country, route, a, b):
+            self.ms_asked.append((a.isoformat(), b.isoformat()))
+            return [r for r in self.rows if a.isoformat() <= r["date"] <= b.isoformat()]
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.days = sessions("2025-01-02", "2025-12-30")
+        span = [d for d in self.days if "2025-05-01" <= d <= "2025-08-31"]
+        self.wrong = set(span[3::7])
+        with open(os.path.join(self.dir, "1590_TT.json"), "w") as f:
+            json.dump({"ticker": "1590 TT", "series": stored_rows(self.days, self.wrong)}, f)
+
+    def doc(self):
+        with open(os.path.join(self.dir, "1590_TT.json")) as f:
+            return json.load(f)
+
+    def go(self, src, owner):
+        return rv.run(self.dir, [self.DEFECT], src, ["1590 TT"], {"1590 TT": "Taiwan"}, lambda t: owner,
+                      True, {"1590 TT"})["yahoo-test"]
+
+    def test_repairs_a_yahoo_owned_history_from_marketstack(self):
+        src = self.Src(yahoo_rows(self.days))
+        r = self.go(src, "Yahoo")
+        self.assertEqual((len(r["repaired"]), r["changed"], len(r["refused"])), (1, len(self.wrong), 0))
+        self.assertEqual(src.ms_asked, [("2025-01-31", "2025-11-29")])   # the span and the basis windows
+        doc = self.doc()
+        self.assertEqual(doc["vendor_defect_repairs"]["yahoo-test"]["source"], "MarketStack")
+        for x in doc["series"]:
+            if "2025-05-01" <= x["date"] <= "2025-08-31":
+                self.assertAlmostEqual(x["native_close"], price(self.days.index(x["date"])))
+
+    def test_leaves_the_histories_the_other_vendor_owns_alone(self):
+        src = self.Src(yahoo_rows(self.days))
+        r = self.go(src, "MarketStack")             # its stored closes are MarketStack's, and right
+        self.assertEqual((len(r["repaired"]), src.ms_asked), (0, []))
+        self.assertNotIn("vendor_defect_repairs", self.doc())
+
+    def test_refuses_without_a_marketstack_route(self):
+        r = self.go(self.Src(yahoo_rows(self.days), route=None), "Yahoo")
+        self.assertEqual(r["refused"], [("1590 TT", "no MarketStack route")])
+        self.assertNotIn("vendor_defect_repairs", self.doc())
+
+    def test_refuses_an_unknown_replacement(self):
+        d = dict(self.DEFECT, replacement="EODHD")
+        r = rv.run(self.dir, [d], self.Src(yahoo_rows(self.days)), ["1590 TT"], {"1590 TT": "Taiwan"},
+                   lambda t: "Yahoo", True)["yahoo-test"]
+        self.assertEqual(r["refused"], [("1590 TT", "unknown replacement 'EODHD'")])
+
+
 if __name__ == "__main__":
     unittest.main()

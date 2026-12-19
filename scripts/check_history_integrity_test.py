@@ -224,5 +224,152 @@ class VendorEpisodeTest(unittest.TestCase):
         self.assertTrue(any(x.get("kind") == "stale_repeats" and "GR" in x["exchanges"] for x in ds))
 
 
+class KoreanEpisodesTest(unittest.TestCase):
+    """The seven Seoul months the preview's check failed on 19 December 2026, rebuilt from the
+    diagnosis: in February and March 2022 and February 2023 Yahoo's KOSDAQ bars are stale
+    (empty or thin, the previous close repeated or a day late) where MarketStack's match the
+    exchange; in May to August 2025 MarketStack's Seoul closes are wrong and Yahoo's match it.
+    Each history holds its owner's closes, so the same fault sits in the stored series at one
+    owner's members and only in the second vendor at the other's."""
+    OWNERS = {"090360 KS": "Yahoo", "098460 KS": "Yahoo", "108490 KS": "MarketStack", "277810 KS": "MarketStack",
+              "000660 KS": "Yahoo", "005930 KS": "Yahoo", "012450 KS": "Yahoo", "189300 KS": "Yahoo"}
+    # flagged days per member and month, as the failing run counted them
+    FLAGGED = {
+        "2022-02": {"090360 KS": 4, "098460 KS": 5, "108490 KS": 4, "277810 KS": 1},
+        "2022-03": {"090360 KS": 6, "098460 KS": 7, "108490 KS": 2, "277810 KS": 6},
+        "2023-02": {"090360 KS": 3, "098460 KS": 2, "108490 KS": 3, "277810 KS": 3},
+        "2025-05": {"000660 KS": 2, "005930 KS": 1, "012450 KS": 3, "090360 KS": 3, "098460 KS": 3},
+        "2025-06": {"000660 KS": 3, "005930 KS": 3, "012450 KS": 2, "090360 KS": 2, "098460 KS": 1,
+                    "277810 KS": 1},
+        "2025-07": {"005930 KS": 2, "012450 KS": 3, "090360 KS": 1, "098460 KS": 3, "108490 KS": 2},
+        "2025-08": {"000660 KS": 4, "005930 KS": 1, "012450 KS": 3, "090360 KS": 2, "098460 KS": 2,
+                    "108490 KS": 1, "189300 KS": 2, "277810 KS": 1},
+    }
+    KEYS = ["H3 KS " + m for m in sorted(FLAGGED)]
+
+    def vendors(self, t):
+        """(Yahoo bars, MarketStack bars) for ticker t: the right closes, with each month's
+        flagged days wrong at the vendor at fault (Yahoo in 2022 and 2023, MarketStack in 2025)."""
+        right, y, m = {}, {}, {}
+        for mth in sorted(self.FLAGGED):
+            ds = [d for d in sessions(mth + "-01", 23) if d.startswith(mth)]
+            for i, d in enumerate(ds):
+                right[d] = 100.0 * (1.002 ** len(right))
+            wrong = set(ds[1::2][:self.FLAGGED[mth].get(t, 0)])
+            for d in ds:
+                c = right[d]
+                y[d] = {"date": d, "close": c, "volume": 1000}
+                m[d] = {"date": d, "close": c, "volume": 600}
+                if d in wrong and mth < "2025":
+                    y[d] = {"date": d, "close": c / 1.02, "volume": 0}        # a stale or late print
+                elif d in wrong:
+                    m[d] = {"date": d, "close": c * 1.02, "volume": 500}      # a wrong close, traded
+        return y, m
+
+    def run_check(self, defects, repaired=False):
+        """repaired: the stored histories as repair_vendor_defects.py leaves them, each listed
+        vendor's closes at the histories it owns replaced from the other vendor."""
+        tmp = Path(tempfile.mkdtemp())
+        files, bars = {}, {}
+        for t, own in self.OWNERS.items():
+            y, m = self.vendors(t)
+            bars[t] = (y, m)
+            stored = dict(y if own == "Yahoo" else m)
+            if repaired:
+                for d in stored:
+                    if own == "Yahoo" and d < "2025":
+                        stored[d] = m[d]
+                    elif own == "MarketStack" and d >= "2025":
+                        stored[d] = y[d]
+            h = {"ticker": t, "native_currency": "KRW",
+                 "series": [{"date": d, "close": b["close"] / 1400, "native_close": b["close"]}
+                            for d, b in sorted(stored.items())]}
+            files[t] = tmp / (t.replace(" ", "_") + ".json")
+            files[t].write_text(json.dumps(h))
+        orig = (chi.hist_path, chi.sources, chi.time.sleep, chi.load_defects, chi.say)
+        msgs = []
+        chi.hist_path = lambda t: files[t]
+
+        def sources(h):
+            y, m = bars[h["ticker"]]
+            return ("Yahoo", y, "MarketStack", m) if self.OWNERS[h["ticker"]] == "Yahoo" else \
+                ("MarketStack", m, "Yahoo", y)
+        chi.sources = sources
+        chi.time.sleep = lambda s: None
+        chi.load_defects = lambda: list(defects)
+        chi.say = lambda m, level=None: msgs.append((level, m))
+        try:
+            failed = chi.check(list(self.OWNERS))
+        finally:
+            chi.hist_path, chi.sources, chi.time.sleep, chi.load_defects, chi.say = orig
+        return failed, msgs
+
+    def registry(self):
+        return json.loads((chi.ROOT / "data" / "registries" / "vendor_defects.json").read_text())["defects"]
+
+    def before(self):
+        """The registry as it stood before the Seoul episodes were listed."""
+        out = []
+        for x in self.registry():
+            if x.get("vendor") == "Yahoo":
+                continue
+            out.append(dict(x, exchanges=[e for e in x.get("exchanges", []) if e != "KS"])
+                       if x.get("id") == "marketstack-asia-2025-05" else x)
+        return out
+
+    def test_the_owners_are_the_registry_s(self):
+        from history_owner import owner
+        for t, own in self.OWNERS.items():
+            self.assertEqual(owner(t, str(chi.ROOT)), own, t)
+
+    def test_the_fixture_reproduces_the_failing_run(self):
+        failed, msgs = self.run_check(self.before())
+        self.assertEqual(failed, self.KEYS)
+        feb = next(m for level, m in msgs if level == "error" and "on KS in 2022-02" in m)
+        # the 2022 fault is Yahoo's: named from the thin bars, with the histories each vendor owns
+        self.assertIn("Yahoo's bars are thin", feb)
+        self.assertIn("108490 KS, 277810 KS hold MarketStack's closes", feb)
+        self.assertIn("090360 KS, 098460 KS hold Yahoo's closes", feb)
+        self.assertIn("repairs only the histories that vendor owns", feb)
+        may = next(m for level, m in msgs if level == "error" and "on KS in 2025-05" in m)
+        self.assertIn("only the exchange's closes can tell", may)
+
+    def test_the_listed_episodes_clear_all_seven_months(self):
+        failed, msgs = self.run_check(self.registry())
+        self.assertEqual(failed, [])
+        info = [m for level, m in msgs if level is None]
+        self.assertTrue(any("inside MarketStack's listed episode marketstack-asia-2025-05" in m for m in info))
+        self.assertTrue(any("inside Yahoo's listed episode yahoo-kosdaq-2022-01" in m for m in info))
+        self.assertTrue(any("inside Yahoo's listed episode yahoo-kosdaq-2023-01" in m for m in info))
+
+    def test_the_listed_episodes_name_the_histories_due_for_repair(self):
+        _f, msgs = self.run_check(self.registry())
+        info = [m for level, m in msgs if level is None]
+        self.assertTrue(any("090360 KS, 098460 KS) fall inside Yahoo's listed episode yahoo-kosdaq-2022-01, and "
+                            "Yahoo owns these histories" in m for m in info))
+        self.assertTrue(any("108490 KS, 277810 KS) fall inside MarketStack's listed episode marketstack-asia-2025-05, "
+                            "and MarketStack owns these histories" in m for m in info))
+
+    def test_once_repaired_nothing_differs(self):
+        failed, msgs = self.run_check(self.registry(), repaired=True)
+        self.assertEqual(failed, [])
+        self.assertFalse(any("isolated members" in m or "owns these histories" in m for _l, m in msgs))
+
+    def test_a_stored_series_the_other_vendor_is_wrong_on_is_never_asked_to_repair(self):
+        # 2025: every flagged history MarketStack is wrong on but Yahoo owns is left out, so no
+        # message asks for a correct stored series to be repaired
+        failed, msgs = self.run_check(self.registry())
+        for _l, m in msgs:
+            if "2025" in m and "H3" in m:
+                self.fail(m)
+
+    def test_thin_side(self):
+        self.assertEqual(chi.thin_side({"volume": 0}, {"volume": 5000}), "primary")
+        self.assertEqual(chi.thin_side({"volume": 9000}, {"volume": 800}), "second")
+        self.assertIsNone(chi.thin_side({"volume": 9000}, {"volume": 4000}))
+        self.assertIsNone(chi.thin_side({"volume": 0}, {"volume": 0}))
+        self.assertIsNone(chi.thin_side({}, {"volume": 10}))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1 if "-v" not in sys.argv else 2)

@@ -8,12 +8,36 @@
     {
       "id": "marketstack-asia-2025-05",
       "vendor": "MarketStack",
-      "exchanges": ["JP", "TT", "HK", "C1", "C2"],
+      "exchanges": ["JP", "TT", "HK", "C1", "C2", "KS"],
       "from": "2025-05-01",
       "to": "2025-08-31",
       "replacement": "Yahoo",
-      "reason": "MarketStack's Tokyo, Taipei, Hong Kong, Shanghai and Shenzhen feed in May to August 2025 left sessions undelivered (Tokyo's 42 market-wide missing days among them) and delivered closes that differ from the exchange's own on many of the rest, by 0.5% to 8%. Outside the span the stored closes and Yahoo's agree on effectively every day.",
-      "evidence": "Diagnosis of the preview store on 19 December 2026: 441 stored closes in the span more than 0.5% from Yahoo's while the two agree on the days around them (Tokyo 227, Shanghai 86, Taipei 67, Shenzhen 47, Hong Kong 14), across 58 histories. Every sampled day checked against an independent source matched Yahoo and none matched the stored close: Taiwan Stock Exchange daily closes 11 of 11, Tencent's Shanghai, Shenzhen and Hong Kong closes 36 of 36, Yahoo Japan 19 of 19. The same months hold most of the store's missing sessions.",
+      "reason": "MarketStack's Tokyo, Taipei, Hong Kong, Shanghai, Shenzhen and Seoul feed in May to August 2025 left sessions undelivered (Tokyo's 42 market-wide missing days among them; at Seoul fewer than half the sessions arrived) and delivered closes that differ from the exchange's own on many of the rest, by 0.5% to 8%. Outside the span the stored closes and Yahoo's agree on effectively every day.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026: 441 stored closes in the span more than 0.5% from Yahoo's while the two agree on the days around them (Tokyo 227, Shanghai 86, Taipei 67, Shenzhen 47, Hong Kong 14), across 58 histories. Every sampled day checked against an independent source matched Yahoo and none matched the stored close: Taiwan Stock Exchange daily closes 11 of 11, Tencent's Shanghai, Shenzhen and Hong Kong closes 36 of 36, Yahoo Japan 19 of 19. The same months hold most of the store's missing sessions. Seoul was added on 19 December 2026, after the preview's weekly check failed its H3 on KS in each of the four months (temporary branch claude/diag-ks-20261219 of the private preview): of the 51 days flagged at Seoul members, Daum Finance's KRX closes matched Yahoo's on 49 and MarketStack's on 1, the other falling on Hanwha Aerospace's rights-issue adjustment of May 2025, and Naver Finance's daily closes agreed. Over the four months Yahoo's closes matched Daum's on 883 of 891 sessions at 11 Seoul histories (the other eight: seven Hanwha Aerospace days across that adjustment and one Robotis day), while MarketStack delivered 409 of those sessions, 277 of them matching. The Seoul histories Yahoo owns (Samsung Electronics, SK hynix, Hanwha Aerospace and the KOSDAQ override names) hold Yahoo's closes, which are right, so the entry repairs only the four MarketStack owns (Robotis, Rainbow Robotics, Doosan Robotics, Yuil Robotics).",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "yahoo-kosdaq-2022-01",
+      "vendor": "Yahoo",
+      "exchanges": ["KS"],
+      "tickers": ["090360 KS", "098460 KS", "108490 KS", "189300 KS", "277810 KS"],
+      "from": "2022-01-01",
+      "to": "2022-03-31",
+      "replacement": "MarketStack",
+      "reason": "Yahoo's KOSDAQ bars (.KQ) in January to March 2022 repeat the previous session's close with no volume on sessions the exchange traded in full. MarketStack's KOSDAQ closes match the exchange's on every session of these months.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), after the weekly check failed its H3 on KS for February and March 2022: of the 35 days flagged at the four KOSDAQ members (Robostar, Koh Young, Robotis, Rainbow Robotics), Daum Finance's KRX closes matched MarketStack's on all 35 and Yahoo's on none, and Naver Finance's daily closes agreed (for Robotis, whose basis differs, by daily returns). Over February and March MarketStack's daily returns matched Naver's on every session at the six KOSDAQ histories in the store, Yahoo's on 130 of 204; Naver shows one more such Yahoo day in January at each Yahoo-owned KOSDAQ history and none at the MarketStack-owned. The histories MarketStack owns hold MarketStack's closes, which are right; the entry repairs the three Yahoo owns (Robostar, Koh Young, Intellian) from MarketStack. Yahoo's KOSPI bars (.KS) carry the same placeholders on the same days, and MarketStack's KOSPI bars are identical to Yahoo's, placeholders included, so neither vendor can repair those, and they are not listed.",
+      "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
+    },
+    {
+      "id": "yahoo-kosdaq-2023-01",
+      "vendor": "Yahoo",
+      "exchanges": ["KS"],
+      "tickers": ["090360 KS", "098460 KS", "108490 KS", "189300 KS", "277810 KS"],
+      "from": "2023-01-01",
+      "to": "2023-02-28",
+      "replacement": "MarketStack",
+      "reason": "Yahoo's KOSDAQ bars (.KQ) in January and February 2023 carry a token volume and the previous session's close on sessions the exchange traded in full. MarketStack's KOSDAQ closes match the exchange's on every session of these months.",
+      "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-ks-20261219 of the private preview), after the weekly check failed its H3 on KS for February 2023: of the 11 days flagged at the four KOSDAQ members, Daum Finance's KRX closes matched MarketStack's on all 11 and Yahoo's on none, with Yahoo's volume on those days a few per cent of MarketStack's at most, and Naver Finance's daily closes agreed. In February MarketStack's daily returns matched Naver's on every session at the six KOSDAQ histories in the store, Yahoo's on 80 of 120; Naver shows one or two more such Yahoo days in January at each Yahoo-owned KOSDAQ history and none at the MarketStack-owned. The entry repairs the three Yahoo owns from MarketStack; the KOSPI placeholders of the same days are shared by both vendors and are not listed.",
       "decided": "2026-12-19, under Robert's decision of 18 December 2026 to correct the stored history and date the correction on the methodology page"
     },
     {

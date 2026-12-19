@@ -17,7 +17,9 @@ vendor owns (history_owner.py) on a listed exchange (and, where the episode name
 those), this:
 
 1. fetches the replacement source's bars (Yahoo, under the pipeline's own symbol mapping and
-   conversion at the reference rates, as the refill does);
+   conversion at the reference rates, as the refill does; or, for an episode of Yahoo's whose
+   replacement is MarketStack, MarketStack's under its verified route, such as Yahoo's KOSDAQ
+   closes of February and March 2022 and February 2023);
 2. sets the basis on native closes over the BASIS_DAYS before and after the span, and refuses
    the history unless each side holds MIN_SIDE common days, AGREE of them within BASIS_TOL of
    the basis, and each side's median within BASIS_TOL of it (so no split, bonus issue or venue
@@ -308,9 +310,30 @@ def due(doc, defect):
     return have < int(rec.get("bars") or 0)
 
 
+def replacement_bars(src, repl, t, country, a, b, today):
+    """({date: bar}, None) or (None, why): the replacement source's bars over the span [a, b] and
+    the BASIS_DAYS either side of it, which set the basis. Yahoo (the default) is fetched under
+    the pipeline's own symbol mapping; MarketStack, for an episode of Yahoo's, under its verified
+    route (marketstack_symbols.json)."""
+    lo = date.fromisoformat(a) - timedelta(days=BASIS_DAYS)
+    if repl == "Yahoo":
+        ysym = src.yahoo_symbol(t, country)
+        if not ysym:
+            return None, "no replacement symbol"
+        return {r["date"]: r for r in src.yahoo(ysym, lo, today)}, None
+    if repl == "MarketStack":
+        route = src.own_marketstack(t, country)
+        if not route:
+            return None, "no MarketStack route"
+        hi = min(date.fromisoformat(b) + timedelta(days=BASIS_DAYS), today)
+        return {r["date"]: r for r in src.marketstack(t, country, route, lo, hi)}, None
+    return None, "unknown replacement {!r}".format(repl)
+
+
 def run(history_dir, defects, src, tickers, countries, owner, apply, members=()):
-    """Repair every due history. src: refill_history_gaps.Sources (yahoo_symbol, yahoo); owner:
-    ticker -> vendor name. Returns {defect id: counts}."""
+    """Repair every due history. src: refill_history_gaps.Sources (yahoo_symbol, yahoo, and for an
+    episode whose replacement is MarketStack, own_marketstack and marketstack); owner: ticker ->
+    vendor name. Returns {defect id: counts}."""
     out = {}
     today = date.today()
     for defect in defects:
@@ -339,14 +362,14 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
             if not due(doc, defect):
                 res["already"] += 1
                 continue
-            ysym = src.yahoo_symbol(t, countries.get(t, ""))
-            if not ysym:
-                res["refused"].append((t, "no replacement symbol"))
-                continue
+            repl = defect.get("replacement") or "Yahoo"
             try:
-                got = {r["date"]: r for r in src.yahoo(ysym, date.fromisoformat(a) - timedelta(days=BASIS_DAYS), today)}
+                got, why = replacement_bars(src, repl, t, countries.get(t, ""), a, b, today)
             except Exception as ex:  # one member's failure must not stop the rest
                 res["refused"].append((t, "the replacement failed ({})".format(type(ex).__name__)))
+                continue
+            if got is None:
+                res["refused"].append((t, why))
                 continue
             stored = {str(r.get("date"))[:10]: r for r in series if r.get("date")}
             usd = is_usd(doc, t)
@@ -367,7 +390,7 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
             if apply:
                 doc["series"] = new
                 doc.setdefault("vendor_defect_repairs", {})[did] = {
-                    "date": today.isoformat(), "bars": replaced + added, "source": "Yahoo"}
+                    "date": today.isoformat(), "bars": replaced + added, "source": repl}
                 p.write_text(json.dumps(doc, indent=2))
     return out
 
@@ -400,7 +423,8 @@ def main(argv=None):
                   r["members"], r["replaced"], r["changed"], BASIS_TOL, r["added"], r["kept"], r["already"],
                   len(r["refused"]),
                   " ({})".format("; ".join("{}: {}".format(t, w) for t, w in r["refused"][:12])) if r["refused"] else ""))
-    print("Yahoo calls used: {}".format(src.yahoo_calls))
+    print("Yahoo calls used: {}; MarketStack calls used: {}".format(
+        src.yahoo_calls, src.ms_calls() if hasattr(src, "ms_calls") else 0))
     return 0
 
 

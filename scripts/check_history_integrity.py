@@ -27,7 +27,15 @@ from the other vendor, and compares the stored history with it:
                    Tokyo, Taipei, Hong Kong, Shanghai and Shenzhen closes of May to August
                    2025 were such an episode (data/registries/vendor_defects.json, repaired by
                    repair_vendor_defects.py). Days inside a listed episode, when the second
-                   vendor is the one listed, are left out: that vendor is known to be wrong there.
+                   vendor is the one listed, are left out and reported against that vendor: it
+                   is known to be wrong there, and the stored closes are right.
+                   The stored closes of one exchange can come from either vendor (Yahoo owns
+                   its override and corporate-action names), so an episode is a disagreement
+                   between the two vendors, not a finding against the stored series: the
+                   message names the histories each vendor owns and which vendor's bars are
+                   thin (volume under a tenth of the other's: a stale or lagged print), and
+                   asks for the wrong vendor's episode to be listed, which repairs only the
+                   histories that vendor owns and leaves the rest alone.
 
 One-day blips (a bad bar in either series) are counted, not failed, and so is a scatter at one
 or two members, which is usually the second vendor's own error or an adjustment it applies.
@@ -71,6 +79,7 @@ SHIFT_PCT, HOLD = 2.0, 5
 FAR_BP, FAR_SHARE, VENDOR_AGREE = 50.0, 0.10, 0.80
 REBUILD_AGREE = 0.90
 EPISODE_MEMBERS, EPISODE_DAYS, EPISODE_NEIGHBOURS = 3, 10, 10
+THIN_SHARE = 0.10     # a bar whose volume is under this share of the other vendor's is thin
 DEFECTS = ROOT / "data" / "registries" / "vendor_defects.json"
 SPLITLIKE = (0.55, 1.8)
 MOVE_CONFIRM = 0.02   # a split-like one-day move the second vendor shows within 2% is a market move
@@ -244,15 +253,45 @@ def load_defects():
         return []
 
 
+def listed_defect(defects, vendor, suffix, d, ticker=None):
+    """The id of the listed episode of `vendor` on the exchange `suffix` that day d falls inside
+    (for an episode confined to named tickers, only at those), or None. A stale_repeats episode
+    doesn't count: it covers placeholder bars only, repaired bar by bar, so any other wrong close
+    on that exchange must still raise the alarm."""
+    for x in defects:
+        if x.get("vendor") == vendor and suffix in (x.get("exchanges") or []) \
+                and x.get("kind") != "stale_repeats" \
+                and (not x.get("tickers") or ticker in x["tickers"]) \
+                and x.get("from", "") <= d <= x.get("to", ""):
+            return x.get("id") or "(unnamed)"
+    return None
+
+
 def known_defect(defects, vendor, suffix, d, ticker=None):
-    """Whether day d falls inside a listed episode of `vendor` on the exchange `suffix` (for an
-    episode confined to named tickers, only at those). A stale_repeats episode doesn't count: it
-    covers placeholder bars only, repaired bar by bar, so any other wrong close on that exchange
-    must still raise the alarm."""
-    return any(x.get("vendor") == vendor and suffix in (x.get("exchanges") or [])
-               and x.get("kind") != "stale_repeats"
-               and (not x.get("tickers") or ticker in x["tickers"])
-               and x.get("from", "") <= d <= x.get("to", "") for x in defects)
+    """Whether day d falls inside a listed episode of `vendor` on the exchange `suffix`."""
+    return listed_defect(defects, vendor, suffix, d, ticker) is not None
+
+
+def _volume(bar):
+    try:
+        v = float((bar or {}).get("volume"))
+    except (TypeError, ValueError):
+        return None
+    return v if v >= 0 else None
+
+
+def thin_side(pbar, sbar):
+    """"primary" or "second": the vendor whose bar on the day is thin, its volume under
+    THIN_SHARE of the other's (a stale or lagged print); None when neither is, or a volume is
+    missing."""
+    pv, sv = _volume(pbar), _volume(sbar)
+    if pv is None or sv is None:
+        return None
+    if sv > 0 and pv < THIN_SHARE * sv:
+        return "primary"
+    if pv > 0 and sv < THIN_SHARE * pv:
+        return "second"
+    return None
 
 
 def episodes(off, members_min=EPISODE_MEMBERS, days_min=EPISODE_DAYS):
@@ -264,6 +303,28 @@ def episodes(off, members_min=EPISODE_MEMBERS, days_min=EPISODE_DAYS):
         if len(per) >= members_min and n >= days_min:
             out.append((sfx, month, len(per), n))
     return out
+
+
+def episode_message(n, m, per, owners, thin):
+    """The body of an H3 message: per {ticker: days}, owners {ticker: vendor whose closes the
+    stored history holds}, thin {vendor: days its bar was thin}. It names the histories each
+    vendor owns, so a listing repairs only the wrong vendor's and leaves the right ones alone."""
+    by_owner = {}
+    for t in sorted(per):
+        by_owner.setdefault(owners.get(t, "?"), []).append(t)
+    held = "; ".join("{} hold{} {}'s closes".format(", ".join(ts), "" if len(ts) > 1 else "s", v)
+                     for v, ts in sorted(by_owner.items()))
+    lead = max(thin.items(), key=lambda kv: kv[1]) if thin else None
+    if lead and lead[1] * 2 >= n:
+        hint = ("{}'s bars are thin (volume under {:.0%} of the other vendor's) on {} of the {} days, which "
+                "points to {}".format(lead[0], THIN_SHARE, lead[1], n, lead[0]))
+    else:
+        hint = "Neither vendor's bars are thin on most of the days, so only the exchange's closes can tell"
+    return ("{} stored closes at {} members sit more than {:.0f} bp from the other vendor on days the two agree "
+            "around ({}). {}. Confirm against the exchange which vendor is wrong and list that vendor's episode "
+            "in vendor_defects.json with its evidence and the other as replacement: repair_vendor_defects.py then "
+            "repairs only the histories that vendor owns, and the others, which hold the right closes, are left "
+            "alone; or acknowledge it".format(n, m, FAR_BP, held, hint))
 
 
 def load_acks():
@@ -281,7 +342,7 @@ def check(tickers):
     failed = []
     defects = load_defects()
     from history_gaps import exchange_from_doc
-    off = {}
+    off, owners, thin, left_out, due = {}, {}, {}, {}, {}
     for t in tickers:
         p = hist_path(t)
         if not p.exists():
@@ -294,10 +355,24 @@ def check(tickers):
             continue
         r = compare(h, pb, sb)
         sfx = exchange_from_doc(t, h)
+        owners[t] = pn
         for d in r["off_second"]:
-            if not known_defect(defects, sn, sfx, d, t):
-                per = off.setdefault((sfx, d[:7]), {})
-                per[t] = per.get(t, 0) + 1
+            did = listed_defect(defects, sn, sfx, d, t)
+            if did:
+                lo = left_out.setdefault((did, sn), {})
+                lo[t] = lo.get(t, 0) + 1
+                continue
+            per = off.setdefault((sfx, d[:7]), {})
+            per[t] = per.get(t, 0) + 1
+            own = listed_defect(defects, pn, sfx, d, t)
+            if own:                     # the history's own vendor is listed: wrong until repaired
+                du = due.setdefault((own, pn), {})
+                du[t] = du.get(t, 0) + 1
+            side = thin_side(pb.get(d), (sb or {}).get(d))
+            if side:
+                th = thin.setdefault((sfx, d[:7]), {})
+                v = pn if side == "primary" else sn
+                th[v] = th.get(v, 0) + 1
         findings = []
         for d, pct, vendor in r["shifts"]:
             if vendor:
@@ -323,12 +398,18 @@ def check(tickers):
         elif r["blips"]:
             say("{}: {} one-day differences against {} (not failed)".format(t, r["blips"], pn))
         time.sleep(0.4)
+    for (did, vendor), per in sorted(left_out.items()):
+        say("{} closes at {} members ({}) fall inside {}'s listed episode {}: left out, as that vendor is "
+            "the one at fault there and the stored closes are right".format(
+                sum(per.values()), len(per), ", ".join(sorted(per)), vendor, did))
+    for (did, vendor), per in sorted(due.items()):
+        say("{} stored closes at {} members ({}) fall inside {}'s listed episode {}, and {} owns these histories: "
+            "repair_vendor_defects.py replaces them on the next data run".format(
+                sum(per.values()), len(per), ", ".join(sorted(per)), vendor, did, vendor))
     for sfx, month, m, n in episodes(off):
         key = "H3 {} {}".format(sfx, month)
-        msg = ("H3 vendor episode on {} in {}: {} stored closes at {} members sit more than {:.0f} bp from the "
-               "second vendor on days the two agree around ({}); list it in vendor_defects.json with its "
-               "evidence once checked against the exchange, or acknowledge it".format(
-                   sfx, month, n, m, FAR_BP, ", ".join(sorted(off[(sfx, month)]))))
+        msg = "H3 vendor episode on {} in {}: {}".format(sfx, month, episode_message(
+            n, m, off[(sfx, month)], owners, thin.get((sfx, month), {})))
         if key in acks:
             say("{}: acknowledged until {} ({})".format(msg, acks[key].get("until"), acks[key].get("reason", "")))
         else:
