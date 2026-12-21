@@ -1,6 +1,6 @@
 # Robotnik Data Quality — Weekly Report
-**Generated:** 14-Dec-2026 10:27 UTC
-**Period:** 07-Dec to 14-Dec-2026
+**Generated:** 21-Dec-2026 01:48 UTC
+**Period:** 14-Dec to 21-Dec-2026
 
 ## 🟢 Ready for Reinstatement
 No entities ready for reinstatement.
