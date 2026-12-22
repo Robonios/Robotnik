@@ -201,5 +201,90 @@ class DeriveTest(unittest.TestCase):
         self.assertTrue(all(b["native_close"] == YEN[b["date"]] * 1.5 for b in series))
 
 
+TW = sessions("2021-05-07", 200)                     # the Taiwanese histories' first stored bar
+CUT = "2021-12-20"                                   # where a five-year Yahoo fetch began on 2026-12-19
+TWREF = {d: 0.0357 * (1 + 0.003 * ((i * 5) % 7 - 3)) for i, d in enumerate(TW)}      # USD per TWD
+TWYAHOO = {d: r * (1 + 0.004 * ((i * 3) % 5 - 2)) for i, (d, r) in enumerate(sorted(TWREF.items()))}
+TWD_CLOSE = {d: 300.0 + 0.5 * ((i * 13) % 40) for i, d in enumerate(TW)}             # 0.5 steps
+
+
+class FakeYahoo:
+    """fetch_yahoo_daily as Yahoo answers it: a five-year range starts on CUT, the full range
+    ten years back."""
+    def __init__(self):
+        self.sizes = []
+
+    def fetch_yahoo_daily(self, symbol, output_size="full", local_dates=True):
+        self.sizes.append(output_size)
+        first = CUT if output_size == "5y" else "2016-12-19"
+        src = TWYAHOO if symbol.endswith("USD=X") else TWD_CLOSE
+        return {"series": {d: {"close": v} for d, v in src.items() if d >= first}}
+
+
+class YahooRangeTest(unittest.TestCase):
+    """19 December 2026: the one-off fetched five years of Yahoo, which began after the first stored
+    bars, so the Taiwanese bars of 2021 converted at Yahoo's former rate had no candidate."""
+
+    def setUp(self):
+        self.saved = dict(cx.cc._FX_CACHE)
+        cx.cc._FX_CACHE["TWD"] = {"rates": dict(TWREF), "dates": sorted(TWREF), "source": "CBC"}
+        self.fake = FakeYahoo()
+        self.real = sys.modules.get("fetch_yahoo")
+        sys.modules["fetch_yahoo"] = self.fake
+        cx._YAHOO_FX.clear()
+
+    def tearDown(self):
+        cx.cc._FX_CACHE.clear()
+        cx.cc._FX_CACHE.update(self.saved)
+        if self.real is not None:
+            sys.modules["fetch_yahoo"] = self.real
+        else:
+            sys.modules.pop("fetch_yahoo", None)
+        cx._YAHOO_FX.clear()
+
+    def stored(self):
+        out = []
+        for d in TW:
+            n = TWD_CLOSE[d]
+            if d < CUT:
+                u = round(n * TWYAHOO[d], 6)                 # converted at Yahoo's former rate
+                out.append({"date": d, "open": u, "high": u, "low": u, "close": u, "volume": 1})
+            else:
+                u = round(n * TWREF[d], 6)
+                out.append({"date": d, "open": u, "high": u, "low": u, "close": u, "volume": 1,
+                            "native_close": n})
+        return out
+
+    def test_the_former_rate_reaches_the_first_stored_bar(self):
+        yfx = cx._yahoo_fx_utc("TWD")
+        self.assertLessEqual(min(yfx), TW[0])
+        self.assertEqual(set(self.fake.sizes), {cx.YAHOO_RANGE})
+
+    def test_the_2021_bars_are_derived_at_yahoo_s_rate_and_moved_to_the_reference_rate(self):
+        series = self.stored()
+        pre = sum(1 for d in TW if d < CUT)
+        c = cx.derive_natives(series, "TWD", [("reference", lambda d: cx.cc.fx_rate("TWD", d)),
+                                              ("yahoo-utc", cx._prior(cx._yahoo_fx_utc("TWD")))])
+        self.assertEqual((c["derived_reference"], c["derived_yahoo-utc"], c["not_derived"]), (0, pre, 0))
+        have, changed, missing = cx.convert_series(series, "TWD")
+        self.assertEqual((have, missing), (len(TW), 0))
+        self.assertEqual(changed, sum(1 for d in TW if d < CUT and abs(TWYAHOO[d] / TWREF[d] - 1) > 1e-9))
+        for b in series:
+            self.assertAlmostEqual(b["close"], TWD_CLOSE[b["date"]] * TWREF[b["date"]], places=5)
+
+    def test_a_five_year_rate_would_have_left_them(self):
+        series = self.stored()
+        five = {d: v for d, v in TWYAHOO.items() if d >= CUT}
+        c = cx.derive_natives(series, "TWD", [("reference", lambda d: cx.cc.fx_rate("TWD", d)),
+                                              ("yahoo-utc", cx._prior(five))])
+        self.assertEqual(c["derived_yahoo-utc"], 0)
+        self.assertEqual(c["no_rate_yahoo-utc"], sum(1 for d in TW if d < CUT))   # reported, not silent
+
+    def test_the_own_source_is_fetched_over_the_full_range(self):
+        got = cx._native_closes({"yahoo_symbol": "2395.TW"})
+        self.assertLessEqual(min(got), TW[0])
+        self.assertEqual(self.fake.sizes, [cx.YAHOO_RANGE])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1 if "-v" not in sys.argv else 2)
