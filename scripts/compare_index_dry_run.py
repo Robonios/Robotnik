@@ -4,8 +4,8 @@
 index-dry-run.yml recomputes the index family from the pipeline's cached inputs into a
 gitignored folder (ROBOTNIK_INDEX_OUT) and checks out main's published files; this
 script reports, per series, how far the dry run departs from main: common dates, the
-largest absolute difference and its date, the first date that differs, and the two
-latest levels. It also lists constituents added to or dropped from weights.json.
+largest absolute difference and its date, the first date that differs, the two latest
+levels, and the days whose daily return the dry run moves, with the move in basis points. It also lists constituents added to or dropped from weights.json.
 
 The Composite is forward-only and is not recomputed here. Since version 1.1 it takes
 both ends of each weekly return from the current Public Equities series, so a
@@ -40,11 +40,32 @@ def series_of(path, key=None):
     return {p["date"]: p["value"] for p in node.get("series") or []}
 
 
+RESTATED_BP = 0.5   # a day whose return the dry run moves by at least this is listed
+LISTED_DAYS = 12    # the largest such days listed per series
+
+
+def restated_days(base, dry):
+    """[(date, difference in basis points)]: the days on which the dry run's daily return
+    differs from main's by at least RESTATED_BP, largest first."""
+    common = sorted(set(base) & set(dry))
+    out = []
+    for a, b in zip(common, common[1:]):
+        if base[a] and dry[a]:
+            diff = (dry[b] / dry[a] - base[b] / base[a]) * 1e4
+            if abs(diff) >= RESTATED_BP:
+                out.append((b, diff))
+    return sorted(out, key=lambda x: -abs(x[1]))
+
+
 def compare(name, base, dry):
     common = sorted(set(base) & set(dry))
     if not common:
         say("{}: no common dates (main {}, dry run {})".format(name, len(base), len(dry)))
         return False
+    days = restated_days(base, dry)
+    if days:
+        say("{}: {} days whose daily return moves by {} bp or more; the largest: {}".format(
+            name, len(days), RESTATED_BP, ", ".join("{} {:+.1f} bp".format(d, x) for d, x in days[:LISTED_DAYS])))
     diffs = [(abs(dry[d] - base[d]), d) for d in common]
     worst, at = max(diffs)
     first = next((d for delta, d in sorted(diffs, key=lambda x: x[1]) if delta > TOLERANCE), None)

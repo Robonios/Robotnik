@@ -1,0 +1,127 @@
+{
+  "_meta": {
+    "purpose": "Rights issues at index members and fund-basket holdings, each checked against the exchange's or the company's notice. scripts/rights_adjustments.py multiplies every stored bar before the ex-date by the factor, so a rights issue is not recorded as a fall, whichever vendor owns the history, and leaves alone a history whose vendor already applied it. Hand-maintained; add a rights issue once its terms are checked against the notice. Approved by Robert on 19 December 2026.",
+    "updated": "2026-12-19",
+    "rule": "factor = TERP / C, the standard rights factor: TERP = (C + r x S) / (1 + r), with C the last cum-rights close on the exchange, S the subscription price known on the ex-date (in Korea the first issue price, which the exchange's ex-rights base price uses) and r the new shares offered per existing share as the offer states it. Prices appear here only in relative form: subscription_to_cum is S / C.",
+    "fields": "id; ticker (registry id); ex_date (first session ex-rights); new_per_old (r); subscription_to_cum (S / C); factor (TERP / C, which (1 + r x S / C) / (1 + r) gives); source (the exchange's or company's notice); vendors: each vendor's treatment in its split-adjusted closes, as observed against the exchange's own closes ('adjusts' or 'does not adjust'; 'partial' when it applied its own factor to a few sessions before the ex-date only, which a history it owns has undone first); note",
+    "reviewed": "On 19 December 2026 the members and fund-basket holdings were checked for rights issues since 2021: the Seoul listings against the Korea Exchange's unadjusted closes and its ex-rights base prices (Daum Finance, Naver Finance), the Taipei listings against TWSE's ex-rights results (TWT49U), every stored history against Yahoo's for a lasting shift between the two, and Yahoo's split records. Found before the stored history begins, so with no stored bar to adjust: Intellian Technologies, ex-rights 17 June 2021 (record date 18 June 2021, 1,608,000 new shares; its history starts in October 2021). Other dilutive distributions found are listed under other_actions: the weekly history check's H4 knows them, and they are not adjusted by this register.",
+    "evidence": "Diagnosis of the preview store on 19 December 2026 (temporary branch claude/diag-rights-20261219 of the private preview, private logs): the stored, Yahoo's and the exchange's closes around each ex-date. MarketStack's v2 split-adjusted closes adjust no rights issue (scripts/guard_corporate_actions.py; its histories of Robotis, Eutelsat and Avio carry none; the corporate-action sweep of 5 June 2026 measured its older bars of Intellian, Ovzon and GomSpace above Yahoo's by the rights factor)."
+  },
+  "rights_issues": [
+    {
+      "id": "intellian-2023-05",
+      "ticker": "189300 KS",
+      "ex_date": "2023-05-25",
+      "new_per_old": 0.166719487,
+      "subscription_to_cum": 0.775266,
+      "factor": 0.967886,
+      "source": "Intellian Technologies' shareholder rights offering of 1,546,000 shares, 0.166719487 new shares per share held (securities filing as reported by Bizwatch, 26 April 2023: https://news.bizwatch.co.kr/article/market/2023/04/26/0015); the first issue price, which the ex-rights date used (IB Tomato, 1 June 2023: https://newstomato.com/ReadNews.aspx?no=1189684); new shares allotted on 26 May 2023, ex-rights 25 May.",
+      "vendors": {
+        "Yahoo": {"treatment": "adjusts", "evidence": "every stored bar before 25 May 2023 sits at 0.967886 of the exchange's close"},
+        "MarketStack": {"treatment": "does not adjust", "evidence": "corporate-action sweep of 5 June 2026: older bars above Yahoo's by 1.0332"}
+      },
+      "note": "The Korea Exchange's ex-rights base price, which counts treasury shares, gives 0.968085."
+    },
+    {
+      "id": "gomspace-2023-03",
+      "ticker": "GOMX SS",
+      "ex_date": "2023-03-29",
+      "new_per_old": 1.5,
+      "subscription_to_cum": 0.590909,
+      "factor": 0.754545,
+      "source": "GomSpace Group, rights issue of 17 March 2023: three subscription rights per share, two rights for one new share, last day with rights 28 March, first day ex-rights 29 March 2023 (https://gomspace.com/gomspace-resolves-on-a-rights-issue-of-approximately-sek-122-million-to-execute/).",
+      "vendors": {
+        "Yahoo": {"treatment": "adjusts", "evidence": "the corporate-action sweep of 5 June 2026 measured MarketStack's older bars above Yahoo's by 1.3253, the inverse of the factor"},
+        "MarketStack": {"treatment": "does not adjust", "evidence": "the same sweep"}
+      },
+      "note": "A fund-basket holding, not an index member. The cum-rights close is MarketStack's unadjusted bar of 28 March 2023, which Yahoo's adjusted bar confirms."
+    },
+    {
+      "id": "ovzon-2023-11",
+      "ticker": "OVZON SS",
+      "ex_date": "2023-11-17",
+      "new_per_old": 1.0,
+      "subscription_to_cum": 0.644699,
+      "factor": 0.82235,
+      "source": "Ovzon, terms of the rights issue of 13 November 2023: one subscription right per share, one right for one new share, last day with rights 16 November, first day ex-rights 17 November 2023 (https://mfn.se/a/ovzon/ovzon-sets-the-terms-of-the-rights-issue-of-approximately-sek-250-million).",
+      "vendors": {
+        "Yahoo": {"treatment": "adjusts", "evidence": "the corporate-action sweep of 5 June 2026 measured MarketStack's older bars above Yahoo's by 1.216, the inverse of the factor"},
+        "MarketStack": {"treatment": "does not adjust", "evidence": "the same sweep"}
+      },
+      "note": "The cum-rights close is MarketStack's unadjusted bar of 16 November 2023, which Yahoo's adjusted bar confirms."
+    },
+    {
+      "id": "hanwha-aerospace-2025-05",
+      "ticker": "012450 KS",
+      "ex_date": "2025-05-22",
+      "new_per_old": 0.0750828939,
+      "subscription_to_cum": 0.804706,
+      "factor": 0.986361,
+      "source": "Hanwha Aerospace's shareholder rights offering of 4,267,200 shares, 0.0750828939 new shares per share held (the company's offering FAQ: https://www.hanwhaaerospace.com/assets/content/%ED%95%9C%ED%99%94%EC%97%90%EC%96%B4%EB%A1%9C%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%9C%A0%EC%83%81%EC%A6%9D%EC%9E%90FAQ.pdf); first issue price disclosed on 21 May 2025 (Aju News: https://www.ajunews.com/view/20250521181316169); record date 23 May, ex-rights 22 May 2025 (https://securities.miraeasset.com/hku/hku4042/p02.do?check_data=init&BaseDate11=20250523&Stcd3=01245&DataBit=01&DataBit2=1).",
+      "vendors": {
+        "Yahoo": {"treatment": "does not adjust", "partial": {"from": "2025-05-13", "to": "2025-05-21", "factor": 0.986823},
+                  "evidence": "its bars of 13 to 21 May 2025 sit at 0.986823 of the exchange's close, every earlier bar at 1"},
+        "MarketStack": {"treatment": "does not adjust", "evidence": "adjusts no rights issue"}
+      },
+      "note": "The Korea Exchange's ex-rights base price, which counts all issued shares, gives 0.984706."
+    },
+    {
+      "id": "robotis-2025-09",
+      "ticker": "108490 KS",
+      "ex_date": "2025-09-29",
+      "new_per_old": 0.103301966,
+      "subscription_to_cum": 0.716779,
+      "factor": 0.973482,
+      "source": "Robotis, prospectus of 26 September 2025 on KIND: 1,349,528 new shares, 0.1033019660 new shares per share held (shares in issue less treasury shares), first issue price set on 25 September, ex-rights 29 September and record date 30 September 2025 (https://kind.krx.co.kr/external/2025/09/26/000235/20250926000506/10601.htm); the Korea Exchange's ex-rights base price (Edaily, 26 September 2025: https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03758886642304056).",
+      "vendors": {
+        "MarketStack": {"treatment": "does not adjust", "evidence": "its stored bars match the exchange's unadjusted closes"},
+        "Yahoo": {"treatment": "does not adjust", "partial": {"from": "2025-09-22", "to": "2025-09-26", "factor": 0.973482},
+                  "evidence": "its bars of 22 to 26 September 2025 sit at 0.973482 of the exchange's close (vendor_defects.json yahoo-robotis-2025-09)"}
+      },
+      "note": "The exchange's base price, which counts treasury shares, gives 0.973826."
+    },
+    {
+      "id": "avio-2025-11",
+      "ticker": "AVIO IM",
+      "ex_date": "2025-11-03",
+      "new_per_old": 0.75,
+      "subscription_to_cum": 0.542477,
+      "factor": 0.803919,
+      "source": "Avio, rights issue notice of 31 October 2025: three new shares for every four held (https://www.emarketstorage.it/sites/default/files/comunicati/2025-10/20251031_173684.pdf); Borsa Italiana's adjustment coefficient K of 0.80391858 from 3 November 2025 (https://www.borsaitaliana.it/notizie/comunicatiurgenti/k20251103.pdf).",
+      "vendors": {
+        "MarketStack": {"treatment": "does not adjust", "evidence": "its stored bars carry the full fall on 3 November"},
+        "Yahoo": {"treatment": "does not adjust", "evidence": "its bars match MarketStack's either side of the ex-date"}
+      },
+      "note": "Borsa Italiana computes K on its reference price, the factor here on the close."
+    },
+    {
+      "id": "eutelsat-2025-11",
+      "ticker": "ETL FP",
+      "ex_date": "2025-11-26",
+      "new_per_old": 0.7272727273,
+      "subscription_to_cum": 0.475352,
+      "factor": 0.779096,
+      "source": "Eutelsat, launch of the rights issue, 25 November 2025: eight new shares for eleven held, rights detached and shares ex-right on 26 November 2025 (https://www.eutelsat.com/media-press/media-centre/news/eutelsat-announces-today-launch-a-c-eur670-million-rights-issue-part); Eurex corporate action information (https://www.eurex.com/resource/blob/4822010/0fbcaad7f0b1a183c0fa8faed46bc8d5/data/Info_001_%20E3B_en.pdf).",
+      "vendors": {
+        "MarketStack": {"treatment": "does not adjust", "evidence": "its stored bars carry the full fall on 26 November"},
+        "Yahoo": {"treatment": "does not adjust", "partial": {"from": "2025-11-18", "to": "2025-11-25", "factor": 0.779085},
+                  "evidence": "its bars of 18 to 25 November 2025 sit at 0.779085 of MarketStack's, every earlier bar at 1; Euronext's adjusted history applies the same factor to every earlier bar"}
+      },
+      "note": "The reserved capital increase settled on 21 November 2025, priced above the market, offered no rights and is not adjusted."
+    }
+  ],
+  "other_actions": [
+    {"id": "air-liquide-2022-06", "ticker": "AI FP", "date": "2022-06-06", "kind": "bonus issue", "evidence": "Yahoo's split record 11:10", "stored": "adjusted: Yahoo owns the history (corporate-action route)"},
+    {"id": "air-liquide-2024-06", "ticker": "AI FP", "date": "2024-06-10", "kind": "bonus issue", "evidence": "Yahoo's split record 11:10", "stored": "adjusted: Yahoo owns the history (corporate-action route)"},
+    {"id": "air-liquide-2026-06", "ticker": "AI FP", "date": "2026-06-08", "kind": "bonus issue", "evidence": "Yahoo's split record 11:10", "stored": "adjusted: Yahoo owns the history (corporate-action route)"},
+    {"id": "advantech-2023-07", "ticker": "2395 TT", "date": "2023-07-04", "kind": "stock dividend", "evidence": "Yahoo's split record 1099.8772:1000", "stored": "adjusted: Yahoo owns the history (corporate-action route)"},
+    {"id": "king-yuan-2026-07", "ticker": "2449 TT", "date": "2026-07-28", "kind": "stock dividend", "evidence": "Yahoo's split record 1050:1000", "stored": "adjusted: Yahoo owns the history"},
+    {"id": "jl-mag-2023-06", "ticker": "6680 HK", "date": "2023-06-26", "kind": "bonus issue", "evidence": "Yahoo's split record 16:10", "stored": "adjusted: Yahoo owns the history (corporate-action route)"},
+    {"id": "sinomine-2022-06", "ticker": "002738", "date": "2022-06-01", "kind": "bonus issue", "evidence": "Yahoo's split record 1.4:1", "stored": "adjusted: Yahoo owns the history"},
+    {"id": "sinomine-2023-05", "ticker": "002738", "date": "2023-05-31", "kind": "bonus issue", "evidence": "Yahoo's split record 1.4:1", "stored": "adjusted: Yahoo owns the history"},
+    {"id": "huayou-2022-06", "ticker": "603799", "date": "2022-06-08", "kind": "bonus issue", "evidence": "Yahoo's split record 1.3:1", "stored": "adjusted: Yahoo owns the history"},
+    {"id": "hanwha-aerospace-2024-09", "ticker": "012450 KS", "date": "2024-09-27", "kind": "split-off with a share reduction (Hanwha Industrial Solutions)", "evidence": "Yahoo's split record 0.90028:1 dated 29 August 2024, during the suspension; trading resumed on 27 September 2024", "stored": "adjusted by Yahoo, which owns the history, as a consolidation of 0.90028"},
+    {"id": "momentus-2025-12", "ticker": "MNTS", "date": "2025-12-18", "kind": "reverse split", "evidence": "Yahoo's split record 56:1000", "stored": "adjusted: Yahoo owns the history (corporate-action route)"},
+    {"id": "hiwin-2022-07", "ticker": "2049", "date": "2022-07-12", "kind": "stock dividend", "evidence": "TWSE's ex-rights result of 12 July 2022 (TWT49U: reference price below the ex-dividend price); Yahoo's bars before it sit at 0.991 of MarketStack's", "stored": "adjusted from 19 December 2026: routed to Yahoo (corporate_action_route.json), whose history adjusts it, and rebuilt from Yahoo by the dispatch that follows the merge"}
+  ]
+}
