@@ -129,6 +129,20 @@ def cmd_overrides():
     print("Output: {}".format(EQUITIES_PATH.relative_to(ROOT)))
 
 
+def merge_refresh(stored_rows, fetched_rows):
+    """(merged rows, rebase factor or None): a compact refresh merged into the stored history.
+    A split inside the refreshed window first brings the older stored bars onto the window's
+    basis, so the merge leaves no step. Each fetched bar replaces the stored bar of its date,
+    so a bar the refill took from MarketStack while Yahoo hadn't delivered the session
+    (`_provisional`, refill_history_gaps.py) gives way to Yahoo's own once Yahoo delivers it;
+    a session Yahoo still lacks keeps the stored bar."""
+    stored, factor = rebase_stored(stored_rows, fetched_rows)
+    by_date = {r["date"]: r for r in stored}
+    for r in fetched_rows:
+        by_date[r["date"]] = r
+    return [by_date[d] for d in sorted(by_date)], factor
+
+
 def _first_bar(hpath):
     """The first bar's date in a history file, or None if it can't be read."""
     try:
@@ -196,15 +210,9 @@ def cmd_history_overrides(backfill=False):
             if not backfill and hpath.exists():
                 try:
                     existing = json.loads(hpath.read_text())
-                    # A split inside the refreshed window: bring the older stored bars
-                    # onto the window's basis first, so the merge leaves no step.
-                    stored, factor = rebase_stored(existing.get("series", []), series_rows)
+                    series_rows, factor = merge_refresh(existing.get("series", []), series_rows)
                     if factor:
                         note_rebase(ticker, factor)
-                    by_date = {r["date"]: r for r in stored}
-                    for r in series_rows:
-                        by_date[r["date"]] = r
-                    series_rows = [by_date[d] for d in sorted(by_date)]
                 except Exception:
                     pass
             # Bars keyed on days the exchange was closed, inside the span just fetched: a
