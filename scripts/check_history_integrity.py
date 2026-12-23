@@ -84,7 +84,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import currency_convert as cc            # noqa: E402
 import rights_adjustments as ra          # noqa: E402
 from fetch_fx import fetch_fx_daily      # noqa: E402
-from history_gaps import exchange_from_doc, off_session_dates  # noqa: E402
+from history_gaps import (calendar_code, exchange_from_doc, off_session_dates,  # noqa: E402
+                          run_clock, unfinished_dates)
 
 HIST = ROOT / "data" / "prices" / "history"
 ACKS = ROOT / "data" / "registries" / "history_integrity_acks.json"
@@ -661,6 +662,7 @@ def lag_note(sn, lagged):
 def rebuild(tickers, apply):
     """Replace a member's stored series with its source's full history at reference rates."""
     ok_all = True
+    now = run_clock()
     for t in tickers:
         p = hist_path(t)
         if not p.exists():
@@ -688,7 +690,11 @@ def rebuild(tickers, apply):
         # A bar the source dates on a day the exchange was closed (a holiday bar) is left out.
         doc = dict(h, yahoo_symbol=_yahoo_symbol(h)) if pn == "Yahoo" else h
         closed = off_session_dates(t, doc, [r["date"] for r in new])
-        new = [r for r in new if r["date"] not in closed]
+        # A bar of a session the exchange hadn't closed by the run's clock is the price of the
+        # moment, not the close: neither the source's nor a stored one is kept, and the next
+        # run's refresh fetches the close (history_gaps.unfinished_dates).
+        unfinished = unfinished_dates(calendar_code(t, doc), [r["date"] for r in new] + list(old), now)
+        new = [r for r in new if r["date"] not in closed and r["date"] not in unfinished]
         # A stored bar on a session the source lacks (one the refill or a listed repair added
         # from the other vendor) is kept where the second vendor's close that day agrees with its
         # native close within FAR_BP: dropping it would open a hole no later step may refill
@@ -697,7 +703,7 @@ def rebuild(tickers, apply):
         off_old = sorted(off_session_dates(t, h, old))
         have = {r["date"] for r in new}
         kept = []
-        for d in sorted(set(old) - have - set(off_old)):
+        for d in sorted(set(old) - have - set(off_old) - unfinished):
             b = old[d]
             nat = b.get("native_close")
             if nat is None and ccy == "USD":
@@ -745,7 +751,9 @@ def rebuild(tickers, apply):
                 sn, "{:.0%}".format(agree) if agree is not None else "n/a",
                 lag_note(sn, lagged) + (" ({} days of {}'s listed defects left out)".format(len(listed), sn)
                                         if listed else "")
-                + (" (month by month at its median ratio: corporate-action route)" if scaled else ""),
+                + (" (month by month at its median ratio: corporate-action route)" if scaled else "")
+                + (" (the bars of {} session(s) not yet closed left out: {})".format(
+                    len(unfinished), ", ".join(sorted(unfinished))) if unfinished else ""),
                 ("written" if apply else "dry run") if good else "NOT written"),
             None if good else "error")
         if good and apply:

@@ -19,6 +19,17 @@ delivered yet is the refresh's business, not a hole. A listing whose exchange ha
 calendar falls back to the weekdays on which at least half of the other members of its
 exchange hold a bar.
 
+A session that has not closed is no session yet. A vendor's daily bar for it, fetched while the
+exchange trades, is the price at the time of the fetch, not the close (23 December 2026: a
+dispatch at 12:14 UTC stored Yahoo's bars of the Paris, Stockholm and Helsinki sessions then
+in progress, the census took 23 December as those exchanges' latest session, and the refill
+filled the other members from Yahoo's bars of the same moment). unfinished_dates() says which
+dates are such sessions by the run's clock: the session's close in exchange_calendars, half-days
+included, plus CLOSE_MARGIN_MINUTES for the closing auction and the vendors' final daily bar.
+The census leaves them out, every writer of the store (the MarketStack and Yahoo refreshes, the
+rebuild, the repairs) drops a bar dated on one (drop_unfinished), and the index leaves a
+snapshot price dated on one out of its snapshot date (index_dates.finished_prices).
+
 The register lives in the history store (data/prices/history/_register/gaps.json), a
 subdirectory every reader of the store skips (they list *.json in the store itself), so it
 travels with the cache and is never a tracked file. It holds, for each open hole, when it was
@@ -236,15 +247,103 @@ def calendar_sessions(code, start, end):
     return s
 
 
-def census(store, today=None):
-    """The gap census.
+# ── sessions that have not closed ───────────────────────────────────────────
+
+CLOSE_MARGIN_MINUTES = 45   # after the close: the closing auction and the vendors' final daily bar
+_CALS = {}
+_CODES = set(CALENDAR_BY_SUFFIX.values())
+
+
+def run_clock():
+    """The run's clock, in UTC. Whether a session has closed is judged against it."""
+    return datetime.now(timezone.utc)
+
+
+def _calendar(code):
+    if code not in _CALS:
+        try:
+            import exchange_calendars as xc
+            _CALS[code] = xc.get_calendar(code)
+        except Exception:
+            _CALS[code] = None
+    return _CALS[code]
+
+
+def calendar_code(ticker, doc=None):
+    """The exchange_calendars code of the ticker's listing, or None when it is unknown. A
+    suffixless id takes the one its history's symbol shows (exchange_from_doc), a MarketStack
+    MIC suffix ("6594.XTKS") included."""
+    sfx = exchange_from_doc(ticker, doc or {})
+    code = CALENDAR_BY_SUFFIX.get(sfx)
+    if code is None and sfx.startswith(".") and sfx[1:] in _CODES:
+        code = sfx[1:]
+    return code
+
+
+def unfinished_dates(code, dates, now=None, margin_minutes=CLOSE_MARGIN_MINUTES):
+    """The ISO dates among `dates` whose session on calendar `code` had not closed, plus the
+    margin, by `now` (the run's clock, UTC): a vendor's bar for such a date is the price at the
+    time of the fetch, not the close. A date the calendar doesn't count as a session is
+    unfinished only when it lies after now's date. Without a calendar (code None, or
+    exchange_calendars missing), only a date after now's date is unfinished. Every session
+    dated before yesterday (UTC) has closed, so only the last two days are looked up."""
+    now = now or run_clock()
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    cutoff = now - timedelta(minutes=margin_minutes)
+    floor = (now.date() - timedelta(days=1)).isoformat()
+    recent = {str(x)[:10] for x in dates if x and str(x)[:10] >= floor}
+    if not recent:
+        return set()
+    cal = _calendar(code) if code else None
+    out = set()
+    for d in recent:
+        try:
+            dd = date.fromisoformat(d)
+        except ValueError:
+            continue
+        close = None
+        if cal is not None:
+            try:
+                if cal.first_session.date() <= dd <= cal.last_session.date() and cal.is_session(d):
+                    close = cal.session_close(d).to_pydatetime()
+            except Exception:
+                close = None
+        if close is None:
+            if dd > now.date():
+                out.add(d)
+        elif close > cutoff:
+            out.add(d)
+    return out
+
+
+def drop_unfinished(ticker, doc, series, now=None):
+    """`series` (bar dicts) without the bars dated on a session of the ticker's exchange that
+    had not closed by the run's clock (unfinished_dates). Every writer of the store calls it
+    before it writes, so a bar fetched while the exchange trades never enters the history; the
+    next run's refresh fetches the session's close. Returns (series, dropped dates)."""
+    try:
+        bad = unfinished_dates(calendar_code(ticker, doc), [r.get("date") for r in series], now)
+    except Exception:
+        bad = set()
+    if not bad:
+        return series, []
+    return [r for r in series if str(r.get("date"))[:10] not in bad], sorted(bad)
+
+
+def census(store, today=None, now=None):
+    """The gap census. `now`: the run's clock (UTC); a session that had not closed by it, plus
+    the margin, is left out (unfinished_dates). Given `today` alone, `now` is the end of that
+    day, so every session dated on it or before counts.
 
     Returns {"gaps": {ticker: [ISO dates]}, "ends": {suffix: ISO latest data date},
              "sessions": {suffix: sorted ISO sessions up to its end}, "fallback": [suffixes],
              "no_member": {(suffix, date)}: sessions on which no live member of the exchange holds a bar,
              "off_session": {ticker: [ISO dates]}: bars dated on days the exchange held no session}.
     """
-    today = today or date.today()
+    if now is None:
+        now = datetime.combine(today, datetime.max.time(), timezone.utc) if today else run_clock()
+    today = today or now.date()
     by_sfx = defaultdict(list)
     for t in store:
         by_sfx[suffix_of(t)].append(t)
@@ -264,6 +363,9 @@ def census(store, today=None):
                        and bounds[0] <= d <= bounds[1] and d not in sessions]
                 if odd:
                     off_session[t] = odd
+            # A session that hasn't closed by the run's clock is no session yet: a vendor's
+            # bar for it is the price of the moment, and the other members aren't missing it.
+            sessions = sessions - unfinished_dates(code, sessions, now)
         counts = defaultdict(int)
         for t in members:
             for d in store[t]:
@@ -284,6 +386,7 @@ def census(store, today=None):
             # every member's own bars are sessions too
             for t in members:
                 sessions |= have[t]
+            sessions -= unfinished_dates(None, sessions, now)
         ordered = sorted(sessions)
         end = None
         for iso in reversed(ordered):
@@ -532,9 +635,10 @@ def main(argv=None):
     ap.add_argument("--acks", default=str(ACKS))
     ap.add_argument("--weights", default=str(WEIGHTS))
     args = ap.parse_args(argv)
-    today = date.today()
+    now = run_clock()
+    today = now.date()
     store = load_store(args.history, universe())
-    c = census(store, today)
+    c = census(store, today, now=now)
     members = index_members(args.weights)
     lines, total, idx = summary_lines(c, set(members))
     for ln in lines:

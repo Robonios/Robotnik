@@ -383,6 +383,7 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
     vendor name. Returns {defect id: counts}."""
     out = {}
     today = date.today()
+    now = hg.run_clock()
     for defect in defects:
         did, vendor, a, b = defect["id"], defect["vendor"], defect["from"], defect["to"]
         exchanges = set(defect.get("exchanges") or [])
@@ -418,6 +419,12 @@ def run(history_dir, defects, src, tickers, countries, owner, apply, members=())
             if got is None:
                 res["refused"].append((t, why))
                 continue
+            # A replacement bar of a session not yet closed by the run's clock is the price of
+            # the moment, not the close: it neither sets the basis nor enters the history
+            # (history_gaps.unfinished_dates).
+            unf = hg.unfinished_dates(hg.calendar_code(t, doc), got, now)
+            if unf:
+                got = {d: g for d, g in got.items() if d not in unf}
             stored = {str(r.get("date"))[:10]: r for r in series if r.get("date")}
             usd = is_usd(doc, t)
             sfx = hg.exchange_from_doc(t, doc)

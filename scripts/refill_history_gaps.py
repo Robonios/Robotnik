@@ -503,7 +503,8 @@ def main(argv=None):
     ap.add_argument("--policy", default=None, help="refill only when this file's public_refill is true")
     ap.add_argument("--ranges", default="", help="manual override: refill every hole inside these ranges")
     args = ap.parse_args(argv)
-    today = date.today()
+    now = hg.run_clock()   # a session that hasn't closed by it is no hole (history_gaps.unfinished_dates)
+    today = now.date()
     apply = args.apply
     if args.policy and not apply:
         try:
@@ -522,7 +523,7 @@ def main(argv=None):
     countries = {t: co for t, _n, _s, co in EQUITIES}
     members = set(hg.index_members(Path(args.root) / "data/index/weights.json"))
     store = hg.load_store(args.history, list(countries))
-    c = hg.census(store, today)
+    c = hg.census(store, today, now=now)
     reg = hg.update_register(hg.load_register(args.history), c, today, members)
     lines, _total, _idx = hg.summary_lines(c, members)
     for ln in lines:

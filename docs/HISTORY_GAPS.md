@@ -11,6 +11,7 @@ A snapshot of the store from 22 August 2026 held 3,182 missing company-days on 8
 - **Sessions** come from each exchange's trading calendar in `exchange_calendars` (4.13.4, pinned in `requirements.txt`). Weekends and holidays are not sessions; half-days are. `CALENDAR_BY_SUFFIX` maps each exchange suffix to its calendar. A ticker without a suffix takes the exchange its history's symbol shows (`6594`, fetched as `6594.T`, is Tokyo), and otherwise counts as a US listing.
 - **The latest data date** of an exchange is its latest session on which at least half of its members hold a bar, so a day the vendors haven't delivered yet is the refresh's business, not a hole.
 - **No calendar:** a listing whose exchange has none falls back to the weekdays on which at least half of the other members of its exchange hold a bar.
+- **Sessions not yet closed** are no sessions yet (see [Sessions not yet closed](#sessions-not-yet-closed)).
 
 The census prints counts by exchange and by year. It never prints a price.
 
@@ -48,6 +49,18 @@ A day on which no member of an exchange holds a bar, and the refill found no sou
 A closure the calendar lacks is listed in `data/registries/exchange_closures.json` (suffix, date, reason, source: the exchange's own daily record or a credible report). `calendar_sessions` leaves each one out, so the census never counts it as a missing price, a vendor bar dated on it counts as a closed-day bar, the refresh's merge drops one inside its window, and `remove_history_bars.py` removes one from older history. Listed on 19 December 2026, from the Taiwan Stock Exchange's own daily record and press reports: Taipei on 4 February 2022 and 18 January 2023 (Lunar New Year), 31 October 2024 (Typhoon Kong-rey), 10 July 2026 (Typhoon Bavi) and 23 October 2026 (Typhoon Champi); Seoul on 17 July 2026 (Constitution Day, reinstated as a holiday in 2026).
 
 To acknowledge a hole no source will ever have, add it to `data/registries/history_integrity_acks.json` with a reason and a lapse date, keyed by the ticker or by `<suffix> <YYYY-MM-DD>` for an exchange closure.
+
+## Sessions not yet closed
+
+A vendor's daily bar for a session in progress is the price at the time of the fetch, not the close. On 23 December 2026 a dispatch of `fetch-data.yml` at 12:14 UTC, while Paris, Stockholm and Helsinki traded, stored Yahoo's bars of that day at the European histories Yahoo owns; at Paris, Stockholm and Helsinki they were at least half of the listings, so the census took 23 December as the exchange's latest data date, counted it missing at the others, and the refill filled ETL FP, HEXAB SS, SESG FP, STMPA and KALMAR FH from Yahoo's bars of the same moment. The scheduled runs met the same shape: started late, as GitHub often starts them (01:55 UTC on 23 December), they stored Yahoo's bars of the Tokyo, Seoul, Taipei and Hong Kong sessions then in progress. The published index carried none of these days: a day joins it only when half of the eligible members trade it, and the reconstruction check fails a run that injects a day the history lacks. A stored bar of such a session stayed until a later refresh fetched the close of its date.
+
+From 23 December 2026 `history_gaps.unfinished_dates` decides, by the run's clock in UTC, which dates are sessions that have not closed: the session's close in `exchange_calendars`, half-days included, plus `CLOSE_MARGIN_MINUTES` (45) for the closing auction and the vendors' final daily bar. Every session dated before yesterday has closed, so only the last two days are looked up; without a calendar, only a date after the run's date counts. Then:
+
+- **The census** leaves such sessions out, so no member counts as missing one and the refill never asks for one.
+- **The writers drop such bars** before they write (`history_gaps.drop_unfinished`): the MarketStack refresh and backfill, the Yahoo history refresh and backfill, the rebuild (`check_history_integrity.py --rebuild`, which keeps no stored bar of such a session either) and the vendor-defect repair. The next run's refresh fetches the close.
+- **The index** leaves a snapshot price dated on such a session out of its snapshot date and its injection (`index_dates.unfinished_snapshot`, in `calculate_index.py` and `calculate_bottleneck_composite.py`): the member carries its last close forward. Without this, a run during trading hours would inject a day the history no longer holds, and the reconstruction check would fail it.
+
+The scheduled run starts at 22:00 UTC, after the New York close (21:00 UTC, 18:00 UTC on half-days) and its margin, so it stores the day's close as before. A bar stored before 23 December from a session then in progress is replaced when a refresh fetches its date's close; a vendor that hasn't delivered that close yet leaves it, and the weekly history check compares it with both vendors.
 
 ## Exchange-local dates and bars on closed days
 
