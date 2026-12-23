@@ -19,6 +19,14 @@ Only missing sessions are added; no stored bar is ever replaced. Each added bar 
 `_source` ("refill:MarketStack" or "refill:Yahoo") and its native close, so the reference-rate
 conversion (convert_history_fx.py) covers it.
 
+A session the history's owner (history_owner.py) lacks within its refresh window is filled from
+the other vendor the same run, on the basis above, and marked `_provisional`: the owner's own
+refresh replaces the bar by date once it delivers the session (Yahoo's last daily bar is often
+still null at the nightly fetch, so a Yahoo-owned history lacked its latest session for a day;
+KLAC's 22 December 2026 in the SMH fund basket). For a corporate-action-route name MarketStack is
+the other vendor only within that window: its adjustments are wrong across the corporate action,
+and the basis check refuses a window with a step inside it.
+
 Budgets per run: MS_BUDGET MarketStack calls and YAHOO_BUDGET Yahoo calls; holes left over
 wait for the next run. The register (data/prices/history/_register/gaps.json) records each
 hole's tries, last try and outcome; a hole no source has is retried weekly, so the same hole
@@ -57,6 +65,7 @@ MAX_WINDOW_DAYS = 31
 MIN_OVERLAP = 2
 BASIS_TOL = 0.005
 MAX_RANGES = 10
+PROVISIONAL_DAYS = 45   # the owner's refresh window: MarketStack's 45 days (Yahoo's compact range is 100)
 STRAY_LIMIT = 2     # stored bars on closed days in a padded window: a date-keying fault, not refilled
 PRICE_FIELDS = ("open", "high", "low", "close")
 
@@ -158,12 +167,14 @@ def _diagnose(stored, got, field, days):
     return "noise", None
 
 
-def merge(series, fetched, want, source, skip=()):
+def merge(series, fetched, want, source, skip=(), provisional_from=None):
     """(new series, dates added, status). series: the stored rows; fetched: the source's rows
     in USD with native_close over the padded window; want: the missing ISO dates. status is
     "ok", "nothing" (the source has none of them) or why the window is skipped. skip: days the
     source is listed as wrong on at this history (vendor_defects.json): its bars there neither
-    set the basis nor fill a hole.
+    set the basis nor fill a hole. provisional_from: an ISO date when the source isn't the
+    history's owner; a bar added on or after it is marked `_provisional`, for the owner's refresh
+    to replace once it delivers the session.
 
     The basis is set in the listing's own currency wherever it can be: on the common days whose
     stored and fetched bars both carry a native close, when they are at least half the common
@@ -216,6 +227,8 @@ def merge(series, fetched, want, source, skip=()):
         if kn is not None and _num(src.get("native_close")):
             row["native_close"] = src["native_close"] * kn
         row["_source"] = "refill:" + source
+        if provisional_from and d >= provisional_from:
+            row["_provisional"] = True
         stored[d] = row
     return [stored[d] for d in sorted(stored)], add, "ok"
 
@@ -368,6 +381,7 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
     defects = load_defects() if defects is None else defects
     filled, by_source, tried, left = 0, {}, 0, 0
     skipped, names = [], set()
+    provisional, prov_names = 0, []
     docs = {}
     for ticker, s, e, want in plan_rows:
         if src.ms_calls() >= ms_budget and src.yahoo_calls >= yahoo_budget:
@@ -405,7 +419,14 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
         # The history's owner first (history_owner.py: Yahoo for an active override or the
         # corporate-action route, MarketStack otherwise), the other vendor second.
         attempts = []
-        route = src.own_marketstack(ticker, country)
+        yahoo_owns = bool(getattr(src, "owned_by_yahoo", None) and src.owned_by_yahoo(ticker))
+        recent = (today - a).days <= PROVISIONAL_DAYS
+        own_ms = route = src.own_marketstack(ticker, country)
+        if route is None and yahoo_owns and recent and hasattr(src, "verified_marketstack"):
+            # A corporate-action-route name: MarketStack is kept out for its adjustments across
+            # the action, but a recent session Yahoo hasn't delivered is taken from it, on the
+            # basis check, which refuses a window with a step inside it.
+            route = src.verified_marketstack(ticker, country)
         if route and src.ms_calls() < ms_budget:
             attempts.append(("MarketStack", lambda: src.marketstack(ticker, country, route, wa, wb)))
         ysym = src.yahoo_symbol(ticker, country)
@@ -414,8 +435,12 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
         if ysym and (src.yahoo_calls < yahoo_budget or cached):
             attempts.append(("Yahoo", lambda: [r for r in src.yahoo(ysym, wa, today)
                                               if wa.isoformat() <= r["date"] <= wb.isoformat()]))
-        if getattr(src, "owned_by_yahoo", None) and src.owned_by_yahoo(ticker):
+        if yahoo_owns:
             attempts.sort(key=lambda a: a[0] != "Yahoo")
+        # The vendor whose own refresh rewrites this history; None when neither does (a history
+        # MarketStack can't route and Yahoo doesn't own), where no bar is provisional.
+        owner = "Yahoo" if yahoo_owns else ("MarketStack" if own_ms else None)
+        prov_from = (today - timedelta(days=PROVISIONAL_DAYS)).isoformat()
         if not attempts:
             left += 1
             continue
@@ -430,11 +455,16 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
                 outcome.append("{} failed ({})".format(name, type(ex).__name__))
                 continue
             skip = listed_days(defects, name, hg.exchange_from_doc(ticker, doc), ticker, wa.isoformat(), wb.isoformat())
-            series, added, status = merge(doc.get("series") or [], rows, remaining, name, skip)
+            series, added, status = merge(doc.get("series") or [], rows, remaining, name, skip,
+                                          provisional_from=prov_from if owner and name != owner else None)
             if status == "ok":
                 doc["series"] = series
                 filled += len(added)
                 by_source[name] = by_source.get(name, 0) + len(added)
+                prov = sum(1 for d in added if owner and name != owner and d >= prov_from)
+                if prov:
+                    provisional += prov
+                    prov_names.append("{} {}".format(ticker, ",".join(d for d in added if d >= prov_from)))
                 names.add(ticker)
                 remaining = [d for d in remaining if d not in added]
                 if not remaining:
@@ -462,7 +492,7 @@ def run(history_dir, plan_rows, countries, src, reg, today, ms_budget=MS_BUDGET,
             doc["last_refilled"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             hg.history_path(history_dir, ticker).write_text(json.dumps(doc, indent=2))
     return {"filled": filled, "by_source": by_source, "names": len(names), "tried": tried,
-            "left": left, "skipped": skipped}
+            "left": left, "skipped": skipped, "provisional": provisional, "provisional_names": prov_names}
 
 
 def main(argv=None):
@@ -521,6 +551,10 @@ def main(argv=None):
     # Each category with its first examples, so a run's log says why windows were skipped.
     for k, v in sorted(kinds.items()):
         print("  skipped, {} ({}): {}{}".format(k, len(v), "; ".join(v[:8]), "; ..." if len(v) > 8 else ""))
+    if res.get("provisional"):
+        pn = res["provisional_names"]
+        print("  provisional, from the vendor that doesn't own the history, until its owner delivers "
+              "the session ({}): {}{}".format(res["provisional"], "; ".join(pn[:12]), "; ..." if len(pn) > 12 else ""))
     print("Yahoo calls used: {}".format(src.yahoo_calls))
     print("API calls used: {}".format(src.ms_calls()))
     return 0

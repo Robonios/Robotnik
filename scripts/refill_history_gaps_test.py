@@ -47,6 +47,9 @@ class FakeSources:
     def own_marketstack(self, ticker, country):
         return ("SYM", "v2") if self.routed_ms else None
 
+    def verified_marketstack(self, ticker, country):
+        return ("SYM", "v2")
+
     def marketstack(self, ticker, country, route, a, b):
         self._ms += 1
         return [r for r in self.ms_rows.get(ticker, []) if a.isoformat() <= r["date"] <= b.isoformat()]
@@ -254,6 +257,93 @@ class RunTest(unittest.TestCase):
         plan = rf.plan({"OWN": self.holes}, reg, {"OWN"}, TODAY)
         res = rf.run(self.dir, plan, {}, src, reg, TODAY)
         self.assertEqual(res["by_source"], {"MarketStack": 2})
+
+    def test_a_route_names_latest_session_comes_from_marketstack_provisionally(self):
+        # KLAC, 22 December 2026: Yahoo owns the history (the corporate-action route, so the
+        # refill's own MarketStack route is None) and its last daily bar was still null at the
+        # nightly fetch; MarketStack held the session. It is filled from MarketStack on the
+        # stored basis and marked provisional, for Yahoo's refresh to replace.
+        last = self.ds[-1]
+        self.write("KLAC", [r for r in bars(self.ds) if r["date"] != last])
+        src = FakeSources(ms={"KLAC": bars(self.ds, scale=1.0004)},
+                          yahoo={"KLAC": [r for r in bars(self.ds) if r["date"] != last]}, routed_ms=False)
+        src.owned_by_yahoo = lambda t: t == "KLAC"
+        reg = {"gaps": {}}
+        plan = rf.plan({"KLAC": [last]}, reg, {"KLAC"}, TODAY)
+        res = rf.run(self.dir, plan, {}, src, reg, TODAY)
+        self.assertEqual(res["by_source"], {"MarketStack": 1})
+        self.assertEqual(res["provisional"], 1)
+        with open(hg.history_path(self.dir, "KLAC")) as f:
+            row = {r["date"]: r for r in json.load(f)["series"]}[last]
+        self.assertEqual((row["_source"], row.get("_provisional")), ("refill:MarketStack", True))
+        self.assertAlmostEqual(row["close"], bars(self.ds)[-1]["close"], places=6)  # on the stored basis
+        self.assertNotIn("KLAC", reg["gaps"])
+
+    def test_an_older_hole_at_a_route_name_is_not_taken_from_marketstack(self):
+        # Outside the refresh window MarketStack stays out of a corporate-action-route name.
+        old = date(2026, 12, 31)
+        self.write("KLAC", [r for r in bars(self.ds) if r["date"] not in self.holes])
+        src = FakeSources(ms={"KLAC": bars(self.ds)},
+                          yahoo={"KLAC": [r for r in bars(self.ds) if r["date"] not in self.holes]}, routed_ms=False)
+        src.owned_by_yahoo = lambda t: t == "KLAC"
+        reg = {"gaps": {}}
+        plan = rf.plan({"KLAC": self.holes}, reg, {"KLAC"}, old)
+        res = rf.run(self.dir, plan, {}, src, reg, old)
+        self.assertEqual((res["filled"], src.ms_calls()), (0, 0))
+        self.assertTrue(reg["gaps"]["KLAC"][self.holes[0]]["outcome"].startswith("no source has a bar"))
+
+    def test_a_route_names_marketstack_step_inside_the_window_is_refused(self):
+        # MarketStack missing the corporate action: its bars before a date inside the padded
+        # window stand at ten times the stored ones (KLAC's June 2026 split, old_ratio 10.0).
+        last = self.ds[-1]
+        ms = [dict(r) for r in bars(self.ds)]
+        for r in ms:
+            if r["date"] < self.ds[-4]:
+                for f in ("open", "high", "low", "close", "native_close"):
+                    r[f] *= 10
+        self.write("KLAC", [r for r in bars(self.ds) if r["date"] != last])
+        src = FakeSources(ms={"KLAC": ms}, yahoo={"KLAC": [r for r in bars(self.ds) if r["date"] != last]},
+                          routed_ms=False)
+        src.owned_by_yahoo = lambda t: t == "KLAC"
+        reg = {"gaps": {}}
+        res = rf.run(self.dir, rf.plan({"KLAC": [last]}, reg, {"KLAC"}, TODAY), {}, src, reg, TODAY)
+        self.assertEqual(res["filled"], 0)
+        self.assertEqual([k for k, _ in res["skipped"]], ["step inside the window"])
+        self.assertNotIn(last, self.read("KLAC"))
+
+    def test_the_owners_vendor_fills_are_not_provisional_and_the_others_are_within_the_window(self):
+        # A MarketStack-owned history: MarketStack's own fill is final; Yahoo's is provisional
+        # within MarketStack's 45-day refresh window and final before it.
+        recent, older = self.ds[-1], self.ds[2]
+        for t in ("AAA", "BBB"):
+            self.write(t, [r for r in bars(self.ds) if r["date"] not in (recent, older)])
+        src = FakeSources(ms={"AAA": bars(self.ds)}, yahoo={"BBB": bars(self.ds)})
+        reg = {"gaps": {}}
+        plan = rf.plan({"AAA": [older, recent], "BBB": [older, recent]}, reg, {"AAA", "BBB"}, TODAY)
+        rf.run(self.dir, plan, {}, src, reg, TODAY)
+        for t, want in (("AAA", {recent: None, older: None}), ("BBB", {recent: True, older: None})):
+            with open(hg.history_path(self.dir, t)) as f:
+                rows = {r["date"]: r for r in json.load(f)["series"]}
+            self.assertEqual({d: rows[d].get("_provisional") for d in want}, want, t)
+
+    def test_the_owners_refresh_replaces_a_provisional_bar(self):
+        import fetch_price_history_marketstack as fpm
+        import fetch_yahoo_overrides as fyo
+        ds = self.ds[-12:]
+        stored = bars(ds)
+        stored[-1] = dict(stored[-1], close=stored[-1]["close"] * 1.0004, _source="refill:MarketStack",
+                          _provisional=True)
+        # Yahoo still lacks the session: the provisional bar stays.
+        merged, factor = fyo.merge_refresh(stored, bars(ds[:-1]))
+        self.assertTrue(merged[-1].get("_provisional"))
+        self.assertIsNone(factor)
+        # Yahoo delivers it: Yahoo's own bar replaces it, and the mark goes with it.
+        merged, _ = fyo.merge_refresh(stored, bars(ds))
+        self.assertEqual(merged[-1], bars(ds)[-1])
+        # MarketStack's refresh does the same for a Yahoo bar in a MarketStack-owned history.
+        rows = fpm.merge_series({"series": stored}, [dict(r) for r in bars(ds)])
+        self.assertNotIn("_provisional", rows[-1])
+        self.assertEqual(rows[-1]["close"], bars(ds)[-1]["close"])
 
     def test_budgets_leave_windows_for_later(self):
         for t in ("AAA", "BBB", "CCC"):
