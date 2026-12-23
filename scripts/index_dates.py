@@ -15,7 +15,9 @@ calculate_bottleneck_composite.py, and verify_index_reconstruction.py:
     session and stays GATED,
   - admissions not yet in force (pending_entries): a company admitted ahead of
     its index_entry_date stays out of the index until its price history reaches
-    the date.
+    the date,
+  - a snapshot price dated on a session its exchange had not closed by the run's
+    clock (unfinished_snapshot) neither sets the snapshot date nor is injected.
 
 Before this module the rules were re-implemented per script and had drifted:
 calculate_bottleneck_composite tested `data_date not in all_dates` for the
@@ -29,6 +31,8 @@ so the date-keyed price_matrix (production) and the per-ticker {date: close}
 series (the independent reconstruction) drive the SAME rule from their own
 representations.
 """
+
+from collections import defaultdict
 
 # ── methodology constants (defined ONCE; imported by all three consumers) ──
 SUB_INDEX_FLOOR     = "2021-05-07"  # fixed data floor (first >=quorum day), not rolling
@@ -65,6 +69,23 @@ def snapshot_data_date(dated_prices, eligible, today_str,
     quorum = max(quorum_min, int(len(eligible) * quorum_pct))
     days = sorted(d for d, c in counts.items() if c >= quorum)
     return days[-1] if days else None
+
+
+def unfinished_snapshot(rows, codes, now=None):
+    """The tickers whose live-snapshot row is dated on a session its exchange had not closed by
+    the run's clock (history_gaps.unfinished_dates: the close plus the margin, half-days
+    included). Such a price is the price of the moment, not a close, so it neither sets the
+    snapshot date nor is injected: the ticker carries its last close forward. `rows`: the
+    snapshot's dicts (ticker, date); `codes`: ticker -> exchange_calendars code (None when
+    unknown, where only a date after now's counts as unfinished)."""
+    import history_gaps as hg
+    by_code = defaultdict(set)
+    for p in rows:
+        if p.get("ticker") and p.get("date"):
+            by_code[codes.get(p["ticker"])].add(str(p["date"])[:10])
+    late = {code: hg.unfinished_dates(code, ds, now) for code, ds in by_code.items()}
+    return {p["ticker"] for p in rows
+            if p.get("ticker") and p.get("date") and str(p["date"])[:10] in late.get(codes.get(p["ticker"]), ())}
 
 
 def extend_axis_for_snapshot(all_dates, price_matrix, data_date):

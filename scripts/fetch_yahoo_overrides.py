@@ -40,7 +40,7 @@ from fetch_yahoo import fetch_yahoo_daily, fetch_latest_from_yahoo, YahooFetchEr
 from fetch_fx import fetch_fx_daily   # ECB-primary FX (CI-resilient); override PRICES stay on Yahoo
 import currency_convert as cc
 from history_rebase import note_rebase, rebase_stored
-from history_gaps import drop_closed_days
+from history_gaps import drop_closed_days, drop_unfinished
 
 OVERRIDES_PATH = ROOT / "data" / "registries" / "data_source_overrides.json"
 EQUITIES_PATH  = ROOT / "data" / "prices" / "equities.json"
@@ -206,6 +206,11 @@ def cmd_history_overrides(backfill=False):
                     "volume": pt.get("volume"),
                     "native_close": pt.get("close"),
                 })
+            # A bar of a session the exchange hadn't closed when it was fetched is the price
+            # of the moment, not the close: it is left out, fetched and stored alike, and the
+            # next run's refresh fetches the close (history_gaps.drop_unfinished).
+            doc_y = {"yahoo_symbol": yahoo_sym}
+            series_rows, _unf = drop_unfinished(ticker, doc_y, series_rows)
             # Merge with existing if compact refresh
             if not backfill and hpath.exists():
                 try:
@@ -225,6 +230,11 @@ def cmd_history_overrides(backfill=False):
                 if closed:
                     print("  {:14s} dropped {} bars dated on closed days, {} to {}".format(
                         ticker, len(closed), closed[0], closed[-1]))
+            series_rows, unf = drop_unfinished(ticker, doc_y, series_rows)
+            unf = sorted(set(unf) | set(_unf))
+            if unf:
+                print("  {:14s} left out the bar of {} session(s) not yet closed: {}".format(
+                    ticker, len(unf), ", ".join(unf)))
             out = {
                 "ticker": ticker,
                 "yahoo_symbol": yahoo_sym,

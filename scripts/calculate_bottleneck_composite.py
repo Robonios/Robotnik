@@ -106,7 +106,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from calculate_index import backfill_index_chained, weight_regimes, REORG_EVENTS  # noqa: E402
 from index_dates import (SUB_INDEX_FLOOR, trading_days, snapshot_data_date,  # noqa: E402
                          extend_axis_for_snapshot, sub_index_base,
-                         last_bar_dates, pending_entries)
+                         last_bar_dates, pending_entries, unfinished_snapshot)
+from history_gaps import calendar_code  # noqa: E402
 
 
 def _selfcheck_chain(entities, weights, price_matrix, all_dates, base_date_str, prod_series):
@@ -213,6 +214,7 @@ def load_all_history():
             ticker_meta[ticker] = {
                 "name": data.get("name", ticker),
                 "sector": SECTOR_MAP.get(data.get("sector", ""), data.get("sector", "Other")),
+                "code": calendar_code(ticker, data),
             }
             for pt in data.get("series", []):
                 d = pt.get("date")
@@ -475,14 +477,20 @@ def main():
     #    is exactly where the bottleneck used to diverge (its `data_date not in
     #    all_dates` re-admitted the thin 2026-06-08 session); it now inherits the
     #    index's correct `not in price_matrix` guard by sharing the module. ──
+    # A snapshot price of a session not yet closed sets no snapshot date and is not injected
+    # (index_dates.unfinished_snapshot), as in the standard index.
+    late = unfinished_snapshot(
+        prices_data["prices"],
+        {tk: (ticker_meta.get(tk) or {}).get("code") or calendar_code(tk, {})
+         for tk in {p.get("ticker") for p in prices_data["prices"] if p.get("ticker")}})
     data_date = snapshot_data_date(
         ((p.get("ticker"), str(p.get("date"))[:10]) for p in prices_data["prices"]
-         if p.get("price") is not None and p.get("date")),
+         if p.get("price") is not None and p.get("date") and p.get("ticker") not in late),
         elig_tk, today_str)
     inject_date = extend_axis_for_snapshot(all_dates, price_matrix, data_date)
     if inject_date:
         for t, p in prices_by_ticker.items():
-            if p is not None and 0 < p <= 5000 and not (
+            if t not in late and p is not None and 0 < p <= 5000 and not (
                     t in admitted and inject_date < admitted[t]):
                 price_matrix[inject_date][t] = p
 

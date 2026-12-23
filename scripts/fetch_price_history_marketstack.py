@@ -36,7 +36,7 @@ from marketstack_client import (
 from fetch_prices import EQUITIES
 import currency_convert as cc
 from history_rebase import note_rebase, rebase_stored
-from history_gaps import drop_closed_days
+from history_gaps import drop_closed_days, drop_unfinished
 from fetch_fx import fetch_fx_daily   # ECB-primary FX (CI-resilient), Yahoo fallback for TWD
 
 HISTORY_DIR = ROOT / "data" / "prices" / "history"
@@ -224,6 +224,11 @@ def main():
                 "native_close": r.get("close"),
             })
 
+        # A bar of a session the exchange hadn't closed when it was fetched is the price of the
+        # moment, not the close: it is left out, fetched and stored alike, and the next run's
+        # refresh fetches the close (history_gaps.drop_unfinished).
+        doc_ms = {"marketstack_symbol": sym}
+        conv_rows, _unf = drop_unfinished(ticker, doc_ms, conv_rows)
         # A split inside the refreshed window: bring the older stored bars onto the
         # window's basis first, so the merge leaves no step (history_rebase.py).
         stored, factor = rebase_stored(existing.get("series", []), conv_rows)
@@ -240,6 +245,11 @@ def main():
             if closed:
                 print("  {}: dropped {} bars dated on closed days, {} to {}".format(
                     ticker, len(closed), closed[0], closed[-1]))
+        merged_series, unf = drop_unfinished(ticker, doc_ms, merged_series)
+        unf = sorted(set(unf) | set(_unf))
+        if unf:
+            print("  {}: left out the bar of {} session(s) not yet closed: {}".format(
+                ticker, len(unf), ", ".join(unf)))
         out = {
             "ticker": ticker,
             "marketstack_symbol": sym,

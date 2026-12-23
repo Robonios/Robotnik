@@ -26,7 +26,8 @@ if SCRIPT_DIR not in sys.path:
 from index_dates import (SUB_INDEX_FLOOR, TRADING_COVERAGE,  # noqa: E402
                          trading_days, snapshot_data_date,
                          extend_axis_for_snapshot, sub_index_base,
-                         last_bar_dates, pending_entries)
+                         last_bar_dates, pending_entries, unfinished_snapshot)
+from history_gaps import calendar_code  # noqa: E402
 INDEX_DIR  = os.path.join(ROOT_DIR, "data", "index")
 HISTORY_DIR = os.path.join(ROOT_DIR, "data", "prices", "history")
 # Output dir for the index family. Defaults to INDEX_DIR; a dry-run/staging run
@@ -228,7 +229,7 @@ def load_all_history():
             ticker = data.get("ticker", f.stem)
             name = data.get("name", ticker)
             sector = SECTOR_MAP.get(data.get("sector", ""), data.get("sector", "Other"))
-            ticker_meta[ticker] = {"name": name, "sector": sector}
+            ticker_meta[ticker] = {"name": name, "sector": sector, "code": calendar_code(ticker, data)}
 
             for point in data.get("series", []):
                 d = point.get("date")
@@ -808,9 +809,19 @@ def main():
     # TASE listings) fails the quorum and is likewise ignored — the
     # composite only steps forward when the broad market actually traded.
     _eligible_tickers = {e["ticker"] for e in eligible}
+    # A snapshot price dated on a session its exchange hadn't closed by the run's clock (a run
+    # during trading hours) is the price of the moment: it sets no snapshot date and is not
+    # injected, so the ticker carries its last close forward (index_dates.unfinished_snapshot).
+    _late = unfinished_snapshot(
+        prices_data["prices"],
+        {t: (ticker_meta.get(t) or {}).get("code") or calendar_code(t, {})
+         for t in {p.get("ticker") for p in prices_data["prices"] if p.get("ticker")}})
+    if _late:
+        print(f"  {len(_late)} snapshot prices dated on sessions not yet closed: no snapshot date, "
+              f"not injected (last close carried forward)")
     data_date = snapshot_data_date(
         ((p.get("ticker"), str(p.get("date"))[:10]) for p in prices_data["prices"]
-         if p.get("price") is not None and p.get("date")),
+         if p.get("price") is not None and p.get("date") and p.get("ticker") not in _late),
         _eligible_tickers, today_str)
     last_hist_date = all_dates[-1] if all_dates else None
 
@@ -826,6 +837,8 @@ def main():
     skipped = 0
     if inject_date:
         for ticker, price in list(prices_by_ticker.items()):
+            if ticker in _late:
+                continue       # the price of a session in progress: the last close carries forward
             # Reject null/zero/negative
             if price is None or price <= 0:
                 index_quarantine.add(ticker)
@@ -851,7 +864,7 @@ def main():
                     ticker in admitted and inject_date < admitted[ticker]):
                 price_matrix[inject_date][ticker] = price
 
-    injected = (len(prices_by_ticker) - skipped) if inject_date else 0
+    injected = (len(prices_by_ticker) - skipped - len(_late & set(prices_by_ticker))) if inject_date else 0
     if inject_date:
         print(f"  Injected {injected} current prices for {inject_date}" +
               (f" (quarantined {skipped} at index level)" if skipped else ""))
