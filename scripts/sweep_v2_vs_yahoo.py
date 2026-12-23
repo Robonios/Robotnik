@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from fetch_prices import EQUITIES
 from fetch_yahoo import fetch_yahoo_daily, YahooFetchError
 import currency_convert as cc
+import rights_adjustments as ra
 
 STAGING = ROOT / "data" / "prices" / "history_v2_staging"
 MANIFEST = ROOT / "data" / "prices" / "history_v2_staging_manifest.json"
@@ -51,11 +52,16 @@ def fname(t):
 
 
 def load_series(path):
+    """{date: USD close} of a stored history on the vendor's own basis: the adjustments
+    rights_adjustments.py records in the doc are undone first. Compared adjusted, a rights
+    issue the register applies reads as a corporate action MarketStack missed (Robotis, Avio
+    and Eutelsat were routed to Yahoo that way on 22 December 2026, their old ratios their
+    rights factors)."""
     if not path.exists():
         return {}
     try:
         d = json.loads(path.read_text())
-        return {r["date"]: float(r["close"]) for r in d.get("series", [])
+        return {r["date"]: float(r["close"]) for r in ra.raw_series(d)
                 if r.get("close") is not None and r.get("date")}
     except Exception:
         return {}

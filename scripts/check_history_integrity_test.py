@@ -417,10 +417,26 @@ class KoreanEpisodesTest(unittest.TestCase):
                        if x.get("id") == "marketstack-asia-2025-05" else x)
         return out
 
-    def test_the_owners_are_the_registry_s(self):
+    # The eight members' routing entries as the registries held them on 19 December 2026,
+    # the failing run's day. The live registries are left out: the weekly corporate-action
+    # sweep maintains corporate_action_route.json, so a name's owner can change after the
+    # episode (Robotis's was moved on 22 December and back on 23 December).
+    REGISTRIES_ON_THE_DAY = {
+        "data_source_overrides.json": {
+            t: {"yahoo_symbol": t.split()[0] + sfx, "provider": "yahoo", "applies_to_vendors": ["marketstack"]}
+            for t, sfx in [("090360 KS", ".KQ"), ("098460 KS", ".KQ"), ("000660 KS", ".KS"),
+                           ("005930 KS", ".KS"), ("012450 KS", ".KS"), ("189300 KS", ".KQ")]},
+        "corporate_action_route.json": {"tickers": {"189300 KS": {"yahoo_symbol": "189300.KQ"}}},
+    }
+
+    def test_the_owners_are_the_owner_rule_s_on_the_day(self):
         from history_owner import owner
+        root = Path(tempfile.mkdtemp())
+        (root / "data" / "registries").mkdir(parents=True)
+        for name, doc in self.REGISTRIES_ON_THE_DAY.items():
+            (root / "data" / "registries" / name).write_text(json.dumps(doc))
         for t, own in self.OWNERS.items():
-            self.assertEqual(owner(t, str(chi.ROOT)), own, t)
+            self.assertEqual(owner(t, str(root)), own, t)
 
     def test_the_fixture_reproduces_the_failing_run(self):
         failed, msgs = self.run_check(self.before())

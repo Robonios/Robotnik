@@ -46,7 +46,10 @@ the exchange's own closes. A decisive step that contradicts the record, or neith
 the history unadjusted with a warning. A vendor that applied the factor to a few sessions
 before the ex-date only (Yahoo, at the 2025 rights issues of Hanwha Aerospace, Robotis
 and Eutelsat) is recorded with that partial span: in a history it owns, those sessions are
-brought back to its own basis first, so the factor is applied to every bar once.
+brought back to its own basis first, so the factor is applied to every bar once. The same
+test reads the step into the span's first session: where it decides that the bars carry no
+partial factor (a history whose owner changed keeps the earlier owner's bars outside the new
+owner's refresh window), none is brought back.
 
 Stdlib only. Tickers, dates, factors and counts in the log; never a price.
 
@@ -256,6 +259,28 @@ def partial_days(series, event, part):
             and not str(r.get("_source") or "").startswith("repair:")]
 
 
+def partial_shown(series, days, factor):
+    """Whether the bars of a recorded partial span carry the vendor's partial factor: True or
+    False where the step into the span's first day decides (the factor's fall at least
+    DECISIVE daily volatilities, the ex-date's test), None where it is too small to tell.
+    A span the owner's record names may hold another vendor's bars: a history whose owner
+    changed keeps the earlier owner's bars beyond the new owner's refresh window (Eutelsat's
+    of November 2025 on 23 December 2026, MarketStack's under a Yahoo owner)."""
+    if not days:
+        return None
+    rows = _closes(series)
+    before = [(d, v) for d, v in rows if d < days[0]]
+    first = [(d, v) for d, v in rows if d == days[0]]
+    if not before or not first:
+        return None
+    x = math.log(first[0][1] / before[-1][1])
+    big = abs(math.log(float(factor)))
+    sig = daily_sigma(series, days[0])
+    if not sig or big < DECISIVE * sig:
+        return None
+    return x < math.log(float(factor)) / 2
+
+
 def raw_series(doc):
     """The doc's series with every adjustment it records as applied undone: the vendors' own
     basis, for a comparison with a vendor. The doc itself is not changed."""
@@ -308,6 +333,12 @@ def apply_doc(doc, events, owner, today):
         # the adjustment then treat the history as unadjusted, which it otherwise is.
         part = ((e.get("vendors") or {}).get(owner) or {}).get("partial")
         pdays = partial_days(base, e, part) if part else []
+        unshown = ""
+        if pdays and partial_shown(base, pdays, part["factor"]) is False:
+            # The span's bars carry no step at its start: they are not the owner's own
+            # (another vendor's, kept from before an owner change), so none is brought back.
+            unshown = "; the bars of {}'s recorded partial span carry no step at its start, so none is brought back".format(owner)
+            pdays = []
         work = scale_days(base, pdays, 1.0 / float(part["factor"])) if pdays else base
         carried, how, note = decide(work, e, owner)
         if carried is None:
@@ -323,7 +354,7 @@ def apply_doc(doc, events, owner, today):
                 rec["neutralised"] = {"days": pdays, "factor": float(part["factor"])}
                 note += "; {} session(s) the vendor had adjusted alone brought back first".format(len(pdays))
         recs[e["id"]] = rec
-        results.append((e["id"], "applied" if not carried else "carried by the vendor", note))
+        results.append((e["id"], "applied" if not carried else "carried by the vendor", note + unshown))
     out = dict(doc, series=series)
     if recs:
         out[KEY] = recs

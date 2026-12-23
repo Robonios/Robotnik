@@ -239,6 +239,66 @@ class PartialTest(unittest.TestCase):
         self.assertTrue(any("partial span" in p for p in ra.register_problems([bad])))
 
 
+class OwnerChangedTest(unittest.TestCase):
+    """Eutelsat on 23 December 2026: the corporate-action sweep had made Yahoo the owner the
+    day before, so the register's Yahoo record (its own factor on 18 to 25 November 2025) was
+    read for a history whose November 2025 bars are still MarketStack's, unadjusted."""
+    EV = {"id": "eutelsat-2025-11", "ticker": "ETL FP", "ex_date": "2025-11-26", "new_per_old": 8 / 11,
+          "subscription_to_cum": 0.45, "factor": 0.779096, "source": "test",
+          "vendors": {"MarketStack": {"treatment": "does not adjust"},
+                      "Yahoo": {"treatment": "does not adjust",
+                                "partial": {"from": "2025-11-18", "to": "2025-11-25", "factor": 0.779085}}}}
+
+    def setUp(self):
+        self.raw = series("2025-08-01", 120, self.EV["ex_date"], self.EV["factor"], 0.03, 5)
+        g = 0.779085
+        self.yahoo = [dict(r, **{f: r[f] * g for f in ("open", "high", "low", "close", "native_close")})
+                      if "2025-11-18" <= r["date"] <= "2025-11-25" else r for r in self.raw]
+
+    def check_adjusted(self, new):
+        for a, b in zip(self.raw, new["series"]):
+            k = self.EV["factor"] if a["date"] < self.EV["ex_date"] else 1.0
+            self.assertAlmostEqual(b["close"] / (a["close"] * k), 1.0, places=4, msg=a["date"])
+
+    def test_marketstack_bars_under_a_yahoo_owner_are_not_brought_back(self):
+        new, res = ra.apply_doc({"ticker": "ETL FP", "series": self.raw}, [self.EV], "Yahoo", "2026-12-23")
+        self.assertEqual(res[0][1], "applied")
+        self.assertIn("carry no step at its start", res[0][2])
+        self.assertNotIn("neutralised", new[ra.KEY]["eutelsat-2025-11"])
+        self.check_adjusted(new)
+
+    def test_yahoo_s_own_bars_are_still_brought_back(self):
+        new, res = ra.apply_doc({"ticker": "ETL FP", "series": self.yahoo}, [self.EV], "Yahoo", "2026-12-23")
+        self.assertEqual(len(new[ra.KEY]["eutelsat-2025-11"]["neutralised"]["days"]), 6)
+        self.check_adjusted(new)
+
+    def test_the_wrong_neutralisation_reverts_exactly(self):
+        """What the 23 December run stored (the six MarketStack bars divided by Yahoo's partial
+        factor after the factor) reverts to the vendor's bars, so the next run applies cleanly."""
+        bad = ra.scale_days(ra.scale(self.raw, self.EV["ex_date"], self.EV["factor"]),
+                            [r["date"] for r in self.raw if "2025-11-18" <= r["date"] <= "2025-11-25"],
+                            1 / 0.779085)
+        days = [r["date"] for r in self.raw if "2025-11-18" <= r["date"] <= "2025-11-25"]
+        doc = {"ticker": "ETL FP", "series": bad, ra.KEY: {"eutelsat-2025-11": {
+            "ex_date": self.EV["ex_date"], "factor": self.EV["factor"], "applied": True, "decided_by": "step",
+            "owner": "Yahoo", "date": "2026-12-23", "neutralised": {"days": days, "factor": 0.779085}}}}
+        back, n = ra.revert_doc(doc)
+        self.assertEqual(n, 1)
+        for a, b in zip(self.raw, back["series"]):
+            self.assertAlmostEqual(a["close"], b["close"], places=9)
+        new, _ = ra.apply_doc(back, [self.EV], "MarketStack", "2026-12-24")
+        self.check_adjusted(new)
+
+    def test_a_small_partial_factor_is_left_to_the_record(self):
+        """Hanwha Aerospace's partial factor (0.9868) is below an ordinary day's move: the step
+        can't tell, and the record decides as before."""
+        self.assertIsNone(ra.partial_shown([], [], 0.98))
+        t = PartialTest(); t.setUp()
+        days = [r["date"] for r in t.raw if "2025-05-15" <= r["date"] <= "2025-05-21"]
+        self.assertIsNone(ra.partial_shown(t.stored, days, 0.986823))
+        self.assertIsNone(ra.partial_shown(t.raw, days, 0.986823))
+
+
 class RunTest(unittest.TestCase):
     def test_run_writes_only_when_asked(self):
         with tempfile.TemporaryDirectory() as tmp:
