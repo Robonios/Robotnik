@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_at": "2026-12-26T02:04:12.403156Z",
+    "generated_at": "2026-12-26T14:50:40.648041Z",
     "generator": "scripts/build_index_summary.py",
     "purpose": "read-only contract for the home-page Index Family + Sector Performance; single writer = this script, single reader = the site (site reads, never computes)",
     "sources": {
@@ -32,23 +32,23 @@
       "name": "Robotnik Composite Index",
       "status": "live",
       "cadence": "weekly",
-      "value": 847.04,
+      "value": 824.27,
       "as_of": "2026-12-26",
-      "fresh_through": "2026-12-19",
+      "fresh_through": "2026-12-26",
       "base": {
         "value": 1000.0,
         "date": "2026-06-17"
       },
       "span": {
         "start": "2026-06-17",
-        "end": "2026-12-19",
-        "points": 27,
+        "end": "2026-12-26",
+        "points": 28,
         "floor": "2026-06-17"
       },
       "returns": {
-        "1W": 6.34,
-        "1M": -1.11,
-        "3M": -8.53,
+        "1W": -2.69,
+        "1M": 10.28,
+        "3M": -14.97,
         "1Y": {
           "null": true,
           "reason": "insufficient_history"
@@ -170,6 +170,10 @@
         {
           "date": "2026-12-19",
           "value": 847.04
+        },
+        {
+          "date": "2026-12-26",
+          "value": 824.27
         }
       ],
       "code": "RCI",
@@ -2255,23 +2259,23 @@
       "name": "Commodities",
       "status": "live",
       "cadence": "weekly",
-      "value": 1069.25,
+      "value": 1068.2,
       "as_of": "2026-12-26",
-      "fresh_through": "2026-12-19",
+      "fresh_through": "2026-12-26",
       "base": {
         "value": 1000.0,
         "date": "2026-06-17"
       },
       "span": {
         "start": "2026-06-17",
-        "end": "2026-12-19",
-        "points": 27,
+        "end": "2026-12-26",
+        "points": 28,
         "floor": "2026-06-17"
       },
       "returns": {
-        "1W": -0.53,
-        "1M": -2.73,
-        "3M": 10.68,
+        "1W": -0.1,
+        "1M": -0.08,
+        "3M": 10.39,
         "1Y": {
           "null": true,
           "reason": "insufficient_history"
@@ -2393,6 +2397,10 @@
         {
           "date": "2026-12-19",
           "value": 1069.25
+        },
+        {
+          "date": "2026-12-26",
+          "value": 1068.2
         }
       ],
       "code": "RCMI",
