@@ -43,7 +43,9 @@ from the other vendor, and compares the stored history with it:
                    date data/registries/rights_issues.json does not list (as a rights issue, or
                    under its reviewed other actions) and history_seam_repairs.json lists no
                    split on. Acknowledged under "H4 <ticker> <YYYY-MM-DD>". A whole-number split
-                   is E12's and H1's.
+                   is E12's and H1's. A shift on or before the history's first stored bar is
+                   left out: nothing stored precedes it (from 27 December 2026, when three such
+                   shifts of 2020 and early 2021 failed the check).
 
 The stored history carries rights_adjustments.py's adjustments for the listed rights issues;
 every comparison here undoes them first (rights_adjustments.raw_series), so the store is
@@ -465,12 +467,16 @@ def unlisted_actions(t, h, pn, pb, sn, sb, actions, defects):
     from history_gaps import exchange_from_doc
     listed = actions.get(t, [])
     sfx = exchange_from_doc(t, h)
+    # A shift on or before the first stored bar has no stored bar before it to adjust: it
+    # affects neither the store, the index nor anything shown. The vendors' series reach back
+    # ten years, further than any stored history (from 7 May 2021), so such shifts are left out.
+    first = min((b.get("date") for b in (h or {}).get("series") or [] if b.get("date")), default=None)
     out = []
     if pb and sb:
         skip = {d for d in set(pb) & set(sb)
                 if listed_defect(defects, pn, sfx, d, t) or listed_defect(defects, sn, sfx, d, t)}
         for d, f, who in vendor_shifts(pb, sb, skip):
-            if _split_like(f):
+            if _split_like(f) or (first and d <= first):
                 continue
             hit = _near(listed, d)
             if hit:

@@ -1,7 +1,15 @@
 {
   "_meta": {
     "purpose": "Index members whose stored history the weekly check (scripts/check_history_integrity.py) reports but does not fail, each with its reason and the date the acknowledgement lapses. Hand-maintained; acknowledge only a finding whose cause is understood and whose fix is scheduled or not needed.",
-    "updated": "2026-12-18",
-    "fields": "ticker: {reason, until (YYYY-MM-DD)}; or '<suffix> <YYYY-MM-DD>' (an exchange closure the trading calendar lacks, for the history-gap check): {reason, until}"
+    "updated": "2026-12-27",
+    "fields": "ticker: {reason, until (YYYY-MM-DD)}; or '<suffix> <YYYY-MM-DD>' (an exchange closure the trading calendar lacks, for the history-gap check): {reason, until}; or 'H4 <ticker> <YYYY-MM-DD>' (an unlisted corporate action, for the weekly history check's H4): {reason, until}"
+  },
+  "H4 189300 KS 2021-06-17": {
+    "reason": "Intellian Technologies' rights issue: ex-rights 17 June 2021 (offering of 14 May 2021, 1,608,000 new shares on 7,561,338, record date 18 June 2021; etnews.com/20210514000208). Its stored history starts on 7 June 2021, so eight stored sessions precede it. Yahoo, which owns the history (corporate-action route), adjusts it by 0.9520 and MarketStack does not; a rebuild from Yahoo (rebuild_histories 189300 KS) brings the stored sessions onto Yahoo's adjusted basis and removes the H1 seam. The factor's inputs (the first issue price and the last cum-rights close) await the KIND filing, which refused access on 27 December 2026; once read, the issue goes in rights_issues.json and this lapses. Before the index base date (31 March 2025): only the 2021 history of the Space sub-index carries it, at a member of 0.005% of the headline weight.",
+    "until": "2027-01-31"
+  },
+  "H4 1590 TT 2021-09-13": {
+    "reason": "Airtac's distribution of September 2021: Yahoo's closes before 13 September 2021 sit at 0.9884 of MarketStack's, which owns the history. Whether it was a stock dividend (to adjust through the corporate-action route and a rebuild, as Hiwin's of 2022) or a cash dividend Yahoo adjusts (the stored history then right as it is) awaits TWSE's ex-rights and ex-dividend result for that day (TWT49U), which could not be opened on 27 December 2026. Before the index base date (31 March 2025): only the 2021 history of the Robotics sub-index carries it, at a member of 0.058% of the headline weight.",
+    "until": "2027-01-31"
   }
 }
