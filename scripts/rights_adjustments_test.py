@@ -378,6 +378,20 @@ class H4Test(unittest.TestCase):
         self.assertEqual(chi.unlisted_actions("ETL FP", h, "Yahoo", self.bars(adj), "MarketStack",
                                               self.bars(raw), listed, []), [])
 
+    def test_before_the_stored_history_is_not_an_action(self):
+        # The vendors' series reach back further than the store: a shift on or before the
+        # first stored bar has nothing stored to adjust (Siemens' spin-off of 28 September 2020
+        # against a history from 7 May 2021).
+        raw = series("2025-03-01", 260, EUTELSAT["ex_date"], EUTELSAT["factor"], 0.02, 15)
+        adj = [dict(r, native_close=r["native_close"] * (EUTELSAT["factor"] if r["date"] < EUTELSAT["ex_date"] else 1))
+               for r in raw]
+        later = {"ticker": "ETL FP", "series": [r for r in raw if r["date"] >= "2025-12-01"]}
+        self.assertEqual(chi.unlisted_actions("ETL FP", later, "Yahoo", self.bars(adj), "MarketStack",
+                                              self.bars(raw), {}, []), [])
+        earlier = {"ticker": "ETL FP", "series": [r for r in raw if r["date"] >= "2025-10-01"]}
+        self.assertEqual(len(chi.unlisted_actions("ETL FP", earlier, "Yahoo", self.bars(adj), "MarketStack",
+                                                  self.bars(raw), {}, [])), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
