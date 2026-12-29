@@ -255,7 +255,6 @@ EQUITIES = [
     ("LUNR", "Intuitive Machines", "Space", "United States"),
     ("ISRG", "Intuitive Surgical", "Robotics", "United States"),
     ("IPGP", "IPG Photonics", "Robotics", "United States"),
-    ("IRDM", "Iridium Communications", "Space", "United States"),
     ("JBL", "Jabil", "Robotics", "United States"),
     ("JBTM", "JBT Marel Corp", "Robotics", "United States"),
     ("KAI", "Kadant", "Robotics", "United States"),
