@@ -87,6 +87,20 @@ class ListingWatchTest(unittest.TestCase):
         found = run(registry(valuation_as_of="2026-09-18"), filings_from(NSCALE_FILINGS))
         self.assertEqual(found["nscale"]["signal"], "age")
 
+    def test_a_recorded_check_restarts_the_age_count(self):
+        reg = registry(valuation_as_of="2026-09-18", pre_ipo_checked="2026-11-20")
+        self.assertNotIn("nscale", run(reg, filings_from(NSCALE_FILINGS)))
+
+    def test_a_stale_check_flags_again_and_names_it(self):
+        reg = registry(valuation_as_of="2026-08-01", pre_ipo_checked="2026-09-01")
+        found = run(reg, filings_from(NSCALE_FILINGS))
+        self.assertIn("last checked 2026-09-01", found["nscale"]["detail"])
+
+    def test_a_recorded_check_does_not_hide_a_listing(self):
+        reg = registry(pre_ipo_checked="2026-11-20")
+        found = run(reg, filings_from([("424B4", "2026-11-18")] + NSCALE_FILINGS))
+        self.assertEqual(found["nscale"]["signal"], "sec-filing")
+
     def test_without_the_sec_list_only_age_runs(self):
         found = run(registry(), failing, titles=None)
         self.assertEqual(set(found), set())
