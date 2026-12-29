@@ -95,9 +95,10 @@
   },
   "RKLB": {
     "bottleneck_risk": "MEDIUM",
-    "key_customers": "NASA, DoD, commercial satellite operators",
-    "key_suppliers": "Rutherford engine (in-house), composite structures",
-    "robotnik_notes": "Purest New Space play. Vertically integrated: Electron launch + Space Systems + Neutron in development. Revenue $436M (+55% YoY). Dual revenue model."
+    "bottleneck_description": "Owns Iridium's 66-satellite cross-linked LEO constellation and its globally coordinated L-band spectrum rights, the only global LEO L-band mobile satellite network, beside Electron launch and spacecraft manufacturing; both launch and higher-bandwidth satellite services have alternatives.",
+    "key_customers": "NASA, DoD (launch; Iridium EMSS gateway), commercial satellite operators, maritime/aviation operators, IoT integrators, Garmin (inReach)",
+    "key_suppliers": "Rutherford engine (in-house), composite structures, Thales Alenia Space (Iridium NEXT satellites), SpaceX (Iridium NEXT launch)",
+    "robotnik_notes": "Since 17 December 2026 Rocket Lab owns Iridium, which operates as Iridium, a Rocket Lab Company: a 66-satellite cross-linked LEO constellation with globally coordinated L-band spectrum rights, more than 2.62 million active subscribers and 2025 revenue of $871.7M. Beside it Rocket Lab launches Electron and HASTE, is developing the medium-lift reusable Neutron, and builds spacecraft and satellite components, so the company now builds, launches and operates satellites. MEDIUM, not higher: Iridium itself rates MEDIUM, because Starlink, Inmarsat, OneWeb and AST SpaceMobile compete in adjacent broadband and direct-to-device services and erode its pricing on the higher-bandwidth side, while its embedded maritime, aviation, defence and IoT users face high but not prohibitive switching costs; Electron and Neutron face growing launch competition. Combining two MEDIUM positions does not make either harder to replace. The value-chain tier (System Integration) stands until Rocket Lab's first filing after completion shows the combined revenue split."
   },
   "ECHO": {
     "bottleneck_risk": "LOW",
@@ -1108,9 +1109,7 @@
   "IRDM": {
     "bottleneck_risk": "MEDIUM",
     "bottleneck_description": "Only truly global LEO L-band MSS constellation with cross-linked 66 satellites and globally allocated L-band spectrum at 1616-1626.5 MHz.",
-    "key_customers": "US Department of Defense (EMSS gateway), maritime/aviation operators, IoT integrators, Garmin (inReach)",
-    "key_suppliers": "Thales Alenia Space (NEXT satellites), SpaceX (launch)",
-    "robotnik_notes": "Iridium operates the world's only truly global LEO mobile satellite voice/data network, with L-band spectrum that is less susceptible to weather/interference than Ku/Ka-band LEO competitors. Mission-critical maritime, aviation, defense, and IoT users rely on it for high-latitude and polar coverage that no terrestrial or single GEO operator can match. However, Starlink, Inmarsat, OneWeb and AST SpaceMobile compete in adjacent broadband and D2D, eroding pricing power on the higher-bandwidth side. Switching costs for embedded mission-critical users (DoD EMSS contract) are high but not prohibitive.",
+    "robotnik_notes": "Acquired by Rocket Lab on 17 December 2026 and delisted; its constellation, suppliers and customers now sit in RKLB's entry. Iridium operates the world's only truly global LEO mobile satellite voice/data network, with L-band spectrum that is less susceptible to weather/interference than Ku/Ka-band LEO competitors. Mission-critical maritime, aviation, defense, and IoT users rely on it for high-latitude and polar coverage that no terrestrial or single GEO operator can match. However, Starlink, Inmarsat, OneWeb and AST SpaceMobile compete in adjacent broadband and D2D, eroding pricing power on the higher-bandwidth side. Switching costs for embedded mission-critical users (DoD EMSS contract) are high but not prohibitive.",
     "confidence": "HIGH"
   },
   "BKSY": {
