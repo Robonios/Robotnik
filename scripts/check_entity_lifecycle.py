@@ -465,13 +465,21 @@ def check_listings(reg, titles, today=None, ciks=None, filings=sec_filings):
                           "detail": "SEC registrant {}".format(", ".join(hits[:3]))})
             continue
         if life.startswith("pre_ipo"):
+            # The age signal asks for a person to look again. A review that finds the
+            # offering still pending records its date as pre_ipo_checked, which restarts
+            # the count; the filing date (since) still bounds the SEC forms read above.
+            checked = str(v.get("pre_ipo_checked") or "")[:10]
+            last = max(since, checked)
             try:
-                age = (today - date.fromisoformat(since)).days
+                age = (today - date.fromisoformat(last)).days
             except ValueError:
                 age = None
             if age is None or age > PRE_IPO_REVIEW_DAYS:
+                detail = "pre-IPO since {}".format(since or "an unknown date")
+                if checked:
+                    detail += ", last checked {}".format(checked)
                 found.append({"entity": k, "lifecycle": life, "signal": "age",
-                              "detail": "pre-IPO since {}".format(since or "an unknown date")})
+                              "detail": detail})
     return found
 
 
