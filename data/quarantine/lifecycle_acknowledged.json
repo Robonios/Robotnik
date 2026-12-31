@@ -42,7 +42,8 @@
     "E12_real_moves": {
       "note": "Index members whose history steps like a split on a date when the stock really moved that much. Each is acknowledged as ticker:date, so a new step for the same name still reds the run.",
       "names": {
-        "MNTS:2026-05-26": "Momentus closed up almost 110% on 26 May 2026, a real move (Barchart and Yahoo Finance, 'This tiny space stock just exploded'); its last reverse split was 1-for-17.85 on 18 December 2025. Checked 2026-11-23."
+        "MNTS:2026-05-26": "Momentus closed up almost 110% on 26 May 2026, a real move (Barchart and Yahoo Finance, 'This tiny space stock just exploded'); its last reverse split was 1-for-17.85 on 18 December 2025. Checked 2026-11-23.",
+        "6600 HK:2026-12-30": "OneRobotics (Shenzhen) more than halved on 30 December 2026, a real move and no share split: the one-year lock-up on its pre-listing shareholders ended on 29 December (Bloomberg and Ming Pao, 30 December 2026; the lock-up date is in the company's HKEX announcement of 30 June 2026). Checked 2026-12-31."
       }
     }
   },
@@ -92,6 +93,7 @@
     "positron:POSC"
   ],
   "E12": [
-    "MNTS:2026-05-26"
+    "MNTS:2026-05-26",
+    "6600 HK:2026-12-30"
   ]
 }
